@@ -1,0 +1,25 @@
+{
+  "id": 27542,
+  "related": [
+    28432,
+    26107
+  ],
+  "zh": {
+    "headline": "含羞草不再合叶，是因为累了，还是习惯了这种振动？",
+    "opening": "含羞草受到振动会合拢叶片。同一种振动重复出现，反应逐渐变小。Kazuhiro Komatsu 发现，单看这条下降曲线，还分不清植物是暂时没有能力反应，还是对某种刺激变得不敏感。",
+    "design_heading": "改变方向让两种解释分开",
+    "design": "作者利用自制装置和图像分析量化叶片反应。植物对垂直方向的振动反应减弱时，换成水平方向，合叶反应又变强。把两个方向的顺序对调也出现了相似现象，较长时间休息后反应还能恢复。",
+    "findings_heading": "模型能否预测一次还没见到的反应？",
+    "findings": "作者提出，细胞层面的机械敏感性变化可能解释这种方向差异。数学模型既再现了已有观察，也预测了一个后来观察到的反应。这为解释提供了支持，同时仍给其他可能的机制留出空间。",
+    "takeaway": "如果把这项研究画成一张图，最有信息量的点在哪里？比较振动换方向前后的那一刻，比只画一条平滑下降的平均曲线更有说服力。"
+  },
+  "en": {
+    "headline": "Is the sensitive plant tired, or has it grown used to one vibration?",
+    "opening": "The sensitive plant folds its leaves when shaken. With repetition, the response fades. Kazuhiro Komatsu realized that a declining curve alone could not distinguish an inability to respond from reduced sensitivity to a particular stimulus.",
+    "design_heading": "Direction separates two explanations",
+    "design": "A custom device and image analysis quantified leaf motion. When the response to vertical vibration weakened, horizontal vibration still produced a strong reaction. Reversing the order produced a similar pattern, and the response recovered after prolonged rest.",
+    "findings_heading": "Can a model predict a new response?",
+    "findings": "Komatsu proposed that local changes in cellular sensitivity to mechanical stimulation might explain the difference. A mathematical model reproduced the observations and predicted an additional response subsequently seen in the plant. The result supports the explanation while leaving room for alternatives.",
+    "takeaway": "Where is the most informative point on a plot of the experiment? The moment the direction changes reveals more about the competing explanations than a smooth declining average alone."
+  }
+}

@@ -1,7 +1,7 @@
 # CEDA · 两架虚拟无人机如何配合？
 
 **2026 · ROBO039 · Aneesh Calyam**<br>
-[ISEF 官方摘要](https://abstracts.societyforscience.org/Home/FullAbstract?projectId=28536) · [论文初稿](https://arxiv.org/abs/2605.09342v1) · [修订稿](https://arxiv.org/abs/2605.09342v2)
+[阅读完整项目故事](../projects/2026-robo039.md) · [ISEF 官方摘要](https://abstracts.societyforscience.org/Home/FullAbstract?projectId=28536) · [论文初稿](https://arxiv.org/abs/2605.09342v1) · [修订稿](https://arxiv.org/abs/2605.09342v2)
 
 ## 从网格到飞控 { #system }
 

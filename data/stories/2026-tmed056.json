@@ -1,0 +1,50 @@
+{
+  "id": 28480,
+  "chart": {
+    "caption": {
+      "zh": "筛选设计需要多少件测试样品？",
+      "en": "Samples required to evaluate the designs"
+    },
+    "maximum": 3000,
+    "rows": [
+      {
+        "zh": "穷举估算",
+        "en": "Full design",
+        "value": 2916,
+        "display": "2,916"
+      },
+      {
+        "zh": "田口设计",
+        "en": "Taguchi design",
+        "value": 324,
+        "display": "324"
+      }
+    ],
+    "note": {
+      "zh": "数据取自 ISEF 摘要。两列都计入多项测试条件和重复试验。",
+      "en": "Both counts in the ISEF abstract include test conditions and repetitions."
+    }
+  },
+  "related": [
+    28330,
+    28576
+  ],
+  "zh": {
+    "headline": "五层敷料有 243 种组合，必须把每一种都做出来吗？",
+    "opening": "Isha Ghiya 希望同时改善敷料对压力、剪切和潮湿等因素的表现。每一层只选三种材料，五层相乘就有 243 种搭配。若再计入四项测试和三次重复，原计划需要 2,916 件样品。",
+    "design_heading": "用有计划的选择代替全面枚举",
+    "design": "作者采用田口试验设计，把所需样品减到 324 件，估计测试时间从 1,458 小时降到 162 小时。她随后分析各层对表现差异的贡献，并检查相邻或不同层之间的组合效应。",
+    "findings_heading": "最重要的一层不是全部答案",
+    "findings": "作者报告，接触层与吸收层分别解释了 47.9% 和 17.1% 的表现变异。另一个回归模型还发现层间相互作用值得关注。最终组合与四种商品敷料做了性能比较。材料测试表现改善与实际使用者的压疮发生率是不同结论。",
+    "takeaway": "如果只选每一层单独表现最好的材料拼起来，可能漏掉哪些组合效应？这也适用于同时优化机器人结构与控制器。"
+  },
+  "en": {
+    "headline": "Must a five-layer dressing be built in all 243 combinations?",
+    "opening": "Isha Ghiya wanted a dressing to perform well under pressure, shear and moisture. With three material options for each of five layers, the design space reached 243 combinations. Four tests and three repetitions would require 2,916 samples.",
+    "design_heading": "Choose informative comparisons",
+    "design": "A Taguchi experimental design reduced the requirement to 324 samples and the estimated testing time from 1,458 to 162 hours. Ghiya examined how each layer contributed to variation and studied interactions among layers.",
+    "findings_heading": "The most influential layer was only part of the answer",
+    "findings": "The contact and absorbent layers accounted for a reported 47.9% and 17.1% of performance variation. A separate regression analysis also identified interlayer effects. The final design was compared with four commercial dressings. These material tests cannot establish the actual incidence of pressure injuries among users.",
+    "takeaway": "What interactions might be missed by simply assembling the best individual layer choices? The same question applies to optimizing a robot structure and its controller together."
+  }
+}

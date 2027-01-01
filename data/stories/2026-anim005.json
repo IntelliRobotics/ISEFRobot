@@ -1,0 +1,25 @@
+{
+  "id": 27856,
+  "related": [
+    27542,
+    28691
+  ],
+  "zh": {
+    "headline": "螨虫少了，蜂群就一定更健康吗？",
+    "opening": "一种防螨办法即使很有效，也可能给蜜蜂带来额外负担。Aakash Manaswi 把问题从“减少了多少螨虫”扩展到“蜜蜂和整个蜂群发生了什么变化”。",
+    "design_heading": "从一只工蜂看到整个蜂群",
+    "design": "项目把工蜂寿命、组织健康和蜂群产蜜等不同尺度的结果放在一起。十周的现场观察涉及 60 个蜂群。图像分析模型帮助统计螨虫和组织特征，让大量观察有更一致的读数。",
+    "findings_heading": "防治效果和蜂群表现要一起看",
+    "findings": "作者报告，在研究所比较的条件下，二氧化碳方案的控螨效果与一种常规方案相近，同时若干蜜蜂健康和蜂群生产指标表现较好。结论有具体的观察周期和比较范围，无法回答每种气候和更长时间里的效果。",
+    "takeaway": "如果只保留螨虫数量这一个指标，你会得出相同的结论吗？这也解释了为何项目虽然使用神经网络，评审最需要了解的仍是动物与蜂群健康。"
+  },
+  "en": {
+    "headline": "Do fewer mites necessarily mean a healthier colony?",
+    "opening": "A treatment may control mites effectively while placing an extra burden on bees. Aakash Manaswi expanded the question from how many mites disappeared to what happened to individual workers and the colony as a whole.",
+    "design_heading": "Look from one worker to the whole hive",
+    "design": "The project connected worker lifespan and tissue health with measures such as honey production. Field observations covered 60 colonies over ten weeks. Image analysis helped make counts and tissue measurements more consistent across many observations.",
+    "findings_heading": "Read control and colony outcomes together",
+    "findings": "The author reports mite suppression comparable to one conventional treatment under the conditions studied, with favorable outcomes on several health and productivity measures for the carbon dioxide approach. The observation period and comparison groups limit what can be inferred across climates and longer time spans.",
+    "takeaway": "Would the conclusion change if only mite counts were available? This is why a project using neural networks can still call primarily for expertise in animal and colony health."
+  }
+}

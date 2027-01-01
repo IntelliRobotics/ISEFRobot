@@ -1,0 +1,25 @@
+{
+  "id": 26920,
+  "related": [
+    27750,
+    27439
+  ],
+  "zh": {
+    "headline": "一组电机能否兼顾垂直起飞和水平巡航？",
+    "opening": "垂直起飞需要向上的力，水平巡航需要向前的推力。如果为两个阶段分别安装动力系统，飞机在巡航时可能一直背着暂时用不上的部件。Cooper Taylor 研究能否改变电机的朝向，让同一组动力装置承担两份工作。",
+    "design_heading": "把动力方向的变化变成机构问题",
+    "design": "作者设计倾转机构，让电机能在起降与巡航两种工作状态间转换。模块化结构则方便更换部件和维修。团队要平衡的问题很具体，省去一套动力装置后，新增机构的重量和复杂度是否仍然值得？\n\n作者制作了质量约 2.6 千克的原型，并用计算流体力学方法比较巡航中的升力和阻力。原型检验了设计能否做出来，流体模型则用于寻找合适的工作速度。",
+    "findings_heading": "105 分钟是怎样得出的？",
+    "findings": "研究报告的较优巡航速度为 72 千米每小时，依据流体计算估计续航约 105 分钟。摘要没有列出一段持续 105 分钟的飞行记录，也没有给出完整的模式转换稳定性曲线。\n\n这个区分对仿真设计尤其重要。巡航效率反映稳定向前飞行时的状态，垂直起飞和倾转过渡的耗能还有各自的变化。",
+    "takeaway": "按起飞、过渡、巡航、降落分别列出时长和平均功率，再合并能量预算。改变过渡时间和机构质量，看看哪个假设最能左右最终续航。"
+  },
+  "en": {
+    "headline": "Can one set of motors handle vertical takeoff and forward cruise?",
+    "opening": "Vertical takeoff requires upward force and cruise needs forward thrust. Separate propulsion systems can leave an aircraft carrying idle equipment through much of its flight. Cooper Taylor explored whether changing the direction of the motors could let one set do both jobs.",
+    "design_heading": "Turn a change in thrust direction into a mechanical design",
+    "design": "A tilt mechanism let the motors change roles between lift and cruise. Modular construction made parts easier to replace. The engineering trade-off was whether the weight and complexity of the tilting hardware justified removing redundant propulsion components.\n\nTaylor constructed a prototype weighing about 2.6 kilograms and used computational fluid dynamics to compare lift and drag in cruise. The prototype demonstrated a buildable arrangement. The flow model helped identify an operating speed.",
+    "findings_heading": "Where did the 105 minutes come from?",
+    "findings": "The study reports an optimal cruise speed of 72 km/h and an estimated endurance of 105 minutes from fluid calculations. The abstract provides neither a recorded 105-minute flight nor a complete stability trace through the transition.\n\nCruise efficiency characterizes steady forward flight. Vertical lift and the transition between modes each have their own power demands.",
+    "takeaway": "Break the energy budget into takeoff, transition, cruise and landing. Assign a duration and average power to each. Vary transition time and mechanism mass to find the assumptions that most influence endurance."
+  }
+}

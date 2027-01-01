@@ -1,0 +1,25 @@
+{
+  "id": 28068,
+  "related": [
+    28971,
+    28330
+  ],
+  "zh": {
+    "headline": "少看手机的奖励发给个人，还是让同桌的人一起获得？",
+    "opening": "一群朋友在聊天，只要有一个人低头看手机，其他人也可能跟着拿起手机。Atiksh Bhan 想知道，如果获得奖励需要整个小组一起遵守约定，个人行为会不会发生不同变化。",
+    "design_heading": "奖励相近，获得条件不同",
+    "design": "研究涉及 132 名成年人，以原有社交小组为单位随机分配到个人奖励、共同达标奖励和无奖励三种条件。自制应用记录面对面交谈时的手机使用。分析时也考虑了同一组成员行为之间的关联。",
+    "findings_heading": "共同达标的组少看了手机",
+    "findings": "摘要报告，共同达标条件下手机使用减少得最多，其次是个人奖励。共同达标组的大多数人在观察期间没有使用手机，自报压力与对照组的差别未达到统计显著。一次活动平均持续 75 分钟，奖励取消后能否保持改变仍待观察。",
+    "takeaway": "为什么随机分组和数据分析都要考虑一桌人的相互影响？如果把同桌成员看成彼此完全独立的观察，会高估多少信息量？"
+  },
+  "en": {
+    "headline": "Should a reward for putting phones away depend on everyone at the table?",
+    "opening": "When one friend reaches for a phone, others may follow. Atiksh Bhan wondered whether making a reward depend on the whole group could change individual behavior during a conversation.",
+    "design_heading": "Similar rewards, different conditions",
+    "design": "Existing social groups comprising 132 adults were randomly assigned to individual rewards, rewards requiring group compliance or no reward. A custom app recorded phone use during face-to-face interaction. The analysis accounted for similarities among people in the same group.",
+    "findings_heading": "The shared condition saw the least phone use",
+    "findings": "The group-dependent reward produced the largest reported reduction, followed by individual rewards. Most people in the shared condition never used a phone during observation. Reported pressure did not differ significantly from the control. Sessions averaged 75 minutes, leaving persistence after incentives end unresolved.",
+    "takeaway": "Why account for the group in both assignment and analysis? How much independent information is lost when people around one table influence each other?"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": 26328,
+  "related": [
+    27285,
+    27317
+  ],
+  "zh": {
+    "headline": "一群无人机搭结构，怎么分清谁去搬、谁来放？",
+    "opening": "几架无人机一起搬运构件时，最快飞到现场的那一架未必能立刻放下手里的零件。支撑它的构件可能还没有就位。Ryan Xu 的 ASCEND 把搭建看成一组相互依赖的任务，既要安排协作顺序，又要让最后一次靠近足够准确。",
+    "design_heading": "把任务协调和最后几厘米分开",
+    "design": "团队层面的学习发生在高保真模拟环境中。训练时，评价策略的模块能够看见多架飞机的整体情况，执行动作的策略则分别控制各架飞机。这样可以把最终结构是否完成纳入学习，而非只看单机是否飞得够快。\n\n接近放置位置时，系统利用真实数据训练的视觉方法和定位标记引导动作。作者还制作了实体四旋翼，用 3D 打印的末端执行器操纵构件。",
+    "findings_heading": "训练曲线之后，还要检查搭出的东西",
+    "findings": "研究记录了训练奖励和损失，也检查了形成的结构。作者报告仿真中结构完成准确率超过 96%，并称实物测试与之相符。摘要没有另外给出同口径的实机百分数。作者还改变环境，观察完成准确率和搭建速率的波动。\n\n结构准确和搭得快是两个问题。如果一个方案靠长时间等待避开冲突，它可能提高正确率，却未必提高效率。",
+    "takeaway": "把搭建过程保存成事件序列，标明每个构件何时被领取、到达和放置。失败时倒查第一个顺序错误，比只看最后倒塌的画面更能定位原因。"
+  },
+  "en": {
+    "headline": "When drones build together, who carries the next piece?",
+    "opening": "The first drone to reach a construction site may have nowhere to put its component. A supporting piece might still be in transit. Ryan Xu treated construction as a set of dependent tasks in ASCEND. The system needed both a workable order and a precise final approach.",
+    "design_heading": "Separate coordination from the last few centimetres",
+    "design": "Coordination was learned in a high-fidelity simulation. During training a central critic evaluated the situation across the group while individual actors controlled each aircraft. This allowed the completed structure to matter alongside the movement of each vehicle.\n\nFor final placement, vision methods trained with real data and visual markers guided the approach. Xu also built physical quadcopters with 3D-printed end effectors for manipulating components.",
+    "findings_heading": "Look beyond training curves to the finished structure",
+    "findings": "The study tracked training rewards and losses and also inspected the assembled result. The author reports over 96% structure completion accuracy in simulation and describes agreement with physical tests. The abstract gives no separate hardware percentage on the same basis. It also describes checks on completion accuracy and rate across environments.\n\nA scheme that prevents conflict by making agents wait might improve accuracy at the expense of construction speed.",
+    "takeaway": "Save a timeline of pickup, arrival and placement for every component. When a structure fails, work backward to the first out-of-order event rather than relying only on a replay of the final collapse."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": 28306,
+  "related": [
+    28348,
+    28842
+  ],
+  "zh": {
+    "headline": "从一张影像到一次准确投放，折纸小机器人要过几关？",
+    "opening": "一个目标在三维图上很清楚，通向它的分支却可能非常相似。机器人需要选对分支、沿弯道前进，还要在到达后完成投放。Sarah Park 将这三个环节接成一条任务链，研究小型折纸机构能否在模拟血管环境里完成它。",
+    "design_heading": "先画出通路，再跟踪实际位置",
+    "design": "作者改造了一种可压缩、可扭转的折纸环形结构，并制作了实体毫米级机器人。另一部分工作从 CT 影像中分出目标和血管，提取血管网络的中心线，让复杂的三维区域变成可用于规划的路线。\n\n预先画出的路线还需要和机器人当前位置对照。研究通过定位信息不断修正运动，在由影像建立的不同通道和流动条件下检查任务能否完成。",
+    "findings_heading": "分割得分和投放成功率有不同的分母",
+    "findings": "摘要报告，目标和血管分割的 Dice 重叠系数分别为 0.911 和 0.802。整个系统在 100 次模拟条件试验中有 94 次既到达指定位置，又完成投放。后一个指标比只看路线是否正确多了一层要求。\n\n项目涉及实体制作及模拟环境，不能据此认定全部试验都是纯软件运行。模型中的任务成功也无法推出患者治疗效果。",
+    "takeaway": "把每次失败定位到地图提取、分支选择、路径执行或末端任务。若只统计最终成功率，最该改进的模块反而不容易看见。"
+  },
+  "en": {
+    "headline": "From an image to a precise delivery, where can a tiny robot go wrong?",
+    "opening": "A target may be clear in a three-dimensional image even when several branches leading toward it look alike. A robot must choose the right branch, negotiate bends and complete a delivery after arrival. Sarah Park connected these stages in a study of an origami-inspired millirobot in modeled vessels.",
+    "design_heading": "Trace the route and track the moving robot",
+    "design": "Park modified a compressible, twisting origami ring and built a physical millimetre-scale robot. A separate part of the project identified targets and vessels in CT images. Reducing vessel regions to their centerlines turned a complex volume into routes a planner could use.\n\nPosition estimates allowed the controller to compare actual progress with the proposed route. The evaluation varied the image-derived passages and flow conditions.",
+    "findings_heading": "Image overlap and delivery success use different denominators",
+    "findings": "The abstract reports Dice overlap scores of 0.911 for the target and 0.802 for vessels. In 94 of 100 runs under simulated conditions the robot both reached the designated location and delivered the payload. That endpoint tests more than route selection alone.\n\nThe project includes physical fabrication and modeled environments. The record leaves the exact hardware role in each run unclear. Success in this setting cannot establish a patient outcome.",
+    "takeaway": "Assign each failure to map extraction, branch choice, path execution or final delivery. An overall success rate can hide which stage deserves the next design change."
+  }
+}

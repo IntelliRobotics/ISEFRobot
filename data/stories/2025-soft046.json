@@ -1,0 +1,25 @@
+{
+  "id": 27285,
+  "related": [
+    26328,
+    27908
+  ],
+  "zh": {
+    "headline": "只给机器人半件积木作品，它知道下一块怎么放吗？",
+    "opening": "看到几排已经搭好的积木，人可能猜出那是桥的一端，也可能觉得它是一面墙。即使猜对了目标，下一块积木还可能与已有结构相撞，或根本不在库存里。Alan Chen 将“猜出原意”和“接着搭下去”分成两个学习问题。",
+    "design_heading": "先推断目标，再排除不可能的动作",
+    "design": "AssemblyComplete 从一座未完成的三维结构出发，查询稳定物体库，推断可能的完整形态。第二个环节由强化学习策略选择后续装配动作，让当前形状逐渐接近目标。\n\n每到一步，系统都会把违反物理约束的放置方式从候选项中剔除。比如新积木不能和已有积木重叠，结构要能保持稳定，还得有对应的库存。这样，学习过程可以把精力放在仍然可行的组合上。",
+    "findings_heading": "能生成正确的搭法，还缺哪项机器人验证？",
+    "findings": "摘要报告，系统能在多种情形下补全结构，并能处理没有见过的物体类型。作者还关注解的质量和计算时间，未在摘要里列出逐类成功率。\n\n一块积木在几何上放得下，不代表机械臂夹着它时也能伸进去。公开结果主要支持装配推理和规划能力，末端执行器的空间、可达性和实际抓取仍需另外核验。",
+    "takeaway": "为同一件半成品保留几种合理目标。分别给目标推断、放置序列和机械臂可达性评分。这样，一件能搭成但猜错用途的作品就不会被含糊算作完全成功。"
+  },
+  "en": {
+    "headline": "Can a robot finish a construction when it sees only half of it?",
+    "opening": "A few rows of bricks might be the start of a bridge or part of a wall. Even if the intended shape is obvious, the next brick may collide with the structure or be missing from inventory. Alan Chen divided the problem into inferring the intended object and learning how to finish it.",
+    "design_heading": "Infer the goal and remove impossible moves",
+    "design": "AssemblyComplete started with a partial 3D assembly and consulted a library of stable objects to infer a likely complete shape. A construction policy then selected actions that moved the current assembly toward that goal.\n\nAt each step an action mask excluded placements that broke constraints. A new brick could not overlap another, the structure had to remain stable and inventory had to cover the choice. Learning could then focus on combinations that remained feasible.",
+    "findings_heading": "What still separates a valid plan from robot execution?",
+    "findings": "The author reports completion across varied scenarios and generalization to unfamiliar object types. Solution quality and runtime were considered, though the abstract gives no success rates by object class.\n\nA brick can fit in a gap that a gripper carrying the brick cannot enter. The public evidence primarily concerns inference and planning. Gripper clearance, reachability and physical grasping require their own checks.",
+    "takeaway": "Allow several plausible targets for one unfinished object. Score goal inference, placement order and robot reach separately. A structure that can be built but serves the wrong purpose should be identifiable in the results."
+  }
+}

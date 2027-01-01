@@ -1,0 +1,25 @@
+{
+  "id": 27750,
+  "related": [
+    26920,
+    27439
+  ],
+  "zh": {
+    "headline": "一架能悬停又能巡航的救援飞机，设计要改多少轮？",
+    "opening": "应急人员需要在有限空地起飞，又希望一次飞行能覆盖尽可能大的区域。Aarit Dixit 在延续研究 R.A.M.P.A.T. 中加入了另一条约束，零件应能用普通设备制造或从常见渠道取得。只优化飞行效率，很容易把结构做得难以制造或维修。",
+    "design_heading": "四轮结构迭代与七次气动优化",
+    "design": "项目采用倾转旋翼布局。在悬停和向前飞行之间切换时，机体既要保持刚度，又要控制重量和阻力。作者报告了四轮机体结构修改，以及由计算流体力学分析推动的七次几何优化。\n\n零部件来自消费级 3D 打印机或普通电子元件供应渠道，最后在基础工作间组装。结构能否真正制造出来，因此成为筛选设计的一部分。",
+    "findings_heading": "飞行时间怎样换算成搜索面积？",
+    "findings": "摘要报告系统总成本 978.42 美元、续航 178 分钟，并给出配合热成像相机单次搜索接近 1,900 英亩的覆盖量。覆盖范围还取决于飞行速度、成像宽度、转弯和重叠比例，不能只看续航。\n\n公开摘要没有逐项区分这些数字中哪些来自完整实飞、哪些经过推算。作者把智能自主飞行和机群协作列为后续方向。",
+    "takeaway": "保存每一轮的设计图和淘汰理由。把覆盖面积的计算拆成有效搜索时间、地速和有效扫描宽度，再说明扣除了多少重复覆盖和转弯时间。"
+  },
+  "en": {
+    "headline": "How many revisions does a rescue aircraft need to hover and cruise?",
+    "opening": "Emergency crews may have little room for takeoff yet need to survey a large area. In the continuing R.A.M.P.A.T. project, Aarit Dixit added another constraint. Parts should be printable or readily available. Optimizing flight efficiency alone could produce an aircraft that was difficult to build or repair.",
+    "design_heading": "Four structural revisions and seven aerodynamic refinements",
+    "design": "The tiltrotor layout had to maintain rigidity while controlling weight and drag across hover and forward flight. Dixit reports four structural iterations of the airframe and seven geometric optimizations guided by computational fluid dynamics.\n\nParts came from consumer 3D printers and common electronics suppliers. Assembly took place in a basic workshop. The ability to fabricate a candidate became part of the design decision.",
+    "findings_heading": "How does flight time translate into search area?",
+    "findings": "The abstract reports a total cost of $978.42, 178 minutes of endurance and close to 1,900 acres of coverage per flight using a thermal camera. Coverage also depends on speed, image width, turns and overlap.\n\nThe public summary leaves the division between complete flight measurements and calculations unclear. The author describes AI autonomy and swarm coordination as future work.",
+    "takeaway": "Save each revision and the reason for rejecting it. Break coverage into useful search time, ground speed and effective swath width, accounting for turns and duplicate coverage."
+  }
+}

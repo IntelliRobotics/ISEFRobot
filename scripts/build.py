@@ -1,7 +1,7 @@
 """Assemble two independent Zensical search indexes under one Pages project."""
 from __future__ import annotations
 
-from html import escape
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -15,6 +15,7 @@ from xml.etree import ElementTree as ET
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from verify import verify
+from stories import index_articles, read_library, write_articles
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "site" / "ISEFRobot"
@@ -50,29 +51,7 @@ def expand(md, lang, projects):
     return re.sub(r"^<!-- include: ([a-z-]+) -->$", render, md, flags=re.MULTILINE)
 
 
-def index_projects(path, lang, projects):
-    """Turn the HTML catalogue into one searchable result per booth."""
-    data = json.loads(path.read_text('utf-8'))
-    items = data["items"]
-    index = next(i for i, item in enumerate(items) if item["location"] == "cases/")
-    overview = items[index]
-    overview["text"] = overview["text"].partition("</p>")[0] + "</p>"
-    entries = []
-    for project in projects:
-        detail = project[lang]
-        text = " ".join(str(value) for value in (
-            project["year"], project["category"], detail["finding"],
-            detail["interpretation"], project["title"], project["by"]))
-        entries.append({
-            "level": 2, "location": f"cases/#p-{project['id']}",
-            "title": f"{project['code']} · {detail['name']}",
-            "text": f"<p>{escape(text)}</p>", "path": overview["path"], "tags": [],
-        })
-    items[index+1:index+1] = entries
-    path.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), 'utf-8')
-
-
-def compile_language(lang, projects):
+def compile_language(lang, projects, library):
     wd = WORK / lang
     clean_build_folder(wd)
     dest = wd / "docs"
@@ -84,9 +63,10 @@ def compile_language(lang, projects):
         target = dest / page.relative_to(originals)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(expand(page.read_text("utf-8"), lang, projects), encoding="utf-8")
+    write_articles(dest, lang, library, COMPONENTS.get_template("story.html"), SOURCES)
     subprocess.run([sys.executable, "-m", "zensical", "build", "--clean", "--strict"],
                    cwd=wd, check=True)
-    index_projects(wd / "public" / "search.json", lang, projects)
+    index_articles(wd / "public" / "search.json", lang, library)
     return wd / "public"
 
 
@@ -101,9 +81,12 @@ def main():
         assert all(urlsplit(a["url"]).scheme == "https" for a in p.get("links", []))
     configs = {lang: tomllib.loads((ROOT / path).read_text("utf-8"))["project"]
                for lang, path in CONFIGS.items()}
-    public = {lang: compile_language(lang, projects) for lang in CONFIGS}
+    library = read_library(projects)
+    public = {lang: compile_language(lang, projects, library) for lang in CONFIGS}
     clean_build_folder(DEST)
     shutil.copytree(ROOT / "downloads", DEST / "downloads")
+    revisions = {file.name: sha256(file.read_bytes()).hexdigest()[:10]
+                 for file in (ROOT / "assets").glob("robot.*")}
     for lang, compiled in public.items():
         target = DEST if lang == "zh" else DEST / "en"
         shutil.copytree(compiled, target, dirs_exist_ok=True)
@@ -111,6 +94,8 @@ def main():
             rel = page.relative_to(compiled)
             output = target / rel
             body = output.read_text("utf-8")
+            for asset, revision in revisions.items():
+                body = body.replace(f'assets/{asset}"', f'assets/{asset}?v={revision}"')
             # Zensical treats head alternates as site roots and fetches each sitemap.
             # Pair pages via the header and sitemap instead, with no extra requests.
             body = re.sub(r'<link rel="alternate" href="[^"]*" hreflang="[^"]+">', '', body)
@@ -129,7 +114,7 @@ def main():
         ET.indent(tree)
         tree.write(sitemap, encoding="utf-8", xml_declaration=True)
     (DEST / ".nojekyll").touch()
-    verify(DEST, projects)
+    verify(DEST, projects, library)
 
 
 if __name__ == "__main__":

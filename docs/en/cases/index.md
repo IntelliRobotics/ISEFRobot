@@ -9,7 +9,7 @@ hide:
 
 # Robotics project library
 
-The closest matches to a virtual prototype appear first. **Simulation-led** means the main reported tests ran in simulation. Booth contents are often unknown. Results are author-reported. [Compare the 2025–26 award recipients](awards.md).
+Open any card to read how the researchers designed and tested their project. **Simulation-led** means the main reported tests ran in simulation. Booth contents are often unknown. Results are author-reported. [Compare the 2025–26 award recipients](awards.md).
 
 <!-- include: catalogue -->
 

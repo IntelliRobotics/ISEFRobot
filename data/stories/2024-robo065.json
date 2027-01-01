@@ -1,0 +1,25 @@
+{
+  "id": 25777,
+  "related": [
+    28794,
+    27005
+  ],
+  "zh": {
+    "headline": "控制机器人的神经网络，能缩小多少而不丢掉本领？",
+    "opening": "一个控制策略能在训练电脑上完成任务，换到存储和算力更有限的设备就可能遇到困难。直接删掉许多连接，又可能把维持动作稳定所需要的关系一起删掉。Vikram Goddla 的问题是，能否让策略在学习控制时也学会少用一些连接。",
+    "design_heading": "一边学动作，一边减少冗余",
+    "design": "作者用 L0 正则化限制有效连接的数量，并设计稀疏度分配方式，使网络权重更适合进一步做低秩分解。前一步关注哪些连接可以省去，后一步关注剩余的信息能否用更小的矩阵来表示。\n\n他在五个环境中比较不同强化学习算法，既有经典平衡任务，也有手术机器人学习环境。这样可以看到，同一种压缩办法遇到不同控制任务时会有什么变化。",
+    "findings_heading": "把压缩比例和任务得分放在一起读",
+    "findings": "在手术机器人学习环境中，作者报告 36% 的稀疏化和 46% 的压缩，策略得分还超过稠密网络。另一个游戏环境的压缩达到 70%。两个环境的数字不能互换，稀疏化与压缩也不是同一个指标。\n\n这份结果支持继续研究资源受限的控制方法。要说明实体设备获得了多大加速，还需要在目标硬件上实际测量推理时间和内存。",
+    "takeaway": "在同一张图里把模型大小放在横轴、任务得分放在纵轴。给每种压缩程度附上重复试验的波动范围，找出开始明显牺牲动作质量的位置。"
+  },
+  "en": {
+    "headline": "How small can a control network become before it loses a skill?",
+    "opening": "A policy that works on a training computer may strain a device with less memory. Cutting connections after training can also remove relationships needed for stable movement. Vikram Goddla asked whether a policy could learn to use fewer connections as it learned the task.",
+    "design_heading": "Reduce redundancy while learning to act",
+    "design": "Goddla used L0 regularization to constrain active connections and allocated sparsity to encourage a lower-rank representation. Sparsity concerns which connections can be removed. Low-rank decomposition asks whether the remaining information fits into smaller matrices.\n\nThe project compared reinforcement learning algorithms in five environments, spanning classic balance tasks and a surgical robot learning benchmark. This allowed the author to examine how compression changed with the task.",
+    "findings_heading": "Read task scores alongside compression",
+    "findings": "In the surgical robot learning environment the author reports 36% sparsification and 46% compression, with performance above the dense policies. A separate game environment reached 70% compression. The figures belong to different tasks, and sparsity and compression describe different properties.\n\nThese results motivate resource-efficient control. Establishing an actual speedup on a physical device would also require timing inference and measuring memory on that hardware.",
+    "takeaway": "Plot model size against task score, with variation across repeated trials at each degree of compression. Look for the point where the controller starts to lose meaningful performance."
+  }
+}

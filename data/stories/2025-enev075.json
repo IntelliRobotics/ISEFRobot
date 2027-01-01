@@ -1,0 +1,25 @@
+{
+  "id": 27298,
+  "related": [
+    26864,
+    28319
+  ],
+  "zh": {
+    "headline": "从葡萄牙海域到美属萨摩亚，一条最优航线缺什么数据？",
+    "opening": "Amelie Chen 最初怀疑，海洋范围这么大、变量这么多，真的有办法为船只算出最快航线吗？在葡萄牙研究这个问题之后，她还想把方法带回家乡美属萨摩亚。这个转折让她碰到了一个比算法更基础的问题，当地海洋数据从哪里来？",
+    "design_heading": "让海流改变每一时刻的可达范围",
+    "design": "作者用哈密顿–雅可比–贝尔曼方程计算船只在给定时间内可以抵达的区域。她在里斯本、丰沙尔和蓬塔德尔加达之间建立模拟航程，改变航速、方向和海流条件，观察最早可以在什么时候到达。\n\n模拟中，顺向海流能帮助推进，旋转强烈的流场则增加了规划困难。更高航速可以缩短行程，也会提高能耗。慢一点并借助有利洋流，有时反而更节省燃料。",
+    "findings_heading": "一台采集数据的实物，以及尚未完成的验证",
+    "findings": "面对南太平洋数据不足的问题，她利用再利用材料制作了遥控水下航行器，用于记录水质、水温和盐度。作者把将这些信息接入航线算法列为后续工作。\n\n这段研究里既有实物也有模拟。前者服务于当地环境数据采集，后者负责比较航线。不能因为有了遥控航行器，就认定算法已经在家乡海域完成了自主航行验证。",
+    "takeaway": "给每一个模型输入标出来源和地理范围。再分别用数据充分和数据稀疏的情况规划同一条路线，观察推荐航线对缺少哪些信息最敏感。"
+  },
+  "en": {
+    "headline": "What data are missing when a route planner moves from Portugal to American Samoa?",
+    "opening": "Amelie Chen initially doubted that a fastest route could be calculated across an ocean with so many variables. After studying the question in Portugal, she wanted to apply it in American Samoa, her home. That ambition raised a more basic question. Where would local ocean observations come from?",
+    "design_heading": "Let currents change the reachable area",
+    "design": "Chen used the Hamilton–Jacobi–Bellman equation to calculate the region a vessel could reach over time. She simulated trips between Lisbon, Funchal and Ponta Delgada, varying vessel speed, heading and currents to investigate arrival times.\n\nFavorable currents helped propulsion, while strongly rotating flow made navigation harder. Greater speed shortened travel at an energy cost. Slower movement that exploited favorable flow could improve fuel efficiency.",
+    "findings_heading": "A physical data collector and a remaining validation gap",
+    "findings": "To address limited South Pacific data, Chen built a remotely operated underwater vehicle from repurposed materials to collect water quality, temperature and salinity information. Integrating the observations into the planning algorithms was a future goal.\n\nThe hardware collected local information. The simulation compared routes. Owning a working vehicle does not establish that it autonomously followed the planned routes in American Samoa.",
+    "takeaway": "Record the source and geographic coverage of each environmental input. Plan the same trip with dense and sparse observations and identify which missing information changes the recommendation most."
+  }
+}

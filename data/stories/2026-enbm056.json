@@ -1,0 +1,56 @@
+{
+  "id": 27791,
+  "chart": {
+    "caption": {
+      "zh": "初次小样本比较中的字符错误率",
+      "en": "Character error rate in the initial small dataset"
+    },
+    "maximum": 100,
+    "rows": [
+      {
+        "zh": "一个通道",
+        "en": "One channel",
+        "value": 51.05,
+        "display": "51.05%"
+      },
+      {
+        "zh": "两个通道",
+        "en": "Two channels",
+        "value": 55.58,
+        "display": "55.58%"
+      },
+      {
+        "zh": "三个通道",
+        "en": "Three channels",
+        "value": 55.18,
+        "display": "55.18%"
+      }
+    ],
+    "note": {
+      "zh": "数值越低，字符错误越少。数据来自 ISEF 摘要，应与后续的词错误率分开比较。",
+      "en": "Lower means fewer character errors. The ISEF abstract reports word errors separately for a later dataset."
+    }
+  },
+  "related": [
+    28009,
+    28794
+  ],
+  "zh": {
+    "headline": "发不出声音时，唇形和肌电能否一起还原想说的话？",
+    "opening": "Eunseok Yang 在摘要中写到，祖母中风后失去表达能力的经历促使他思考这个问题。即使听不到声音，口唇运动和肌肉活动仍可能留下线索。他想把这些线索变成日常可用的沟通工具。",
+    "design_heading": "更多传感器是否真的帮了忙？",
+    "design": "作者自制了一块成本约 285 美元的表面肌电电路板，在小规模数据上比较一至三个通道。结果有些反直觉，单通道字符错误率为 51.05%，低于双通道的 55.58% 和三通道的 55.18%。他还比较了将唇部视频和肌电信息结合的不同方法。",
+    "findings_heading": "另一组测试换了数据，也换了指标",
+    "findings": "在包含四名参与者的后续数据集上，视觉语音模型微调后的词错误率从 19.1% 降到 9.8%。这是词层面的比较。前一轮统计字符，样本和模型也不同，不能把两组数值拼成一条进步曲线。",
+    "takeaway": "如果设备必须便于佩戴，增加通道带来的额外负担是否换来了稳定收益？需要哪些新用户的数据来判断？"
+  },
+  "en": {
+    "headline": "Can lip movement and muscle signals help recover silent speech?",
+    "opening": "Eunseok Yang describes a grandmother losing the ability to communicate after a stroke as the motivation for the project. Lip motion and muscle activity might still carry information even when no voice is audible. Yang wanted a practical way to use those cues.",
+    "design_heading": "Did more sensors actually help?",
+    "design": "Yang built a surface electromyography circuit board for about $285. In a small dataset, one channel produced a character error rate of 51.05%, lower than 55.58% with two and 55.18% with three. The project also compared ways of combining lip video and muscle signals.",
+    "findings_heading": "A second test changed the data and the metric",
+    "findings": "On a later dataset with four participants, fine-tuning a visual speech model reduced word error rate from 19.1% to 9.8%. The earlier figures measured errors in characters on different data. Joining both sets into one improvement curve would misrepresent the tests.",
+    "takeaway": "For a wearable device, do extra channels offer a reliable gain in exchange for their added burden? What evidence from new users would help decide?"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": 28794,
+  "related": [
+    27005,
+    27908
+  ],
+  "zh": {
+    "headline": "仿生手能不能从肌电信号中读出一个连续动作？",
+    "opening": "伸手拿杯子时，拇指和其他手指不是同时弯到固定角度。手会边接近杯壁边改变姿势。Aaditya Kambli 注意到，把肌电信号归入少数几种预设手势，会丢掉动作之间的过渡。RMST 因而尝试直接预测一串关节位置。",
+    "design_heading": "让模型学会手指之间的配合",
+    "design": "研究把表面肌电信号映射到多关节随时间变化的轨迹。模型利用递归结构和注意力机制，学习不同关节怎样协同运动。训练中一度出现的问题是，模型能靠重复相近的姿势获得看似不错的平均误差，手指却几乎不动。\n\n作者用逐步增加难度的训练方式改善时间序列学习，再压缩模型，检查新受试者和未见动作上的表现。最后，他把预测轨迹交给 MuJoCo，追问数字上合理的预测在运动学上是否做得到。",
+    "findings_heading": "快速输出并不保证每个动作都可执行",
+    "findings": "摘要报告模型占用减少 19.35%，单次推理耗时 8.97 毫秒。对未见受试者和新动作，预测相关性也有所改善。进入 MuJoCo 后，作者报告的运动学可行比例为 79.4%。\n\n这个比例回答的是姿态与运动约束问题。它没有测量握住杯子的稳定性、触觉反馈或使用者在现实中的完成率。",
+    "takeaway": "将误差曲线和手指运动回放放在一起。加入一个始终输出平均姿势的简单对照，就能检验指标是否会奖励一只几乎静止的手。"
+  },
+  "en": {
+    "headline": "Can a prosthetic hand recover a continuous gesture from muscle signals?",
+    "opening": "As a hand approaches a cup, the thumb and fingers adjust at different rates. Classifying a muscle signal as one of a few standard grips can discard that transition. Aaditya Kambli set out to predict a continuous sequence of joint positions instead.",
+    "design_heading": "Learning how the fingers move together",
+    "design": "RMST mapped surface electromyography to trajectories for multiple joints. Recursive processing and attention helped model their coordination. A difficult training failure was easy to miss. Predictions clustered around a familiar pose could achieve a respectable average error while barely moving the hand.\n\nKambli used a curriculum of increasing difficulty to stabilize learning over time, compressed the model and checked its performance on unfamiliar people and movements. He then took the predicted trajectories into MuJoCo to test whether the resulting motion was kinematically feasible.",
+    "findings_heading": "Fast inference still left infeasible motions",
+    "findings": "The author reports a 19.35% reduction in model footprint and an inference time of 8.97 milliseconds. Correlation improved on unseen participants and new movements. In MuJoCo, reported kinematic feasibility reached 79.4%.\n\nFeasibility addresses the motion constraints of the modeled hand. It leaves grip stability, tactile feedback and task completion with a physical prosthesis open.",
+    "takeaway": "Show a replay of the fingers alongside the error curve. Include a baseline that always predicts the mean pose to check whether the scoring method rewards a hand that barely moves."
+  }
+}

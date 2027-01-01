@@ -1,0 +1,25 @@
+{
+  "id": 27668,
+  "related": [
+    27317,
+    28142
+  ],
+  "zh": {
+    "headline": "多给机器人一些通信机会，协作反而会变差吗？",
+    "opening": "两台机器人要一起完成任务，最直觉的做法是让它们多交流。但消息越多，接收方越可能忙于处理旧信息。等真正重要的更新到达，目标也许已经改变。Aiden Kwon 把这个矛盾变成一个可测试的问题，研究通信预算增加时，协作收益是否一直上升。",
+    "design_heading": "在任务中途改变目标",
+    "design": "作者搭建多智能体强化学习环境，让消息经过一个可能丢失信息的通信通道。除了带宽限制，还要考虑发送成本、拥塞和接收方负担。任务进行到一半时目标会改变，智能体既要记住有用的旧信息，又要判断何时必须更新。\n\nCLEAR 让发送方考虑接收者的状态，决定是否值得发出这条消息。每种配置设置 10 个随机种子，摘要报告了 300 回合的训练设置，并与基准方法比较。",
+    "findings_heading": "多发一条消息，值得吗？",
+    "findings": "模拟结果显示，通信预算提高后，任务收益并没有一直上升。作者报告，CLEAR 相对基准的每条消息成功效率平均提高 53.6%。这里的分母是消息量，不能把它改写成任务完成率增加 53.6 个百分点。\n\n项目获得软件设计学科四等奖。它验证的是通信策略，结论不依赖于已经造出某一款机器人。",
+    "takeaway": "在多机仿真里同时画两条曲线，一条是任务完成率，另一条是发送消息数。逐步限制带宽，观察精简通信从什么时候开始损害任务表现。"
+  },
+  "en": {
+    "headline": "Can giving robots more chances to talk make cooperation worse?",
+    "opening": "More communication sounds useful when two agents share a task. But a receiver busy processing old messages may miss a critical update when the goal changes. Aiden Kwon turned that tension into a testable question. Does a larger communication budget always buy better cooperation?",
+    "design_heading": "Change the goal halfway through the episode",
+    "design": "Kwon built a multi-agent reinforcement learning environment with uncertain message delivery. Bandwidth, transmission cost, congestion and receiver overload could all affect performance. A mid-episode goal switch forced agents to retain useful information and recognize when an update mattered.\n\nCLEAR gave the sender a way to consider the receiver’s state before sending a message. The abstract describes a 300-episode training setup and ten random seeds per configuration, with comparisons against baseline methods.",
+    "findings_heading": "How much did each message buy?",
+    "findings": "Performance did not rise consistently with a larger communication budget. The author reports a mean improvement of 53.6% over baselines in success per message. Message volume is part of that denominator. The figure cannot be interpreted as a 53.6 percentage point gain in task completion.\n\nThe project received a Fourth Award in Software Design. Its evidence concerns the communication policy, which can be studied independently of a particular robot body.",
+    "takeaway": "Plot mission success and message count separately in a multi-robot simulation. Reduce bandwidth step by step and identify the point where sending fewer messages begins to hurt performance."
+  }
+}

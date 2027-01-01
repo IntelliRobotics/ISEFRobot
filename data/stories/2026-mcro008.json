@@ -1,0 +1,25 @@
+{
+  "id": 27966,
+  "related": [
+    28609,
+    28301
+  ],
+  "zh": {
+    "headline": "椰壳滤材拦住污染物之后，还会发生什么？",
+    "opening": "Vera Wang 此前研究过用椰壳纤维过滤海水。过滤把污染物留在材料上，却没有回答这些物质后来去了哪里。她把新的研究问题转向随这种天然材料存在的真菌。",
+    "design_heading": "从过滤装置转向微生物现象",
+    "design": "这次研究关注椰壳纤维中的真菌与防晒剂成分、塑料等污染物之间的关系。工程阶段关心有多少物质被留住，这一阶段关心的是观察到的相互作用能说明什么。",
+    "findings_heading": "相互作用离彻底降解有多远？",
+    "findings": "项目报告了多种与这些污染物相关的真菌观察结果。作者据此讨论环境修复的潜力。仅凭摘要里描述的生长现象，不能确定有多少污染物被完全分解，也无法判断产物对整个海洋环境的影响。",
+    "takeaway": "一份报告中的“截留”“发生变化”和“完全消失”各自需要什么证据？把这些词分开，就能看出这项延续研究为什么转到了微生物学。"
+  },
+  "en": {
+    "headline": "What happens after coconut fibre traps a pollutant?",
+    "opening": "Vera Wang had previously explored coconut husk fibre as a seawater filter. A filter can retain material without telling us where that material ultimately goes. Her next research question concerned fungi associated with the natural fibre.",
+    "design_heading": "From a filtration device to a microbial question",
+    "design": "The study examined the relationship between fungi associated with coconut fibre and pollutants including sunscreen ingredients and plastics. The earlier engineering question concerned retention. The new one concerned what the biological observations could establish.",
+    "findings_heading": "How far is an interaction from complete degradation?",
+    "findings": "The project reports observations involving different fungi and pollutants and discusses potential environmental relevance. Growth observations alone leave open how much material was fully broken down and what impact the remaining products might have in an ocean ecosystem.",
+    "takeaway": "What evidence would distinguish retention, transformation and complete disappearance? Separating these claims helps explain the shift toward microbiology in this continuation."
+  }
+}

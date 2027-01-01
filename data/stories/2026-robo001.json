@@ -1,0 +1,25 @@
+{
+  "id": 27533,
+  "related": [
+    28504,
+    28387
+  ],
+  "zh": {
+    "headline": "穿过一张 A3 纸大小的赛门，怎样知道无人机飞得准不准？",
+    "opening": "要让一架微型无人机高速穿门，除了教会它转弯，还得知道它在空中究竟在哪里。昂贵的动作捕捉系统会让这类研究难以进入普通教室。Maurice Zemp 决定同时解决训练环境和位置测量两个问题。",
+    "design_heading": "一边造虚拟赛道，一边搭测量系统",
+    "design": "作者用 Rust 开发竞速模拟器，让强化学习策略练习按指定顺序穿过不同赛门。真实飞行时，他用普通红外摄像头配合基于 OpenCV 的自制动作捕捉系统，估计微型无人机的位置和姿态。\n\n训练和实飞使用统一的操作界面。这样，同一套控制策略从虚拟赛道转到真实场地后，可以继续用可比的任务检查它是否还能准确穿门。",
+    "findings_heading": "三项成绩，对应三个环节",
+    "findings": "作者报告，训练不到一小时后，策略在仿真赛道上已接近最优用时。自制定位系统在教室大小的空间内平均偏差为 5 毫米，成本不超过 100 瑞士法郎。实际飞行中，无人机穿过 A3 大小的赛门时速度最高达 25 千米每小时。\n\n5 毫米是测量系统的偏差，不能当作轨迹跟踪误差。实飞速度也需要与仿真训练时长分开理解。",
+    "takeaway": "在纯仿真赛道中，给控制器保留带噪声的位置估计，同时另存仿真真值。分别画出定位误差和穿门偏差，就能看出失败时是位置估错了，还是动作没有跟上。"
+  },
+  "en": {
+    "headline": "How do you measure a drone racing through a gate the size of A3 paper?",
+    "opening": "Teaching a nanocopter to turn is only part of the challenge. A researcher also needs to know where it actually flew. Expensive motion capture can put the experiment beyond an ordinary classroom. Maurice Zemp tackled training and measurement together.",
+    "design_heading": "Build a virtual racetrack and a tracking system",
+    "design": "Zemp wrote a racing simulator in Rust and trained a reinforcement learning policy to fly through prescribed sequences of gates. For physical flights he paired ordinary infrared cameras with a custom OpenCV-based system to estimate the aircraft’s position and orientation.\n\nA shared interface connected simulated training to deployment. That made it possible to take a learned policy into a physical course and examine whether it could still pass through the gates.",
+    "findings_heading": "Three numbers from three different stages",
+    "findings": "The author reports near-optimal simulated course times after less than an hour of training. The tracking system averaged 5 mm of deviation in a classroom-sized space and cost at most 100 Swiss francs. In real flights the nanocopter passed through A3-sized gates at up to 25 km/h.\n\nThe 5 mm figure describes the measuring system. It cannot stand in for trajectory tracking error. The flight speed and simulation training time also belong to different stages.",
+    "takeaway": "In a virtual race, give the controller a noisy position estimate while logging simulator ground truth independently. Plot localization error and gate-crossing deviation separately to see which one preceded a miss."
+  }
+}

@@ -1,7 +1,7 @@
 # Can one structure produce two target shapes?
 
 **2025 · ROBO008T · Alexander Reimer and Matteo Friedrich**<br>
-[ISEF abstract](https://abstracts.societyforscience.org/Home/FullAbstract?projectId=26107) · [Author's figures](https://alexreimer.de/en/projects/mnns/summary/) · [Simulation code](https://github.com/Alexander-Reimer/Simulation-of-MNNs) · [Earlier paper in German](https://github.com/Alexander-Reimer/Simulation-of-MNNs/blob/paper/2024/JuFo_bundesweit/main.pdf)
+[Read the full project story](../projects/2025-robo008t.md) · [ISEF abstract](https://abstracts.societyforscience.org/Home/FullAbstract?projectId=26107) · [Author's figures](https://alexreimer.de/en/projects/mnns/summary/) · [Simulation code](https://github.com/Alexander-Reimer/Simulation-of-MNNs) · [Earlier paper in German](https://github.com/Alexander-Reimer/Simulation-of-MNNs/blob/paper/2024/JuFo_bundesweit/main.pdf)
 
 ## Why this matters for mechanical design { #value }
 

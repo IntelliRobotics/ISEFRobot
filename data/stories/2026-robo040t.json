@@ -1,0 +1,50 @@
+{
+  "id": 28387,
+  "chart": {
+    "caption": {
+      "zh": "两套模拟器报告的碰撞率",
+      "en": "Reported collision rates by simulator"
+    },
+    "maximum": 10,
+    "rows": [
+      {
+        "zh": "AirSim",
+        "en": "AirSim",
+        "value": 2,
+        "display": "2%"
+      },
+      {
+        "zh": "MockSim",
+        "en": "MockSim",
+        "value": 7,
+        "display": "7%"
+      }
+    ],
+    "note": {
+      "zh": "刻度为 0–10%。两套环境的场景构成可能不同。数据取自 ISEF 摘要。",
+      "en": "The scale runs from 0 to 10%. Scenes may differ across engines. Both values come from the ISEF abstract."
+    }
+  },
+  "related": [
+    28536,
+    23219
+  ],
+  "zh": {
+    "headline": "没有地图，无人机怎么决定下一步往哪飞？",
+    "opening": "一架搜救无人机到了陌生的废墟边缘。卫星定位不可用，前方有两条通道，一条朝向目标却看不清尽头，另一条绕远但更容易观察。DroneSuite 要解决的，就是飞行器怎样在每一步做出这样的取舍。这个场景解释了研究动机，团队的测试在模拟器里完成。",
+    "design_heading": "把“哪里能飞”画成一张会更新的图",
+    "design": "Satyaki Maitra 和 Harshil Shah 让虚拟无人机从激光雷达和深度相机获取观测。它每走一段，就把新看到的障碍和空地补进同一张空间地图。每片区域的颜色代表目前对通行可行性的判断。\n\n规划器先剔除危险区域，再给剩下的候选航点打分。一个位置靠近目的地有价值，能看清未知区域也有价值。算法在两者间取舍，底层控制器负责把航点变成四旋翼的动作。作者报告，单核消费级处理器每步计算耗时低于 71 毫秒。",
+    "findings_heading": "飞到终点，途中仍可能发生碰撞",
+    "findings": "团队在两套模拟器里累计运行数千回合。AirSim 中任务完成率为 100%，碰撞率为 2%。自研 MockSim 中，完成率约 99%，碰撞率为 7%。后一个环境的碰撞率相差更明显，值得进一步追问两个模拟器中传感器和障碍布局有什么差别。\n\n作者当月的通讯把实体无人机列为后续方向。这些数字描述的是虚拟飞行。公开摘要没有提供逐回合记录，也没有解释两套环境之间差异的成因。",
+    "takeaway": "让每次飞行都留下“到达目标”和“途中碰撞”两个独立结果。评审时拿出一条成功抵达却有接触的轨迹，就能讲清楚为什么单看完成率会遗漏风险。"
+  },
+  "en": {
+    "headline": "How does a drone choose its next move without a map?",
+    "opening": "Imagine a search drone at the edge of a damaged building. Satellite navigation is unavailable. One corridor points toward the goal but ends out of sight. A detour would reveal more of the space. DroneSuite tackles that choice at each step. The team tested its answer in virtual environments.",
+    "design_heading": "A map of where the drone can fly",
+    "design": "Satyaki Maitra and Harshil Shah combined LiDAR and depth-camera observations in a persistent map. As the drone moved, it revised its estimate of how safe and feasible each region was to cross. A heatmap preserved information gathered earlier in the flight.\n\nThe planner discarded hazardous regions before weighing the remaining waypoints. A candidate could help by moving closer to the goal or by revealing uncertain terrain. A lower-level controller translated the selected waypoint into motion. The team reported less than 71 milliseconds of computation per step on a single consumer CPU core.",
+    "findings_heading": "Why arrival and collision need separate counts",
+    "findings": "Across thousands of episodes, AirSim yielded 100% task completion and a 2% collision rate. In the team’s MockSim, the corresponding figures were about 99% and 7%. The larger difference in collisions raises a useful question about the obstacles and sensing conditions in each environment.\n\nThe team’s update that month described physical flights as future work. The abstract gives aggregate figures for simulated flights. It leaves the cause of the gap between environments open.",
+    "takeaway": "Log arrival and contact separately for each flight. A replay in which the drone reaches the target after touching an obstacle shows exactly what a completion score can miss."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": 27514,
+  "related": [
+    28319,
+    28842
+  ],
+  "zh": {
+    "headline": "两只显微镜头，能不能把微小表面拼成立体模型？",
+    "opening": "焊缝或不规则微小样品从单一角度拍摄时，有些起伏会被遮住。Filip Lajciak 想利用两个镜头看到的细微位置差别恢复深度，再把不同角度的结果拼在一起。",
+    "design_heading": "让镜头围绕样品转动",
+    "design": "早期装置使用铝框架和旋转导轨。后续版本将尺寸缩小约一半，并把光学部件做成可与工业机械臂配合的模块。相机得到左右图像，软件寻找对应位置，利用视差和三角测量生成三维点云。",
+    "findings_heading": "一张点云背后有两套协作的系统",
+    "findings": "板载计算机负责处理图像与坐标，微控制器负责带动机构。作者用 ROS 和 RViz 把相机画面、视差、点云与设备状态放在同一个观察界面。摘要展示了系统如何工作，但未报告与标准样块对照的整体尺寸误差。",
+    "takeaway": "最后的模型若出现重影，怎样分辨是左右图像没有匹配好，还是转动机构的角度不够准确？这说明嵌入式系统需要把计算和机械动作放在一起看。"
+  },
+  "en": {
+    "headline": "Can two microscope views reconstruct a tiny surface in 3D?",
+    "opening": "A single angle can hide the relief of a weld or an irregular microscopic specimen. Filip Lajciak used small differences between two viewpoints to recover depth and combine views from several angles.",
+    "design_heading": "Move the optics around the sample",
+    "design": "Early hardware used an aluminium frame and rotary guides. Later versions roughly halved the size and made the optical unit modular enough for an industrial robot arm. Software matched points in the left and right images and converted disparity into a point cloud through triangulation.",
+    "findings_heading": "Two coordinated systems behind a point cloud",
+    "findings": "An onboard computer processed images and coordinates, while a microcontroller operated the mechanism. ROS and RViz brought camera images, disparity, points and device status into one view. The abstract describes the working system but gives no overall dimensional error against a reference part.",
+    "takeaway": "If duplicate edges appear in a scan, did image matching fail or was the rotation angle inaccurate? This is the embedded systems challenge of connecting computation to mechanical motion."
+  }
+}

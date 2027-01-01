@@ -1,0 +1,25 @@
+{
+  "id": 23219,
+  "related": [
+    28387,
+    28009
+  ],
+  "zh": {
+    "headline": "导航听懂了“从那个人身后过去”，还得看懂什么？",
+    "opening": "一张静态地图能告诉你哪儿有门，却不一定能解释门前那个人打算往哪边走。对需要听从自然语言指令的导航系统而言，一句话里的参照物随时可能移动。Jasmine Liu 把人的动作加入虚拟场景，研究智能体能否把语言指令和正在发生的事件联系起来。",
+    "design_heading": "在模拟器里安排会行动的人",
+    "design": "AAVLN 把任务分成两个相互配合的部分。模拟器提供虚拟人物及其动作，导航智能体则要识别场景中发生的变化，结合指令选择下一步。跨模态模型把视觉、文字和声音等线索联系起来。\n\n研究者还做了消融实验，改变系统可用的信息来源，观察相同的导航问题是否变难。这样就可以追问，真正带来帮助的是哪类观察。",
+    "findings_heading": "看得见动作和听得懂指令要一起检验",
+    "findings": "作者报告，框架在所做的比较中优于其他方法，消融结果也支持结合视觉和语言理解动态事件。官方摘要没有列出各方法的具体得分、路线长度或失败分布。\n\n这项研究获得 2023 年机器人与智能机器学科四等奖。项目的出发点是为视障者提供导航帮助，参赛材料给出的核心证据来自虚拟场景中的智能体测试。",
+    "takeaway": "把同一条走廊设置成无人、有人静止和有人移动三种情形。固定指令和起点，分别拿掉动作信息或语言信息，看新增的错误集中在哪里。"
+  },
+  "en": {
+    "headline": "What does a navigator need to understand when a landmark moves?",
+    "opening": "A static map can show where a door is. It may tell us very little about which way the person in front of it is about to walk. For an agent following spoken directions, a reference in the instruction can move. Jasmine Liu brought human actions into virtual scenes to study that problem.",
+    "design_heading": "Give the simulated people something to do",
+    "design": "AAVLN paired a simulator containing virtual people and their actions with an agent that recognized events and chose a path in response to instructions. A cross-modal model connected cues from vision, text and sound.\n\nLiu also changed what information the system could use and examined what happened to navigation. These ablation comparisons ask which observations actually help the agent interpret the scene.",
+    "findings_heading": "Test the action together with the instruction",
+    "findings": "The author reports stronger performance than the comparison methods and evidence from ablations for combining visual and language information. The official abstract does not list individual method scores, route lengths or a distribution of failures.\n\nThe project earned a 2023 Fourth Award in Robotics and Intelligent Machines. The motivation was navigation assistance for people with visual impairments. The core evidence concerns an agent in simulated scenes.",
+    "takeaway": "Use the same corridor with nobody present, a stationary person and a moving person. Keep the instruction and start fixed. Remove motion or language cues in turn and locate the extra errors."
+  }
+}

@@ -34,7 +34,7 @@ class Page(HTMLParser):
                 self.links.append(ref)
 
 
-def verify(site: Path, projects):
+def verify(site: Path, projects, library):
     pages = {
         file.relative_to(site).as_posix().removesuffix("index.html"):
         Page(file.read_text(encoding="utf-8"))
@@ -60,7 +60,7 @@ def verify(site: Path, projects):
     for xml in (site / "sitemap.xml", site / "en" / "sitemap.xml"):
         index = json.loads((xml.parent / 'search.json').read_text('utf-8'))
         locations = {item['location'] for item in index['items']}
-        assert all(f"cases/#p-{p['id']}" in locations for p in projects)
+        assert all(f"projects/{p['slug']}/" in locations for p in library.values())
         for entry in ET.parse(xml).getroot():
             pairs[entry.findtext("{*}loc")] = {v.get('hreflang'): v.get('href')
                                               for v in entry.findall('{*}link')}
@@ -84,11 +84,26 @@ def verify(site: Path, projects):
             errors.append(f"{path} translation: {page.other}, expected {PREFIX + other}")
         if pairs.get(page.canonical) != {"en": root + "en/" + stem, "zh": root + stem}:
             errors.append(f"{path} invalid translation in sitemap")
+        prefix = "en/" if en else ""
         if stem == "cases/":
             for p in projects:
-                if f"p-{p['id']}" not in page.ids or not any(
+                dest = f"{PREFIX}{prefix}projects/{p['slug']}/"
+                if dest not in page.links or f"p-{p['id']}" not in page.ids or not any(
                         url.endswith(f"projectId={p['id']}") for url in page.links):
                     errors.append(f"{path} missing project or source: {p['id']}")
+        if stem == "rules/categories/":
+            for p in library.values():
+                if p["category_example"]:
+                    target = root + prefix + "projects/" + p["slug"] + "/"
+                    entries = [ref for ref in page.links if urljoin(page.canonical, ref).split("?")[0] == target]
+                    if len(entries) < 2 or f"example-{p['id']}" not in page.ids:
+                        errors.append(f"{path} missing story links for {p['code']}")
+        if stem.startswith("projects/"):
+            if not {"story", "design", "findings", "takeaway", "sources", "related"} <= page.ids:
+                errors.append(f"{path} incomplete article")
+            record = next((p for p in library.values() if stem == f"projects/{p['slug']}/"), None)
+            if not record or not any(ref.endswith(f"projectId={record['id']}") for ref in page.links):
+                errors.append(f"{path} missing or mismatched source")
         for href in page.links:
             links += 1
             u = urlsplit(urljoin(root + path, href))
@@ -103,4 +118,4 @@ def verify(site: Path, projects):
                 errors.append(f"{path} missing anchor {href}")
     if errors:
         raise ValueError(f"{len(errors)} release errors\n" + "\n".join(errors[:25]))
-    print(f"Verified {len(pages)} pages, {len(projects)} bilingual projects, {links} link references.")
+    print(f"Verified {len(pages)} pages, {len(library)} bilingual stories, {len(projects)} project cards, {links} link references.")

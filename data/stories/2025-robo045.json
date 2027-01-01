@@ -1,0 +1,25 @@
+{
+  "id": 27005,
+  "related": [
+    28794,
+    25777
+  ],
+  "zh": {
+    "headline": "外骨骼怎样知道，人想往哪里动、还差多少力？",
+    "opening": "看见一段动作变慢，并不能直接知道使用者打算停下来，还是想继续却使不上力。对外骨骼而言，两种情况需要的帮助完全不同。Chinmayi Goyal 在 MyoAssist 里把动作意图、运动能力评估和实时助力放进同一个控制问题。",
+    "design_heading": "用肌电读意图，让力学模型反馈动作",
+    "design": "系统从肌电信号估计使用者的运动意图。基于物理规律的神经肌肉力学模型描述动作如何产生，控制器则利用双智能体强化学习调整补偿。这样可以在标准化动作中观察施加助力之后，运动轨迹怎样改变。\n\n这里有两层证据。底层力学模型此前用临床数据做过验证。学生要回答的另一个问题是，新控制方式在不同运动能力条件下能否把动作带向目标。",
+    "findings_heading": "99.2% 这个数字衡量了什么？",
+    "findings": "作者在肌少症和神经退行性疾病相关的标准生物力学任务中报告，补偿后的动作模拟接近健康运动，准确度为 99.2%。摘要没有展开该指标的逐项算法、样本分布和每个动作的误差，因此这个数字不能解释为患者康复率。\n\n项目获得 2025 年机器人与智能机器学科一等奖。摘要支持把它当作控制模型研究的例子，无法确认团队是否制造并展示了完整实体外骨骼。",
+    "takeaway": "准备两张对照图。一张说明原模型为什么能代表研究对象，另一张在同一模型上比较关闭助力、固定助力和新控制器。这样评委能看清哪些证据来自已有研究，哪些来自你自己的设计。"
+  },
+  "en": {
+    "headline": "How can an exoskeleton tell what motion a person intends?",
+    "opening": "A slowing movement could mean that someone wants to stop. It could also mean they want to continue and lack the strength. Those situations call for very different assistance. Chinmayi Goyal brought intent estimation, assessment of movement limitations and adaptive assistance together in MyoAssist.",
+    "design_heading": "Read the intent, then model the assisted movement",
+    "design": "The system used muscle signals to estimate movement intent. Physics-based neuromechanical models represented how movement develops, while a two-agent reinforcement learning framework adjusted compensatory assistance. Standardized tasks made it possible to examine the resulting motion.\n\nTwo distinct claims matter here. Earlier work had validated the underlying models against clinical data. The new controller still had to demonstrate whether it could steer movement toward a target under different impairment conditions.",
+    "findings_heading": "What does the reported 99.2% measure?",
+    "findings": "Goyal reports 99.2% accuracy in mimicking near-healthy movement with compensation on standardized biomechanics tasks involving sarcopenia and neurodegenerative conditions. The abstract does not detail the scoring formula, sample distribution or errors for each movement. This percentage cannot be read as a patient recovery rate.\n\nMyoAssist received the 2025 First Award in Robotics and Intelligent Machines. Its abstract supports a case study of controller evaluation. Construction or exhibition of a complete physical exoskeleton remains unconfirmed.",
+    "takeaway": "Prepare one figure showing why the underlying model is credible and another comparing unassisted movement, fixed assistance and the new controller on that same model. This separates inherited evidence from the contribution of the student design."
+  }
+}

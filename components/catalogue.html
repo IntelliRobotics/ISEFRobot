@@ -16,19 +16,20 @@
     {% set kind = 'grand' if p.rank else 'special' if p.special is defined else 'finalist' %}
     {% set source = p.year|string ~ '-' ~ kind %}
     {% set record = p[lang] %}
-    <section id="p-{{ p.id }}" class="ir-card" data-year="{{ p.year }}" data-type="{{ p.evidence }}" data-award="{{ kind }}" data-terms="{{ p.zh.name }} {{ p.en.name }} {{ p.category }} {{ p['en' if zh else 'zh'].finding }} {{ p['en' if zh else 'zh'].interpretation }}">
-      <div class="ir-card-line"><span>{{ p.year }} · {{ p.code }}</span><b>{{ labels[p.evidence] }}</b></div>
-      <h2>{{ record.name }}</h2>
-      <div class="ir-award" data-kind="{{ kind }}">{% if p.rank %}{{ t('学科奖 · ','Grand Award · ') }}{{ ranks[p.rank] }}{% elif p.special is defined %}{{ p.special[lang] }}{% else %}{{ awards.finalist }}{% endif %}</div>
-      <p>{{ record.finding }}</p>
-      <p class="ir-note">{{ record.interpretation }}</p>
-      <details class="ir-origin"><summary>{{ t('原题与作者','Original title and authors') }}</summary><p lang="en">{{ p.title }}</p><p lang="en">{{ p.by }}</p></details>
+    {% set url = ('/ISEFRobot/' if zh else '/ISEFRobot/en/') ~ 'projects/' ~ p.slug ~ '/' %}
+    <section id="p-{{ p.id }}" class="ir-card" data-year="{{ p.year }}" data-type="{{ p.evidence }}" data-award="{{ kind }}" data-terms="{{ p.zh.name }} {{ p.en.name }} {{ p.title }} {{ p.category }} {{ p.subject_zh }} {{ p.zh.finding }} {{ p.en.finding }} {{ p.zh.interpretation }} {{ p.en.interpretation }} {{ p.story.zh.headline }} {{ p.story.en.headline }}">
+      <a href="{{ url }}" class="ir-story-link" aria-label="{{ t('阅读项目故事','Read the story') }} · {{ p.code }} · {{ record.name }}">
+        <div class="ir-card-line"><span>{{ p.year }} · {{ p.code }}</span><b>{{ labels[p.evidence] }}</b></div>
+        <h2>{{ record.name }}</h2>
+        <div class="ir-award" data-kind="{{ kind }}">{% if p.rank %}{{ t('学科奖 · ','Grand Award · ') }}{{ ranks[p.rank] }}{% elif p.special is defined %}{{ p.special[lang] }}{% else %}{{ awards.finalist }}{% endif %}</div>
+        <p class="ir-card-question">{{ p.story[lang].headline }}</p>
+        <p>{{ record.finding }}</p>
+        <span class="ir-by" lang="en">{{ p.by }}</span>
+      </a>
       <div class="ir-refs">
-        {% if p.article is defined %}<a href="{{ p.article }}/" class="ir-read">{{ t('案例解读','Case study') }} →</a>{% endif %}
+        <a href="{{ url }}" class="ir-read" aria-label="{{ t('阅读项目故事','Read the story') }} · {{ p.code }}">{{ t('阅读项目故事','Read the story') }} →</a>
         <a href="https://abstracts.societyforscience.org/Home/FullAbstract?projectId={{ p.id }}">{{ t('官方摘要','Abstract') }} ↗</a>
         {% if source in sources %}<a href="{{ sources[source] }}">{{ t('获奖记录','Award list') }} ↗</a>{% endif %}
-        {% for item in p.links|default([]) %}<a href="{{ item.url }}">{{ item[lang] }} ↗</a>{% endfor %}
-        <a class="ir-anchor" href="#p-{{ p.id }}" aria-label="{{ t('定位案例','Permalink to') }} {{ p.code }}">#</a>
       </div>
     </section>
   {% endfor %}

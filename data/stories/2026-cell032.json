@@ -1,0 +1,25 @@
+{
+  "id": 28155,
+  "related": [
+    28432,
+    28375
+  ],
+  "zh": {
+    "headline": "为什么脑损伤后的保护反应也可能限制修复？",
+    "opening": "脑组织受损后，损伤周围会形成一道由细胞参与构成的边界。这道边界具有保护作用，但能继续产生不同细胞的神经干细胞也可能减少。Ashley Hein 追问这两件事是否存在联系。",
+    "design_heading": "把注意力放到细胞之间的信号",
+    "design": "作者把动物模型中的细胞数据和其他细胞层面的证据放在一起，关注反应性星形胶质细胞与神经干细胞之间的信号。研究要解释的是，周围环境如何影响干细胞继续保持原有状态，或走向某一条分化路径。",
+    "findings_heading": "一种能同时解释两面现象的假说",
+    "findings": "作者提出，局部信号可能促使更多干细胞进入特定的前体细胞谱系。这可能有助于形成损伤附近的保护性结构，也可能缩小仍可继续参与修复的干细胞储备。研究停留在模型与细胞机制层面，无法直接说明人体恢复结果。",
+    "takeaway": "当一个过程既产生眼前的保护作用，又可能付出长期代价，应该在哪些时间尺度上分别描述它的影响？"
+  },
+  "en": {
+    "headline": "Why might protection after brain injury also limit repair?",
+    "opening": "After injury, cells help form a boundary around damaged brain tissue. That boundary can be protective, yet the pool of neural stem cells available for repair may diminish. Ashley Hein investigated a possible connection.",
+    "design_heading": "Look at communication between cells",
+    "design": "Hein brought together observations from a mouse model and other cellular evidence concerning signals between reactive astrocytes and neural stem cells. The question was how the surrounding environment might influence whether stem cells retained their state or followed a particular developmental path.",
+    "findings_heading": "One explanation for two outcomes",
+    "findings": "The author suggests that local signals may push more stem cells toward a particular precursor lineage. This could support a protective structure while reducing the remaining pool of stem cells. The work concerns model and cellular evidence and cannot establish recovery outcomes in people.",
+    "takeaway": "When a process may provide immediate protection at a longer-term cost, which time scales do we need to distinguish in the evidence?"
+  }
+}

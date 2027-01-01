@@ -1,0 +1,25 @@
+{
+  "id": 27806,
+  "related": [
+    26107,
+    28306
+  ],
+  "zh": {
+    "headline": "同一个折纸结构，还有没有模拟器漏掉的折法？",
+    "opening": "从一个初始姿态推动连杆，仿真往往只会沿着当前这条路径走下去。折纸和连杆却可能有好几种截然不同的运动方式。Hikaru Kuribayashi 想让一次探索有机会发现多个运动分支。",
+    "design_heading": "用同一种语言表示折痕和连杆",
+    "design": "作者把顶点或关节看成节点，将折痕或杆件看成连接。边长偏离原值越多，模型赋予构型的人工能量越高。借助统计力学中的采样方法，系统既可以在一类可行构型附近搜索，也有机会跨到另一类。\n\n这个人工能量是帮助搜索的数学量。它不直接等于真实材料弯折时储存的能量。",
+    "findings_heading": "先数出已知答案，再研究瓢虫翅膀",
+    "findings": "在有解析结果的对照上，方法找到了四杆机构的四种运动模式和单顶点折纸的五种模式。之后用在瓢虫翅膀折叠模型上，作者识别出三个构型簇，并讨论菱形折痕与双稳态的关系。",
+    "takeaway": "若你的机器人有闭链机构，初始姿势会不会限制你找到的动作？可以先选一个已知所有运动分支的机构，检查模拟器有没有漏掉其中一支。"
+  },
+  "en": {
+    "headline": "Could a simulator miss an entirely different way to fold?",
+    "opening": "Push a linkage from one starting pose and a simulation may simply follow the current branch of motion. Origami and linkages can have several distinct ways to move. Hikaru Kuribayashi wanted one exploration to reveal multiple branches.",
+    "design_heading": "Describe creases and bars in the same language",
+    "design": "The project represented joints or vertices as nodes and bars or creases as edges. Deviations from original edge lengths raised an artificial energy. Statistical sampling explored neighborhoods of plausible configurations and could cross barriers between them.\n\nThis energy is a mathematical aid to exploration. It should not be interpreted as a direct measurement of energy stored in a physical fold.",
+    "findings_heading": "Count known modes before studying a ladybird wing",
+    "findings": "The method recovered four motion modes for a four-bar linkage and five for single-vertex origami, agreeing with analytical solutions. Applied to a ladybird wing model, it found three clusters. The author examined how a diamond-shaped crease pattern might support bistability.",
+    "takeaway": "Could the starting pose hide a branch of motion in a closed-chain robot? Test the simulator on a mechanism whose possible branches are already known."
+  }
+}

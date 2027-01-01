@@ -1,0 +1,25 @@
+{
+  "id": 28691,
+  "related": [
+    28301,
+    28319
+  ],
+  "zh": {
+    "headline": "微塑料的影响，是从海胆发育的哪一步开始显现的？",
+    "opening": "如果只在发育刚开始时观察，实验组和对照组可能看起来几乎一样。Kaylee Kiesow 想了解微塑料暴露与海胆幼体发育之间的联系，因而把重点放在变化出现的时间上。",
+    "design_heading": "让发育记录和生化指标并排出现",
+    "design": "作者比较了不同暴露条件下太平洋紫海胆的早期发育。除了观察幼体走到哪个阶段，她还关注与消化系统发育相关的一项酶指标。两种证据可以相互补充，也可能给出不同的信号。",
+    "findings_heading": "不同读数没有同时改变",
+    "findings": "作者报告，早期各组发育进度未见显著差异，第二天起才观察到差异。相应的酶指标在组间未见显著差异。研究提示，记录的形态变化并没有伴随这项生化读数同步变化。结论范围限于所研究的物种、条件和阶段。",
+    "takeaway": "同样以微塑料为主题，为什么这项归在地球与环境科学？与下方两项研究对比，核心问题在于环境影响，而另外两项研究检测装置和空间测绘。"
+  },
+  "en": {
+    "headline": "At what stage do differences appear in sea urchin development?",
+    "opening": "If observation ends early, groups exposed to different conditions may look much the same. Kaylee Kiesow focused on the timing of developmental differences associated with microplastic exposure in sea urchin larvae.",
+    "design_heading": "Read development alongside a biochemical measure",
+    "design": "The project compared early development of Pacific purple sea urchins across exposure conditions. Alongside the stage reached by the larvae, the author considered an enzyme indicator associated with digestive development. The observations could complement one another or diverge.",
+    "findings_heading": "The two readings did not change together",
+    "findings": "Kiesow reports no significant early difference in progression until the second day. The enzyme measure showed no significant difference between groups. The observed physical changes therefore had no matching change in this particular biochemical reading. The findings concern the species, stages and conditions examined.",
+    "takeaway": "Why is this an Earth and Environmental Sciences project? Compare the related projects below. One investigates environmental effects, another sensing hardware and a third spatial mapping."
+  }
+}

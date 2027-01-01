@@ -1,0 +1,50 @@
+{
+  "id": 28319,
+  "chart": {
+    "caption": {
+      "zh": "单次部署的成本估计",
+      "en": "Estimated cost per deployment"
+    },
+    "maximum": 7500,
+    "rows": [
+      {
+        "zh": "传统流程",
+        "en": "Conventional",
+        "value": 7500,
+        "display": "$7,500"
+      },
+      {
+        "zh": "自主航行器",
+        "en": "AUV",
+        "value": 300,
+        "display": "$300"
+      }
+    ],
+    "note": {
+      "zh": "来自 ISEF 摘要的估算。两种流程的具体成本组成未列出。",
+      "en": "The ISEF abstract gives these estimates without an itemized cost breakdown."
+    }
+  },
+  "related": [
+    28301,
+    26864
+  ],
+  "zh": {
+    "headline": "检测到一颗微塑料之后，水下机器人怎样把它放进三维地图？",
+    "opening": "一次采样可以告诉研究者水里有哪些颗粒，但若要辨认污染集中在哪一层水里，还得知道每份样品来自什么位置和深度。Yugo Igarashi 将自主航行、显微成像和空间定位放进同一台水下机器人，让采样结果能沿着航线排列起来。",
+    "design_heading": "从显微图像走到带坐标的数据",
+    "design": "机器人使用分层过滤单元收集样本，移动式显微相机在不同位置拍摄。项目描述的采样深度范围为 1 至 30 米。识别系统先定位颗粒，再判断材料类别并过滤环境干扰。\n\n随后，算法把带有空间位置的观测汇合起来，通过插值生成三维热图。图上每一个颜色值看起来都同样清楚，但有些位置有实际采样，有些位置只能依靠周围的观测推断。",
+    "findings_heading": "海上测试发现了什么？",
+    "findings": "作者报告，约一千米范围的海水调查在近表层发现了较高的模型毒性评分。与所用传统流程相比，分析时间缩短约 98%，单次部署成本估计从约 7,500 美元降至 300 美元。摘要另报 85% 至 90% 的准确率，未分列检测、材料识别和地图估计的各自误差。\n\n这是做过海上调查的实体机器人项目。热图中的毒性是算法赋予的估计值，不能替代对生物效应的直接测量。",
+    "takeaway": "如果只用虚拟机器人，可以在已知真实浓度的三维水域里隐藏一部分采样点。让机器人画完地图，再用保留点检查预测误差，特别标出离航迹最远的区域。"
+  },
+  "en": {
+    "headline": "How does an underwater robot put a microscopic particle on a 3D map?",
+    "opening": "A sample can reveal particles in water. Finding the depths where they concentrate also requires a reliable position for each sample. Yugo Igarashi brought navigation, microscopy and location together on an autonomous underwater vehicle so observations could be traced along a route.",
+    "design_heading": "From microscope images to observations with coordinates",
+    "design": "A layered filtration unit collected samples. A movable microscope camera imaged them across a reported depth range of 1 to 30 metres. The system located particles, classified material and filtered environmental noise.\n\nSpatial observations were then interpolated into three-dimensional heatmaps. A crucial distinction is easy to miss in a smooth map. Some positions carry measurements, while others rely on inference from neighboring samples.",
+    "findings_heading": "What did the sea trials reveal?",
+    "findings": "In seawater surveys covering approximately a kilometre, the author reports higher modeled toxicity scores near the surface. Against the stated conventional process, analysis time fell by about 98% and estimated cost per deployment dropped from about $7,500 to $300. The abstract also gives 85–90% accuracy without separate error figures for detection, classification and map reconstruction.\n\nThe vehicle operated at sea. Toxicity values in the visualization are algorithmic estimates. A direct measure of biological impact would require different evidence.",
+    "takeaway": "In a virtual water volume with known concentrations, withhold some sample positions. After the robot builds a map, compare its estimates at those positions, especially far from the survey track."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": 26411,
+  "related": [
+    26107,
+    28842
+  ],
+  "zh": {
+    "headline": "一根柔软的管子，怎样既能转弯又能听从控制？",
+    "opening": "柔软的管体比较容易顺着弯道改变形状，却也更难预测末端会指向哪里。Sai Spoorthi Maram 和 Jiya Joshi 希望为内窥操作设计一种更灵活的机器人。两人要在“容易弯”和“弯得可控”之间找到平衡。",
+    "design_heading": "先预测形变，再拍下真实运动",
+    "design": "团队将硅胶结构分成三段，并设置中央刚度调节机构。有限元分析用来预测受力后的局部形变，运动学模型用来研究各段弯曲后末端的位置和朝向。两种模型分别回答材料怎样变形、整根管子怎样转向。\n\n接着，液压控制装置让原型弯曲。研究者通过录像和运动跟踪检查转向过程，还把接触压力反馈给操作者，希望让人能够感知屏幕上看不清的受力变化。",
+    "findings_heading": "一段更大的弯曲角度能说明多少？",
+    "findings": "作者报告原型在弯曲角度和运动自由度方面有所改善，并能穿过多种通道模型。官方摘要没有给出完整的角度分布、接触力曲线或每种形状的通过率。\n\n这项获奖研究把仿真用在结构设计阶段，又用实体原型检查运动。通道模型里的通过能力只覆盖工程问题的一部分，不能由此判断实际临床风险。",
+    "takeaway": "给相同的输入压力，叠加三条轮廓线，分别表示期望形状、有限元预测和视频测量。比较不同弯道上误差从哪一段开始累积。"
+  },
+  "en": {
+    "headline": "How can a soft tube bend easily and still steer predictably?",
+    "opening": "A flexible tube can follow a bend, but its tip may be harder to aim. Sai Spoorthi Maram and Jiya Joshi investigated a soft robotic endoscope, balancing compliance against the ability to control the direction of motion.",
+    "design_heading": "Predict deformation, then film the physical motion",
+    "design": "The team divided a silicone structure into three sections around a central stiffening mechanism. Finite element analysis predicted local deformation under load. A kinematic model related bending in each section to the position and direction of the tip. These models addressed material behavior and steering at different scales.\n\nA hydraulic unit then bent the prototype. Video and motion tracking captured its movement. The team also used tactile feedback to convey changes in contact pressure that an operator might miss on screen.",
+    "findings_heading": "What does a larger bending angle establish?",
+    "findings": "The authors report gains in bending range and freedom of movement, along with navigation through several passage models. The abstract supplies no full distribution of angles, contact-force traces or completion rates by passage shape.\n\nThe project used simulation during structural design and checked movement with hardware. Traversing a model passage provides engineering evidence but cannot determine clinical risk.",
+    "takeaway": "For the same pressure input, overlay the desired contour, the finite element prediction and the measured video outline. Check where error begins to accumulate as the passage curves."
+  }
+}

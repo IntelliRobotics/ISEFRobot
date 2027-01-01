@@ -1,7 +1,7 @@
 # 同一结构能实现两种目标形变吗？
 
 **2025 · ROBO008T · Alexander Reimer 与 Matteo Friedrich**<br>
-[ISEF 摘要](https://abstracts.societyforscience.org/Home/FullAbstract?projectId=26107) · [作者图解](https://alexreimer.de/en/projects/mnns/summary/) · [开源仿真代码](https://github.com/Alexander-Reimer/Simulation-of-MNNs) · [早期德文论文](https://github.com/Alexander-Reimer/Simulation-of-MNNs/blob/paper/2024/JuFo_bundesweit/main.pdf)
+[阅读完整项目故事](../projects/2025-robo008t.md) · [ISEF 摘要](https://abstracts.societyforscience.org/Home/FullAbstract?projectId=26107) · [作者图解](https://alexreimer.de/en/projects/mnns/summary/) · [开源仿真代码](https://github.com/Alexander-Reimer/Simulation-of-MNNs) · [早期德文论文](https://github.com/Alexander-Reimer/Simulation-of-MNNs/blob/paper/2024/JuFo_bundesweit/main.pdf)
 
 ## 为什么适合机械设计团队？ { #value }
 

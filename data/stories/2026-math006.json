@@ -1,0 +1,25 @@
+{
+  "id": 27611,
+  "related": [
+    27806,
+    28432
+  ],
+  "zh": {
+    "headline": "一个方程能算出近似解，为什么还要问它能不能写成公式？",
+    "opening": "给定参数 a，求满足 f(x) = a 的 x。计算器也许能很快给出一组近似值。Nikola Veselinov 研究的是另一种问题，能否用有限次四则运算、指数和复对数写出随 a 变化的解？",
+    "design_heading": "从几道具体方程走向一整类函数",
+    "design": "已有研究处理过若干具体方程。作者希望找出一条共同的判据，于是考察亚纯函数的临界点，也就是导数为零的位置，以及这些点经函数映射后得到的不同取值。",
+    "findings_heading": "足够多的临界值会带来限制",
+    "findings": "论文摘要给出的结论是，如果导数有无穷多个零点，且这些点所对应的不同函数值也有无穷多个，那么反函数无法用所限定的初等运算表示。它限制的是表达形式，仍可以在适当条件下研究数值近似。",
+    "takeaway": "“存在解”“能写出初等公式”和“能算到指定精度”分别要求怎样的证据？说明研究究竟解决了哪一个，会让数学项目更容易读懂。"
+  },
+  "en": {
+    "headline": "Why ask for a formula if a computer can approximate the answer?",
+    "opening": "Given a parameter a, find x such that f(x) = a. A calculator may produce an approximation quickly. Nikola Veselinov asked whether the solution as a function of a can be written using finitely many arithmetic operations, exponentials and complex logarithms.",
+    "design_heading": "Move from individual equations to a class of functions",
+    "design": "Earlier results covered several specific equations. Veselinov sought a common criterion by examining the critical points of a meromorphic function, where its derivative vanishes, and the distinct values the function takes there.",
+    "findings_heading": "Infinitely many critical values impose a limit",
+    "findings": "The abstract states that if the derivative has infinitely many zeros and their images include infinitely many distinct values, the inverse has no expression of the specified elementary kind. This restricts the form of an answer while leaving room for numerical approximation where appropriate.",
+    "takeaway": "What evidence distinguishes the existence of a solution, an elementary formula and a computation to a chosen tolerance? The distinction makes the scope of a proof easier to see."
+  }
+}

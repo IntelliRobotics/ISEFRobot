@@ -1,0 +1,25 @@
+{
+  "id": 26107,
+  "related": [
+    26411,
+    27806
+  ],
+  "zh": {
+    "headline": "同一张弹簧网，能学会两种不同的变形吗？",
+    "opening": "设想一个柔性夹爪。向内受力时，它要顺着物体轮廓弯曲。换一个方向受力，又得保持形状。如果每次换任务都要换一套弹簧，材料的用途就很有限。Alexander Reimer 和 Matteo Friedrich 研究了怎样让一套弹簧参数同时承担多种响应。",
+    "design_heading": "把要调整的量放进结构本身",
+    "design": "机械神经网络由重复排列的弹簧构成。调整某根弹簧的刚度，其他位置的受力和位移也会改变。团队没有找到合适的软件，便自行编写了能显示形变、改变参数并运行优化的仿真器。\n\n他们改变网络大小等设置，比较结构受力后的形状与目标形状。随后，问题从静态受力延伸到周期性激励。除了“最后变成什么形状”，还要考察“在哪些频率下振动最强”。",
+    "findings_heading": "共振可以调整，一种算法却没有达到预期",
+    "findings": "团队报告，仿真中既能优化形变，也能让共振响应更接近目标曲线。与此同时，有一种优化方法的表现明显弱于已有文献。这个偏差为检查算法实现、参数和边界条件留下了具体起点。\n\n作者公开了图解和代码，也明确提出仍需实体网络验证。可借鉴的是怎样用受力响应评价结构设计，不能把这些结果延伸成真实夹爪已经抓稳了物体。",
+    "takeaway": "固定同一组弹簧参数，把两种载荷下的目标轮廓、原始轮廓和优化后轮廓按同一比例叠在一起。再增加一组未参与优化的载荷，观察误差会不会突然增大。"
+  },
+  "en": {
+    "headline": "Can one spring network learn two different shapes?",
+    "opening": "Consider a flexible gripper that should bend around an object when squeezed and hold its shape under a different load. Swapping springs every time the task changes would limit its usefulness. Alexander Reimer and Matteo Friedrich investigated how one set of spring parameters could support more than one response.",
+    "design_heading": "Putting the adjustable parameters inside the structure",
+    "design": "A mechanical neural network consists of springs in a repeating pattern. Changing the stiffness of one spring redistributes forces and displacement elsewhere. Unable to find suitable software, the students wrote a simulator that could display deformation and optimize the network.\n\nThey varied settings such as network size and compared the shape under load with a target shape. Then they extended the question to periodic forces. Alongside the final shape, they wanted to control which frequencies produced the strongest vibration.",
+    "findings_heading": "Resonance responded, but one algorithm fell short",
+    "findings": "The team reported progress toward both target deformations and desired resonance curves in simulation. One optimization method performed substantially worse than earlier publications suggested. That gap gives a concrete reason to investigate implementation, parameter choices and boundary conditions.\n\nThe students shared diagrams and software and explicitly called for tests on a physical network. Their result concerns the response of a modeled structure. Actual gripper performance would require further evidence.",
+    "takeaway": "Keep one set of stiffness values and overlay the initial, optimized and target contours under each load at the same scale. Add a load held out from optimization to see where the error grows."
+  }
+}

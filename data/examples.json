@@ -1,0 +1,191 @@
+[
+  {
+    "id": 27856,
+    "year": 2026,
+    "code": "ANIM005",
+    "category": "Animal Sciences",
+    "title": "Integrating Multi-Convolutional Neural Network Histological Analysis and Field Trials to Evaluate Carbon Dioxide and Pesticide Impacts on Honeybee Health and Colony Performance",
+    "by": "Aakash Manaswi",
+    "rank": 1
+  },
+  {
+    "id": 27542,
+    "year": 2026,
+    "code": "PLNT017",
+    "category": "Plant Sciences",
+    "title": "Learning Without a Brain: Habituation and Stimulus Discrimination in Mimosa pudica Explained by Mechanosensitive Channel Desensitization?",
+    "by": "Kazuhiro Komatsu",
+    "rank": 2
+  },
+  {
+    "id": 27966,
+    "year": 2026,
+    "code": "MCRO008",
+    "category": "Microbiology",
+    "title": "Bioprospecting of Novel Sunscreen- and Plastic-Degrading Fungi in Tannin-Rich Coconut Fiber",
+    "by": "Vera Wang",
+    "rank": 3
+  },
+  {
+    "id": 28155,
+    "year": 2026,
+    "code": "CELL032",
+    "category": "Cellular and Molecular Biology",
+    "title": "Modulation of Neural Stem Cell Fate by Reactive Astrocytes",
+    "by": "Ashley Hein",
+    "rank": 3
+  },
+  {
+    "id": 28375,
+    "year": 2026,
+    "code": "BCHM017",
+    "category": "Biochemistry",
+    "title": "Ion-Induced Changes in Regenerated B. Mori Silk Fibroin Self-Assembly",
+    "by": "David Shi",
+    "rank": 4
+  },
+  {
+    "id": 28432,
+    "year": 2026,
+    "code": "CBIO062",
+    "category": "Computational Biology and Bioinformatics",
+    "title": "NeuronPlot: A Dynamical Systems View of a Neuron",
+    "by": "Luca Pompili",
+    "rank": 4
+  },
+  {
+    "id": 28330,
+    "year": 2026,
+    "code": "BMED023",
+    "category": "Biomedical and Health Sciences",
+    "title": "Evaluating Active, Passive, and Electromuscular Recovery Methods on Pitching Performance and Fatigue in High School Athletes",
+    "by": "Arnav Prathipati",
+    "rank": 3
+  },
+  {
+    "id": 27791,
+    "year": 2026,
+    "code": "ENBM056",
+    "category": "Biomedical Engineering",
+    "title": "Beyond Audio: A Multimodal EMG-Visual Speech System for Reconstructing Voice From Silence",
+    "by": "Eunseok Yang",
+    "rank": 4
+  },
+  {
+    "id": 28480,
+    "year": 2026,
+    "code": "TMED056",
+    "category": "Translational Medical Science",
+    "title": "Engineering an Optimal Dressing to Prevent Pressure Ulcers",
+    "by": "Isha Ghiya",
+    "rank": 3
+  },
+  {
+    "id": 28068,
+    "year": 2026,
+    "code": "BEHA018",
+    "category": "Behavioral and Social Sciences",
+    "title": "Designing for Presence: A Randomized Controlled Trial Comparing Incentive Structures to Reduce Smartphone Use During Social Interactions",
+    "by": "Atiksh Bhan",
+    "rank": 2
+  },
+  {
+    "id": 27611,
+    "year": 2026,
+    "code": "MATH006",
+    "category": "Mathematics",
+    "title": "Solvability of Meromorphic Equations in Elementary Functions",
+    "by": "Nikola Veselinov",
+    "rank": 1
+  },
+  {
+    "id": 27806,
+    "year": 2026,
+    "code": "PHYS021",
+    "category": "Physics and Astronomy",
+    "title": "Sampling the Complete Configuration Space of Origami and Linkages Using Markov Chain Monte Carlo",
+    "by": "Hikaru Kuribayashi",
+    "rank": 1
+  },
+  {
+    "id": 28609,
+    "year": 2026,
+    "code": "CHEM047",
+    "category": "Chemistry",
+    "title": "Stormwater Remediation of 6PPD and 6PPD-Quinone Using Sustainable Citric Acid and Aluminum Crosslinked Nanocellulose Hydrosponges",
+    "by": "Lakshmi Agrawal",
+    "rank": 1
+  },
+  {
+    "id": 28576,
+    "year": 2026,
+    "code": "MATS079T",
+    "category": "Materials Science",
+    "title": "EcoFog: A Novel Composite Mesh for Passive Water Collection From Fog and High Relative-Humidity Environments",
+    "by": "Diivij Todi · Mrityunjay Gupta",
+    "rank": 3
+  },
+  {
+    "id": 28292,
+    "year": 2026,
+    "code": "EGSD020T",
+    "category": "Energy: Sustainable Materials and Design",
+    "title": "The Effect of Pendulum Configuration on Energy Harvesting Efficiency Across Different Wave Conditions",
+    "by": "Benjamin Kwon · Utsav Das",
+    "rank": 3
+  },
+  {
+    "id": 28311,
+    "year": 2026,
+    "code": "ETSD031",
+    "category": "Engineering Technology: Statics & Dynamics",
+    "title": "Testing and Deployment of a Thermostatic Valve for Use in the Antarctic Rodwell Apparatus for the IceCube Upgrade Project",
+    "by": "Elliot Koziol",
+    "rank": 3
+  },
+  {
+    "id": 28691,
+    "year": 2026,
+    "code": "EAEV042",
+    "category": "Earth and Environmental Sciences",
+    "title": "The Hidden Threat: Microplastics and Gut Formation in Sea Urchin Larvae",
+    "by": "Kaylee Kiesow",
+    "rank": 3
+  },
+  {
+    "id": 28319,
+    "year": 2026,
+    "code": "ROBO019",
+    "category": "Robotics and Intelligent Machines",
+    "title": "Autonomous Underwater Vehicle (AUV) for Real-Time 3D Microplastic Concentration and Toxicity Mapping via Deep Learning and Integrated Microscopy",
+    "by": "Yugo Igarashi",
+    "rank": 2
+  },
+  {
+    "id": 27514,
+    "year": 2026,
+    "code": "EBED006",
+    "category": "Embedded Systems",
+    "title": "A Novel Stereo Vision 3D Scanning System for Microscopic Samples",
+    "by": "Filip Lajciak",
+    "rank": 1
+  },
+  {
+    "id": 28009,
+    "year": 2026,
+    "code": "SFTD028",
+    "category": "Software Design",
+    "title": "Just Look, Don't Type: Enabling Intent-Level Communication Through Gaze Grounding and Disambiguation",
+    "by": "Amy Zhang",
+    "rank": 2
+  },
+  {
+    "id": 27792,
+    "year": 2026,
+    "code": "TECA010",
+    "category": "Technology Enhances the Arts",
+    "title": "Synchronome: An Intelligent Music Practice System Providing Real-time Multimodal Feedback for Visually Impaired Musicians",
+    "by": "Jiho Lee",
+    "rank": 3
+  }
+]

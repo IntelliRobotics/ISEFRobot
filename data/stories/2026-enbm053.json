@@ -1,0 +1,50 @@
+{
+  "id": 28348,
+  "chart": {
+    "caption": {
+      "zh": "两种策略对虚拟斑块的清除比例",
+      "en": "Fraction of virtual plaque removed"
+    },
+    "maximum": 100,
+    "rows": [
+      {
+        "zh": "模拟酶清除",
+        "en": "Enzymatic model",
+        "value": 85,
+        "display": "85%"
+      },
+      {
+        "zh": "模拟机械刮除",
+        "en": "Mechanical model",
+        "value": 78,
+        "display": "78%"
+      }
+    ],
+    "note": {
+      "zh": "ISEF 摘要中的模拟结果，衡量的是目标量的变化。",
+      "en": "Simulation results from the ISEF abstract. Percentages measure change in the modeled target."
+    }
+  },
+  "related": [
+    28842,
+    28306
+  ],
+  "zh": {
+    "headline": "在虚拟血管里，找到目标和安全抵达有多大差别？",
+    "opening": "一张影像可以标出目标的位置，却无法说明一台微型机器人能否穿过弯曲、宽窄不同的通道。Shruthika Pallapothu 把这两个问题连起来，研究影像识别给出目标之后，虚拟机器人怎样避开管壁。",
+    "design_heading": "从二维影像走进三维场景",
+    "design": "作者从冠状动脉影像中提取特征，用 1,200 张标注图像训练卷积神经网络。模型的任务是识别斑块位置。随后，她在 Unity 中搭建三维血管环境，让虚拟机器人在不同管径和流速下导航。\n\n这一步让研究能分别考察目标识别、路径选择和到达后的模拟任务。比如识别到了目标，机器人仍可能在转弯时碰壁。把几个环节分开，才有办法定位失败。",
+    "findings_heading": "95% 描述的是路径，不是识别精度",
+    "findings": "摘要报告，95% 的模拟路径没有出现管壁碰撞。到达目标后，模型中两种处理策略对应的模拟清除比例分别为 85% 和 78%。前一项以路径为单位，后两项描述虚拟目标的变化量，不能把三个百分数合成一个成功率。\n\n作者把物理环境中的检验留给后续研究。模型内的结果无法说明设备在人体内的安全性或疗效。",
+    "takeaway": "如果你做狭窄空间导航，先固定同一批弯道，比较管径变化和流速变化各自引起的碰撞。再单独报告感知误差能让多少条原本可走的路径失效。"
+  },
+  "en": {
+    "headline": "How far is a detected target from a safe arrival?",
+    "opening": "An image may reveal a target inside an artery. It tells us far less about whether a tiny robot can negotiate a narrowing bend on the way there. Shruthika Pallapothu connected image recognition to a virtual navigation task to study the gap.",
+    "design_heading": "Moving from images to a three-dimensional route",
+    "design": "Pallapothu extracted features from coronary images and trained a convolutional neural network on 1,200 annotated images to locate plaque. She then built a vessel environment in Unity. Vessel diameter and flow varied as the simulated robot navigated toward its target.\n\nThat architecture separates three possible sources of failure. The detector may choose the wrong location, a correctly directed robot may hit a wall, or the simulated task at the destination may fall short. Each requires a different measurement.",
+    "findings_heading": "What the 95% figure measures",
+    "findings": "The author reported that 95% of simulated paths avoided wall collisions. Once at the destination, two modeled strategies removed 85% and 78% of simulated plaque. The first figure counts paths. The other two measure changes to a virtual target. Combining them as one success rate would obscure those denominators.\n\nPhysical validation remained a future step. These simulation results cannot establish patient safety or clinical effectiveness.",
+    "takeaway": "For a narrow-passage robot, hold the bends constant and vary width and flow separately. Then measure how often errors in target location turn an otherwise feasible route into a failure."
+  }
+}

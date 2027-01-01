@@ -1,0 +1,50 @@
+{
+  "id": 27409,
+  "chart": {
+    "caption": {
+      "zh": "同一设计优化前后报告的升力",
+      "en": "Reported lift before and after optimization"
+    },
+    "maximum": 15,
+    "rows": [
+      {
+        "zh": "起始桨叶",
+        "en": "Initial blade",
+        "value": 3.879,
+        "display": "3.879 N"
+      },
+      {
+        "zh": "改进桨叶",
+        "en": "Revised blade",
+        "value": 14.44,
+        "display": "14.44 N"
+      }
+    ],
+    "note": {
+      "zh": "两个数值均取自 ISEF 摘要。仅比较升力，不据此重算升阻比。",
+      "en": "The ISEF abstract supplies both lift estimates. The chart makes no assumption about the drag at either point."
+    }
+  },
+  "related": [
+    27039,
+    26920
+  ],
+  "zh": {
+    "headline": "能不能让仿真结果直接指导下一次桨叶改形？",
+    "opening": "设计者改一次曲面，就要重新评估升力和阻力。如果结果不理想，下一刀该改在哪里？Jainish Patel、Aidan La Rosa 和 Arya Pasumarthi 想让算法从一次次流体仿真中学会修改三维模型。无人机桨叶是他们选来检验这个想法的第一个部件。",
+    "design_heading": "把三维形状变成算法可以修改的图像",
+    "design": "早期一些方法只调整机翼截面的少数控制点。AID 面对的是整片桨叶的三维网格。团队把表面映射成一张 256 × 256 的几何图像，让强化学习算法在图像上作出改动，再把结果还原成三维形状。\n\n计算流体力学仿真负责评价候选方案。设计改变了气流，气流产生的力又决定下一轮改形的方向。整个循环围绕一个明确目标展开，即相对于起始桨叶改善升阻比。",
+    "findings_heading": "升力提高了，三个数字还需要交叉核对",
+    "findings": "作者报告，升力从 3.879 N 增至 14.44 N，阻力约为 2.76 N，升阻比从 1.4 提升到 2.3。如果末轮两项力对应同一工况，14.44 除以 2.76 约为 5.23。仅凭摘要无法解释它与 2.3 的差异，需回到原始工况和统计定义核对。\n\n这个获奖项目展示了部件形状如何被优化。整机续航、噪声和飞行稳定性需要各自的验证。",
+    "takeaway": "为每一轮设计保存网格版本、工况和同一次计算输出的各项力。让读者能用原始数据复算图里的比值，并追溯是哪一次几何修改带来了变化。"
+  },
+  "en": {
+    "headline": "Can a flow simulation tell a designer where to reshape a blade?",
+    "opening": "Each change to a curved blade calls for another estimate of lift and drag. If performance disappoints, where should the next edit go? Jainish Patel, Aidan La Rosa and Arya Pasumarthi wanted an algorithm to learn from that cycle. They chose a drone propeller as their first test.",
+    "design_heading": "Turn the surface into an editable image",
+    "design": "Some earlier approaches moved a few control points on a two-dimensional airfoil. AID worked with a complete three-dimensional mesh. The team mapped the surface onto a 256 × 256 geometry image, let a reinforcement learning algorithm edit the image and decoded the changes into a new shape.\n\nComputational fluid dynamics then evaluated the candidate. A new shape changed the flow, and the forces predicted by the flow simulation informed another edit. The aim was to improve the lift-to-drag ratio over the starting blade.",
+    "findings_heading": "Lift increased, and one discrepancy deserves attention",
+    "findings": "The abstract reports lift rising from 3.879 N to 14.44 N, drag around 2.76 N and a lift-to-drag ratio rising from 1.4 to 2.3. If the final forces share an operating condition, dividing 14.44 by 2.76 gives about 5.23. The abstract leaves the discrepancy unresolved. The original test conditions and definitions matter here.\n\nThe evidence concerns a component. Aircraft endurance, noise and flight stability would each need a separate evaluation.",
+    "takeaway": "Save the mesh revision, operating point and force outputs from the same run at each iteration. A reader can then recompute every ratio and connect a performance change to a particular geometry edit."
+  }
+}

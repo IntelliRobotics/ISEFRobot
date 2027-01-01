@@ -1,0 +1,25 @@
+{
+  "id": 27975,
+  "related": [
+    27525,
+    28319
+  ],
+  "zh": {
+    "headline": "传感器只测到几个点，怎样补出一整片温度和风速？",
+    "opening": "摄像头能拍到火焰，却很难直接给出周围每个位置的温度和空气流速。无人机能带着传感器移动，但不可能同时出现在所有位置。Yecheng Gong 设计 FireAIDSS 时，把“根据少量读数还原环境”和“下一次去哪里测”联系起来。",
+    "design_heading": "让重建结果反过来引导观测",
+    "design": "研究先用计算流体力学仿真产生训练数据，让模型学习温度场和速度场怎样随时间变化。模型还利用物理守恒关系，约束从稀疏观测推断出的结果。\n\n另一个模块是由低成本平台组成的无人机群。系统用当前预测指导下一步移动，采到新数据后再更新预测。于是每一次观测除了贡献一个读数，还会改变之后的采样位置。",
+    "findings_heading": "把误差放回测试空间和时间尺度",
+    "findings": "作者报告，在 2 米 × 2 米 × 1 米的空间内，系统在 58 秒内得到平均温度误差 2.97 K、风速误差 0.08 米每秒的重建结果。超过 200 次运行中，报告的更新速率为每秒 1.1 帧。\n\n这些值共同说明一件事。在给定大小的测试空间里，模型能用多长时间把误差降到某个水平。不能单凭这些数字推断真实山火尺度下的表现。",
+    "takeaway": "给固定航线和自适应航线同样多的观测机会，画出误差随测量次数下降的曲线。把第一批测点设成一致，才能看出后续选点策略的贡献。"
+  },
+  "en": {
+    "headline": "How can a handful of readings reveal a whole temperature and wind field?",
+    "opening": "A camera can show flames without measuring temperature and airflow at every surrounding point. Drones can carry sensors, yet they cannot be everywhere at once. Yecheng Gong linked two questions in FireAIDSS. What can sparse readings tell us about the field, and where should the next reading come from?",
+    "design_heading": "Let a reconstruction guide the next observation",
+    "design": "Computational fluid dynamics supplied training examples of changing temperature and velocity fields. Physical conservation laws constrained how the model filled gaps between observations.\n\nA swarm of low-cost drones formed the second part of the system. Its next movement depended on the current prediction. New observations updated that prediction and in turn influenced later sampling locations.",
+    "findings_heading": "Keep the errors attached to the test volume and time",
+    "findings": "The author reports a mean temperature error of 2.97 K and wind velocity error of 0.08 m/s within 58 seconds in a space measuring 2 × 2 × 1 metres. Across more than 200 runs, the reported update rate was 1.1 frames per second.\n\nTogether the figures show how quickly reconstruction reached a given error in a defined volume. They leave performance at the scale of an outdoor wildfire open.",
+    "takeaway": "Give fixed and adaptive routes the same number of observations and the same initial sample locations. Plot error against sample count to isolate the effect of choosing subsequent locations."
+  }
+}

@@ -1,7 +1,7 @@
 # DroneSuite · Navigating without a prior map
 
 **2026 · ROBO040T · Satyaki Maitra and Harshil Shah**<br>
-[ISEF abstract](https://abstracts.societyforscience.org/Home/FullAbstract?projectId=28387) · [Team update during the fair month](https://activeinference.institute/newsletter/2026-may/) · [Later presentation](https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-17/)
+[Read the full project story](../projects/2026-robo040t.md) · [ISEF abstract](https://abstracts.societyforscience.org/Home/FullAbstract?projectId=28387) · [Team update during the fair month](https://activeinference.institute/newsletter/2026-may/) · [Later presentation](https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-17/)
 
 ## What was complete at the fair? { #evidence }
 

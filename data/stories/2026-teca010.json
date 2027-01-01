@@ -1,0 +1,25 @@
+{
+  "id": 27792,
+  "related": [
+    28009,
+    27791
+  ],
+  "zh": {
+    "headline": "看不见屏幕上的红色标记，乐手怎样知道刚才哪里出了错？",
+    "opening": "练习软件常把偏差标在屏幕上。对视障乐手来说，软件即使判断正确，也可能没把提示传达到位。Jiho Lee 开发 Synchronome 时同时考虑了两个问题，怎样听出偏差，以及怎样让演奏者及时察觉。",
+    "design_heading": "把练习中的提示和结束后的回顾分开",
+    "design": "系统把乐谱转换成可供程序比较的表示，再从演奏音频里估计音高和声音起始时刻。演奏过程中，触觉与听觉提示传递偏差信息。练习结束后，系统汇总记录，用语音给出回顾。",
+    "findings_heading": "检测准确不等于已经学会",
+    "findings": "作者报告原型识别音高和节奏偏差的平均准确率为 95%，还检查了触觉和语音反馈能否工作。这个数值衡量系统发现错误的能力。使用者能否正确理解提示、长期练习表现是否改善，需要另外的学习效果证据。",
+    "takeaway": "如果两个系统检测得同样准，一个却常在演奏者最忙时打断对方，该怎样评价它们对艺术练习的实际帮助？"
+  },
+  "en": {
+    "headline": "How can a musician notice an error without seeing a mark on a screen?",
+    "opening": "Practice software often highlights mistakes visually. For musicians with visual impairments, correct detection can still leave a message undelivered. Jiho Lee designed Synchronome around both recognizing a deviation and making the feedback accessible in time.",
+    "design_heading": "Separate guidance during practice from a later review",
+    "design": "The software converted a score into a representation it could compare with pitch and onset estimates from a performance. Tactile and auditory signals conveyed deviations while the musician played. Afterwards, a spoken review summarized the observations.",
+    "findings_heading": "Detection and learning are different outcomes",
+    "findings": "Lee reports 95% mean accuracy in detecting pitch and rhythm deviations and checked whether tactile and spoken feedback worked. This metric concerns the system’s recognition ability. Understanding the cues and improving over sustained practice require evidence from learners.",
+    "takeaway": "If two systems detect deviations equally well but one interrupts the musician at difficult moments, how should we assess their value to artistic practice?"
+  }
+}

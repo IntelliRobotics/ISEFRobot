@@ -1,0 +1,50 @@
+{
+  "id": 28142,
+  "chart": {
+    "caption": {
+      "zh": "发生连锁失效的相对水平",
+      "en": "Relative level of cascading failures"
+    },
+    "maximum": 100,
+    "rows": [
+      {
+        "zh": "统一规则",
+        "en": "Fixed rules",
+        "value": 100,
+        "display": "100"
+      },
+      {
+        "zh": "强化学习",
+        "en": "Learned policy",
+        "value": 44,
+        "display": "44"
+      }
+    ],
+    "note": {
+      "zh": "本站按摘要报告的 56% 降幅换算。规则方案设为 100，这里的数值是相对指数，不能当作实测次数。",
+      "en": "The fixed-rule result is indexed to 100. The second index follows from the reported 56% reduction. The abstract provides no event counts."
+    }
+  },
+  "related": [
+    28971,
+    27668
+  ],
+  "zh": {
+    "headline": "三座桥一起调度，为什么整体更稳，单桥却更容易超载？",
+    "opening": "一座桥接近容量上限时，把车辆分流到另一座桥看起来很合理。但如果第二座桥也接近饱和，分流可能把压力继续传给第三座。Zaynab Al-Shami 研究的正是这种连锁反应，观察把三座桥当成一个系统管理会改变什么。",
+    "design_heading": "在同一张路网上比较四种决策",
+    "design": "模拟环境设置了三座容量不同的桥。平稳车流中会出现随机高峰，桥梁可用容量也会暂时下降。这样，系统既要应付正常通行，又要处理突发变化后的拥堵扩散。\n\n作者比较了四种方案。第一种不协调，第二种让各桥独立管理，第三种依靠固定规则统一调度，第四种用强化学习在整个网络上作决定。固定规则方案尤其重要，因为它本身已经具有跨桥协调能力。",
+    "findings_heading": "平均通行时间相近，风险却换了位置",
+    "findings": "相较于统一规则方案，强化学习系统的连锁失效减少 56%。各种方法的通行时间都在约 19 分钟附近。与此同时，作者还记录到强化学习方案中单座桥独立超载的情况有所增加。\n\n总量改善没有消除局部代价。研究基于三座桥的交通模型，摘要也没有给出可以外推到具体桥梁结构的实测载荷。",
+    "takeaway": "给多机器人调度系统同时报告全队任务完成率和负担最重那一台的状态。再做一项限制单机负载的比较，看看系统收益是否靠牺牲某个成员换来。"
+  },
+  "en": {
+    "headline": "Why can a bridge network improve while individual overloads increase?",
+    "opening": "Diverting traffic from a nearly full bridge sounds reasonable. If the next bridge is close to capacity too, the diversion can pass the problem to a third crossing. Zaynab Al-Shami studied what changes when all three are managed as one system.",
+    "design_heading": "Compare four decisions on the same network",
+    "design": "The simulation assigned different capacities to three bridges. A steady traffic flow could experience random spikes and available capacity could temporarily fall. The controller had to handle ordinary travel as well as the spread of congestion after a disruption.\n\nAl-Shami compared no coordination, independent local management, coordinated fixed rules and network-level reinforcement learning. The fixed-rule controller is an important baseline because it already has the advantage of coordination.",
+    "findings_heading": "Similar travel times concealed a shift in risk",
+    "findings": "Relative to coordinated fixed rules, cascading failures fell by 56% under reinforcement learning. Travel time stayed near 19 minutes across strategies. The student also observed an increase in isolated bridge overloads under the learned policy.\n\nThe system-wide gain came with a local cost. The evidence concerns a three-bridge traffic model and supplies no measured structural loads for particular bridges.",
+    "takeaway": "For a fleet, report both group completion and the condition of the most heavily used robot. Add a limit on individual workload and see how much of the overall improvement remains."
+  }
+}

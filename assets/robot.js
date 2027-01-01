@@ -9,7 +9,7 @@
     if (!alternate) return
     const target = new URL(alternate.href)
     target.search = ''
-    for (const k of ['q', 'type', 'award', 'year', 'x']) {
+    for (const k of ['q', 'type', 'award', 'year', 'x', 'from']) {
       if (url.searchParams.has(k)) target.searchParams.set(k, url.searchParams.get(k))
     }
     target.hash = location.hash
@@ -17,6 +17,23 @@
   }
   window.addEventListener('hashchange', syncLink)
   syncLink()
+
+  // Carry the current reading list across languages and the return link.
+  function carryFilters(link) {
+    const target = new URL(link.href)
+    for (const name of ['q', 'type', 'year', 'award']) {
+      const value = url.searchParams.get(name)
+      if (value) target.searchParams.set(name, value)
+      else target.searchParams.delete(name)
+    }
+    link.href = target.toString()
+  }
+  document.querySelectorAll('[data-story-back][href*="/cases/"]').forEach(link => {
+    if (link.dataset.categoryBack && url.searchParams.get('from') === 'categories') {
+      link.href = link.dataset.categoryBack
+      link.textContent = t('← 返回学科实例', '← Back to category examples')
+    } else carryFilters(link)
+  })
 
   const arm = document.querySelector('[data-arm]')
   if (arm) {
@@ -94,6 +111,7 @@
         history.replaceState(null, '', url)
         syncLink()
       }
+      library.querySelectorAll('.ir-story-link, .ir-read').forEach(carryFilters)
     }
     form.addEventListener('submit', event => { event.preventDefault(); filter(true) })
     form.addEventListener('input', () => filter(true))

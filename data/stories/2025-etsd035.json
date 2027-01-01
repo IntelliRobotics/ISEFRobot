@@ -1,0 +1,25 @@
+{
+  "id": 26864,
+  "related": [
+    27298,
+    28319
+  ],
+  "zh": {
+    "headline": "对水下机器人来说，最短的路一定最省电吗？",
+    "opening": "终点就在正前方，直线航路却迎着一股逆流。如果多绕一点能搭上顺流，航行器也许反而能更早到达，还能多留一些电量。Kathy Nie 研究的是怎样在不断变化的海流中，提前看出这种绕行是否值得。",
+    "design_heading": "先问每一刻最远能到哪里",
+    "design": "作者用水平集方法和哈密顿–雅可比方程描述航行器的可达边界。可以把它想成从起点不断向外扩张的轮廓。顺流一侧能向前推进得更快，逆流一侧则会落后。轮廓随时间变化，规划器也就能比较路线的时间代价。\n\n她把海流和太阳辐射数据加入环境，还在模型里考虑了可以补充太阳能的区域。这样，原来只有距离的问题就变成了抵达时间、推进耗能和可能补能之间的选择。",
+    "findings_heading": "真实海流数据进入了虚拟航程",
+    "findings": "研究先用了理想化场景，又让来自现实环境的数据驱动模拟。摘要称，规划方法在复杂海流中改善了能耗和航程时间，但没有逐项列出基准路线、节省比例或各条航线的电量曲线。\n\n这里可以确认的是环境输入更接近真实海况。有关航程和能耗的结论仍来自模型，公开记录没有给出相应海上航行的实测结果。",
+    "takeaway": "给同一个起终点准备直线、最短时间和最低能耗三条路线。在相同出发时刻叠加洋流图，同时画出剩余电量曲线。再关掉补能假设，观察原来的路线优势是否还存在。"
+  },
+  "en": {
+    "headline": "Is the shortest underwater route the cheapest in energy?",
+    "opening": "The destination is straight ahead, but the direct route runs against a strong current. A longer route might catch a favorable current and arrive earlier with energy to spare. Kathy Nie investigated how a planner could recognize such opportunities as the ocean changes.",
+    "design_heading": "Start with the edge of what is reachable",
+    "design": "Nie used a level set method and the Hamilton–Jacobi equation to model the advancing boundary of positions a vehicle could reach. Picture a contour expanding from the departure point. The current carries one side forward and slows the other. Tracking that contour over time helps compare routes.\n\nThe model incorporated ocean currents and solar radiation, including regions where it assumed the vehicle could harvest energy. That turns a distance problem into a choice among arrival time, propulsion cost and potential replenishment.",
+    "findings_heading": "Real environmental inputs drove simulated voyages",
+    "findings": "The project used idealized environments and scenarios driven by real data. The abstract reports gains in travel time and energy use in complex currents. It gives no route-by-route savings, battery traces or detailed comparison against a baseline.\n\nReal current data make the simulated environment more representative. The voyage and energy outcomes are still model predictions. The abstract provides no corresponding measurements at sea.",
+    "takeaway": "Plot a direct route, a fastest route and a least-energy route on the same current map at the same departure time. Compare their battery traces, then turn off energy harvesting and check whether the preferred route changes."
+  }
+}

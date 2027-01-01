@@ -1,0 +1,25 @@
+{
+  "id": 27525,
+  "related": [
+    27975,
+    27298
+  ],
+  "zh": {
+    "headline": "无人机应该去浓度最高的地方，还是去预测最没把握的地方？",
+    "opening": "同一片区域，只把初始气象条件改动一点，污染物扩散模型就可能给出几条不同的路径。飞行时间有限，平均铺开测点未必能解释这些预测为什么分开。AirLab 团队想让模型先指出自己的分歧，再请无人机带回最需要的观察。",
+    "design_heading": "预测、测量、修正，再决定下一步",
+    "design": "Maia Sandu、Radu Teodosiu 和 Dragos Bernea 用 HYSPLIT 模拟污染物输送，对初始气象条件作小幅扰动，比较不同预测在哪些区域分歧最大。复杂地形尤其容易放大这种差别。\n\n团队在预测浓度高、模型不确定性大的区域安排带传感器的无人机观测。测量结果重新输入模型，用来修正预报。项目还把如何安排观测、怎样解读更新后的结果写进操作流程。",
+    "findings_heading": "两个对照各自排除一种解释",
+    "findings": "作者报告，加入定向观测的闭环系统优于单独运行模型，预测不确定性相较均匀采样也有所下降。前一组比较考察增加真实测量是否有价值，后一组才进一步追问测点选择是否有价值。\n\n公开摘要没有列出每个场景下降的幅度。项目包含实测数据，整体改进不能全部归给仿真模型或无人机中的某一方。",
+    "takeaway": "在虚拟环境里先保留完整的真实场作为答案，只开放少量位置供算法读取。轮流测试无新增观测、均匀采样和自适应采样，并在相同预算下比较误差。"
+  },
+  "en": {
+    "headline": "Should a drone visit the highest concentration or the most uncertain prediction?",
+    "opening": "A small change in initial weather conditions can send a dispersion forecast down a different path. With limited flight time, evenly spaced measurements might miss the reason forecasts disagree. The AirLab team wanted the model to reveal that disagreement before sending drones to observe it.",
+    "design_heading": "Predict, measure and revise",
+    "design": "Maia Sandu, Radu Teodosiu and Dragos Bernea used HYSPLIT to simulate pollutant transport while perturbing the initial weather. They compared predictions to locate disagreement. Complex terrain made small uncertainties particularly consequential.\n\nSensor-equipped aircraft took observations in regions of high predicted concentration and uncertainty. The readings fed back into the model to refine forecasts. The project also defined a procedure for organizing observations and interpreting the updated results.",
+    "findings_heading": "Two comparisons answer two different questions",
+    "findings": "The authors report better performance than a model running alone and less uncertainty than with uniform sampling. The first comparison tests the value of adding observations. The second asks whether choosing their locations helps.\n\nThe abstract provides no reduction by individual scenario. Because this project incorporated field measurements, the overall gain cannot be assigned entirely to either the model or the drone.",
+    "takeaway": "Keep a complete virtual field as hidden ground truth and release only a limited number of readings. Compare no updates, uniform sampling and adaptive sampling, with equal measurement budgets for the two sampling policies."
+  }
+}

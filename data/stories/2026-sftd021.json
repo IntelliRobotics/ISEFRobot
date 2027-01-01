@@ -1,0 +1,25 @@
+{
+  "id": 27908,
+  "related": [
+    28794,
+    27285
+  ],
+  "zh": {
+    "headline": "换一个更重的物体，机械手还会做同一个任务吗？",
+    "opening": "人给机器人演示一次搬运，留下两种信息。一种是手走过的路线，另一种是物体最终被放到了哪里。换成一个更滑、更重或形状不同的物体，原来的动作未必还能奏效。May Espinola 选择让机器人先理解物体需要发生什么变化。",
+    "design_heading": "示范给出目标，仿真负责制造变化",
+    "design": "在 NVIDIA Isaac Sim 中，系统从简短的人类示范里提取与物体状态有关的任务目标。只要能达到那个目标，策略可以调整手指接触位置和运动过程，不必逐帧复制示范者的动作。\n\n训练时，物体的形状、质量、摩擦和接触条件都可以变化。强化学习利用这些差别寻找更稳健的操作方法。测试阶段再换上训练时没有见过的物体变体，检查策略能否适应。",
+    "findings_heading": "人的接管次数也是一种结果",
+    "findings": "作者把自主方法与完全由人遥控的方案对照，记录完成率、耗时、安全违规和人工介入。摘要报告新物体适应性有所改善，人的工作量也有所降低，但没有列出每个任务的数值和试验次数。\n\n项目原题提到从仿真迁移到现实。公开摘要详细交代的是 Isaac Sim 中的训练和测试思路，无法据此确定实物验证的范围。",
+    "takeaway": "保留同一段示范，用两套控制方式完成同一批新物体任务。把成功、超时、接管和危险接触分开记，尤其要标明哪些成功是人帮忙之后才完成的。"
+  },
+  "en": {
+    "headline": "Will the same manipulation skill work on a heavier object?",
+    "opening": "A demonstration of moving an object contains two kinds of information. One describes the path of the hand. The other describes where the object ends up. With a heavier or more slippery object, replaying the original motion may fail. May Espinola focused on the change the object should undergo.",
+    "design_heading": "A demonstration supplies the goal and simulation supplies variation",
+    "design": "In NVIDIA Isaac Sim the system extracted object-level objectives from a short human demonstration. A policy could pursue the same outcome while adapting the motion and contacts instead of copying the demonstrator frame by frame.\n\nShape, mass, friction and contact dynamics varied during reinforcement learning. The project then evaluated the policy on previously unseen object variations. This separation makes it possible to ask whether the policy learned something useful beyond the original example.",
+    "findings_heading": "Human intervention is an outcome too",
+    "findings": "Espinola compared the approach with teleoperation alone, tracking success, time, safety violations and human intervention. The abstract describes improved adaptability and lower workload. It supplies neither per-task figures nor trial counts.\n\nThe title mentions transfer to the real world. The public description concentrates on the simulated workflow and leaves the extent of physical testing unclear.",
+    "takeaway": "Keep the demonstration fixed and compare both controllers on the same unfamiliar objects. Record assistance, timeouts and unsafe contacts separately. Identify which successful trials depended on a human rescue."
+  }
+}

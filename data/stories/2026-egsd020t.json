@@ -1,0 +1,50 @@
+{
+  "id": 28292,
+  "chart": {
+    "caption": {
+      "zh": "双摆平均输出是单摆的多少倍？",
+      "en": "Mean energy output relative to a single pendulum"
+    },
+    "maximum": 4,
+    "rows": [
+      {
+        "zh": "计算机模拟",
+        "en": "Simulation",
+        "value": 3.47,
+        "display": "3.47×"
+      },
+      {
+        "zh": "实物实验",
+        "en": "Physical tests",
+        "value": 2.23,
+        "display": "2.23×"
+      }
+    ],
+    "note": {
+      "zh": "各自以单摆输出为 1。ISEF 摘要列出 10,000 次模拟和 250 次实物实验。",
+      "en": "Each value uses the corresponding single pendulum as its baseline. The ISEF abstract reports 10,000 simulations and 250 physical tests."
+    }
+  },
+  "related": [
+    27806,
+    26107
+  ],
+  "zh": {
+    "headline": "海浪忽快忽慢，多加一个摆能让发电更稳定吗？",
+    "opening": "单摆在合适的节奏下能摆得很大。真实海浪的节奏却会不断改变。Benjamin Kwon 和 Utsav Das 想知道，双摆看起来更复杂、更难预测的运动，能否反而减少设备长时间没有足够输出的情况。",
+    "design_heading": "一万次模拟之后，接上实物试验",
+    "design": "团队对比单摆和双摆在规则、多频及随机波动下的表现。计算机模拟覆盖 10,000 种运行情况，250 次实体实验用可移动、可倾斜的装置模仿波浪。研究同时看平均能量，以及低于有效输出的时间。",
+    "findings_heading": "两种实验得到了同一个方向，不同的幅度",
+    "findings": "双摆与单摆的平均能量输出之比，在模拟中为 3.47，在实体实验中为 2.23。研究还报告低输出时间减少 94%。两种证据都支持双摆的优势，但模型预测的增益更大。实验装置和真实海况还有差别。",
+    "takeaway": "如果实物结果和仿真同方向，却只有部分增益得到保留，哪些损耗、输入波形或测量条件最值得先检查？"
+  },
+  "en": {
+    "headline": "Can a second pendulum keep energy flowing as the waves change?",
+    "opening": "A single pendulum can swing widely at a favorable rhythm. Real waves keep changing rhythm. Benjamin Kwon and Utsav Das asked whether the more complicated motion of a double pendulum could reduce periods of inadequate power.",
+    "design_heading": "Pair ten thousand simulations with physical tests",
+    "design": "The team compared single and double pendulums under regular, multi-frequency and random waves. They ran 10,000 simulations and 250 physical experiments on a moving, tilting apparatus. They tracked both average energy and time below useful output.",
+    "findings_heading": "The two tests agreed on direction but differed in magnitude",
+    "findings": "Average energy output for the double pendulum was 3.47 times that of the single pendulum in simulation and 2.23 times in physical tests. The authors also report a 94% reduction in dead time. The predicted gain was larger, and the apparatus still simplified ocean conditions.",
+    "takeaway": "When a physical test preserves only part of the simulated gain, which losses, input waveforms or measurement conditions deserve the first check?"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": 28301,
+  "related": [
+    28319,
+    28691
+  ],
+  "zh": {
+    "headline": "把显微观察搬到水里，一只机器海龟能看见什么？",
+    "opening": "测量水中的微塑料，通常要把样本带到设备所在的地方。Evan Budz 反过来问，能否把足够小的成像装置带到水下，让它一边移动一边记录颗粒？这要求设备既能分辨细小物体，又能跟着一个稳定游动的平台工作。",
+    "design_heading": "先解决看得清，再解决游得稳",
+    "design": "作者用光学仿真选择成像部件，制成分辨率优于 10 微米的紧凑型数字全息装置。它可以记录一定深度范围内的颗粒，再通过计算重建图像、提取特征。识别模型则从三种常见塑料的参考样本中学习区分目标。\n\n成像装置随后被装到仿生海龟上。流体仿真和水池测试用来研究游动方式。这两类仿真的用途不同，一类评估光怎样形成图像，另一类评估机器人怎样在水中运动。",
+    "findings_heading": "识别准确率和野外覆盖范围要分开看",
+    "findings": "作者报告参考样本的检测准确率为 94%，随后在 10 处水体中开展了 15 次现场试验，记录颗粒大小和浓度。现场还能观察到微生物等其他颗粒，所以不能直接把参考样本的准确率套到所有野外条件上。\n\n这项研究获得环境工程学科一等奖。机器人承担了移动平台的角色，核心问题落在如何就地测量污染物。",
+    "takeaway": "把传感器固定不动做一轮测量，再让同一传感器随机器人运动。分别改变水体浑浊度和游动速度，检查读数变化来自环境，还是来自平台的运动。"
+  },
+  "en": {
+    "headline": "What can a robotic sea turtle see when the microscope goes underwater?",
+    "opening": "Measuring microplastics often means bringing water samples to the instruments. Evan Budz asked whether a compact instrument could travel to the particles and record them on site. It had to resolve tiny objects and work aboard a moving platform.",
+    "design_heading": "First sharpen the image, then stabilize the swim",
+    "design": "Budz used optical simulation to choose components for a compact digital holographic imager with resolution finer than 10 micrometres. It recorded particles across a volume of water. Computation reconstructed images and extracted features. Reference samples of three common plastics supported the recognition model.\n\nThe instrument then went aboard a robotic sea turtle. Fluid simulation and pool tests informed its swimming motion. One simulation addressed how light formed an image. The other addressed how the platform moved through water.",
+    "findings_heading": "Separate detection accuracy from field coverage",
+    "findings": "The author reports 94% detection accuracy with reference samples. Fifteen field trials across ten bodies of water produced observations of particle size and concentration. Other particles, including microorganisms, appeared in the field. Reference-sample accuracy cannot simply be assigned to every field condition.\n\nThe project earned a First Award in Environmental Engineering. The turtle provided mobility for the central contribution, measuring pollutants where they occur.",
+    "takeaway": "Compare readings from a stationary sensor with readings from the same sensor on a moving platform. Vary turbidity and swimming speed separately to identify which changes come from the surroundings and which come from motion."
+  }
+}

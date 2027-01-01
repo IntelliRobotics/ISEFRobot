@@ -1,0 +1,25 @@
+{
+  "id": 27039,
+  "related": [
+    27409,
+    26920
+  ],
+  "zh": {
+    "headline": "让无人机安静一些，能否从桨叶的几何形状入手？",
+    "opening": "无人机可以远距离观察野生动物，螺旋桨的噪声却可能改变被观察对象的行为。Erim Ozcan 研究环形桨叶时面对一个实际约束。把转速降下来也许可以变安静，却可能失去需要的推力。能不能靠形状本身改善结果？",
+    "design_heading": "先用仿真筛选，再把候选桨叶打印出来",
+    "design": "作者改变桨距角、弦长、弯度等几何参数，为各个版本建立三维模型。计算流体力学仿真先估算推力和扭矩，缩小需要实际制作的设计范围。\n\n接下来，他用 3D 打印制作候选桨叶，在静态台架测推力和扭矩，并把效率、噪声与常规桨叶对照。除了常见参数，他还研究了环形桨叶前段的高度偏移，看看微小的空间变化能否影响声学表现。",
+    "findings_heading": "单项改动和整套设计要分开解释",
+    "findings": "摘要把 1.9 dBA 的进一步降噪与前段高度偏移联系起来。完整优化方案与常规桨叶相比，报告的降噪为 4.4 dBA。另一个结果是 1,000 到 10,000 赫兹范围内平均声压降低 40.7%。\n\n这三个数字有各自的比较对象和度量方式。不能把两项分贝数直接相加，也不能把特定频段的声压变化解释为动物行为的实测改善。",
+    "takeaway": "将各设计调到近似相同的推力，再比较效率与噪声。图里同时保留基准、只改一个参数的版本和完整优化版本，更容易说清每一步带来的收益。"
+  },
+  "en": {
+    "headline": "Can blade geometry make a drone quieter?",
+    "opening": "A drone can observe wildlife from a distance and still change behavior through propeller noise. Erim Ozcan faced a practical constraint. Slowing the blades might reduce sound but also remove needed thrust. Could changes in shape improve the trade-off?",
+    "design_heading": "Screen designs in simulation and print the candidates",
+    "design": "Ozcan varied pitch, chord, camber and other geometric features of a toroidal propeller. Computational fluid dynamics estimated thrust and torque for digital designs before physical candidates were selected.\n\nThe student 3D-printed candidates and used a static test stand to measure thrust and torque. Efficiency and noise were compared with a conventional propeller. A further question concerned the height offset of the leading blade segment, a small change in the three-dimensional geometry.",
+    "findings_heading": "An individual change and the complete design have different comparisons",
+    "findings": "The abstract associates the leading-segment offset with an additional 1.9 dBA reduction. The fully optimized design was reported as 4.4 dBA quieter than the conventional propeller. Mean sound pressure across 1,000 to 10,000 Hz fell by 40.7%.\n\nThese figures have different reference points and measures. Adding the two decibel changes would be misleading. A change in sound pressure in a frequency band also cannot establish a measured benefit to wildlife behavior.",
+    "takeaway": "Compare noise and efficiency at similar thrust. Show the starting geometry, a single change and the full design together so readers can trace the gain at each step."
+  }
+}

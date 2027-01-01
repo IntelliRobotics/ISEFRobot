@@ -1,0 +1,25 @@
+{
+  "id": 28536,
+  "related": [
+    28387,
+    27317
+  ],
+  "zh": {
+    "headline": "两架无人机，怎样把有限的电量分给不断出现的求助点？",
+    "opening": "一架无人机快要抵达原定目的地，地图上却出现了更紧急的新请求。如果两架飞机都改道，另一个地点可能一直等不到物资。Aneesh Calyam 把这种连续变化的分配问题放进 CEDA，考察优先级、公平和续航之间的冲突。",
+    "design_heading": "先在网格里分任务，再让飞控执行",
+    "design": "作者在网格环境中不断加入三个优先级的新需求。危险区会变化，飞机即使选对动作也可能执行失败。训练时，系统利用多架飞机的整体情况学习。执行时，各机根据策略做出决定。奖励设计既强调紧急任务，也要降低某一类请求长期得不到处理的风险。\n\n接下来是一次重要的检验。网格中选出的路线能否变成飞控接受的位置指令？作者让 PX4 飞控软件通过 MAVSDK 控制两架虚拟 X500 四旋翼，做软件在环验证。",
+    "findings_heading": "完成了多少任务，优先级又保留了多少？",
+    "findings": "ISEF 摘要报告仿真配送完成率超过 85%，按紧急程度加权的效率为 0.82。前者回答完成多少，后者关注任务的重要性。摘要只列一名参赛者，另有多人署名的相关论文。\n\n论文初稿的双机测试提供了一个失效线索。控制延迟三步时，平均配送率从常规条件下的约 94% 降至 75%。每组只有五次运行，这组比较应和比赛摘要中的总体数字分开看。后续修订又改成了五架飞机。",
+    "takeaway": "在任务层记录谁接到订单、谁等待过久，在执行层记录航点和实际模拟航迹。把两条时间线对齐，就能追查失约来自分配决定，还是飞控来不及跟上。"
+  },
+  "en": {
+    "headline": "How should two drones divide their battery life among new requests?",
+    "opening": "A drone is almost at its destination when a more urgent request appears. If both aircraft divert, another location may wait indefinitely. Aneesh Calyam used CEDA to examine the tension between urgency, fair access and finite battery life during a changing delivery mission.",
+    "design_heading": "Assign tasks on a grid, then give the routes to an autopilot",
+    "design": "Requests at three priority levels appeared during each scenario. Hazard zones changed and actions could fail. The method used collective information during training and decentralized decisions during execution. The reward gave urgent requests greater weight while discouraging indefinite delays for any class.\n\nA grid route still has to become a sequence of positions an aircraft can follow. Calyam used MAVSDK to send commands to PX4 autopilot software controlling two virtual X500 quadrotors. This software-in-the-loop test connected scheduling to simulated flight.",
+    "findings_heading": "Completion and priority tell different stories",
+    "findings": "The fair abstract reports simulated completion above 85% and a triage-weighted efficiency of 0.82. The first measures volume and the second reflects priority. The ISEF record lists a single finalist. A related paper has several authors.\n\nIn the first paper’s two-drone tests, mean delivery fell from about 94% under nominal conditions to 75% with a three-step control delay. Each group had five runs. These condition-specific results belong to the paper. A later revision used five drones.",
+    "takeaway": "Line up the task log with the flight log. Timestamps for assignment, waiting, commanded waypoints and simulated positions help distinguish a scheduling mistake from an autopilot that fell behind."
+  }
+}

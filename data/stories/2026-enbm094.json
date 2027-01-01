@@ -1,0 +1,25 @@
+{
+  "id": 28842,
+  "related": [
+    28348,
+    28794
+  ],
+  "zh": {
+    "headline": "机器人在狭窄弯道里，终点对准了就够了吗？",
+    "opening": "耳道是一段空间有限、形状因人而异的通道。即使机器人最终到达目标，途中也可能偏向侧壁，或者在转弯时突然加速。Briana Stephens 研究个体化鼓膜修复时，把这段容易被终点坐标掩盖的运动过程也纳入了评价。",
+    "design_heading": "让同一份三维几何同时约束目标和路径",
+    "design": "项目结合高分辨率扫描与三维重建，确定耳道形状和鼓膜缺损位置。几何模型一方面用于描述个体化贴片需要匹配的轮廓，另一方面为虚拟机器人提供运动空间。\n\n作者在这个空间内用强化学习训练控制策略。机器人要在接近目标的同时减少位置偏差和不必要的接触。不同耳部模型也让研究者能够检查重建方法能否适应形状变化。",
+    "findings_heading": "沿着整段轨迹寻找误差",
+    "findings": "研究定量分析了轨迹误差和关节速度方差，还通过观察判断动作是否平滑。三者各有侧重。路径可以很准，关节却反复急停。移动可以很平稳，终点却偏离目标。\n\n摘要没有给出这些误差的完整分布，也没有交代实体机器人的验证范围。项目获得两项大学专项奖，公开结果适合用于讨论运动控制，无法据此评价临床效果。",
+    "takeaway": "把目标路径、实际路径和各关节速度画在同一时间轴上。选取最靠近侧壁的时刻回放，检查只报告终点误差会错过哪些异常。"
+  },
+  "en": {
+    "headline": "Is an accurate endpoint enough in a narrow passage?",
+    "opening": "The ear canal offers little clearance and its shape varies between people. A tool could reach the right endpoint after drifting toward a wall or accelerating abruptly around a bend. In a project on individualized eardrum repair, Briana Stephens examined the motion that a final position alone could conceal.",
+    "design_heading": "Let one geometry define the target and the route",
+    "design": "High-resolution scans and three-dimensional reconstruction provided a model of the canal and the location of the eardrum opening. That geometry described the outline of a personalized patch and also defined the space available for robotic motion.\n\nStephens used reinforcement learning in simulation to train a controller. The task called for accurate placement while limiting unintended contact. Different ear models also allowed the project to examine the consistency of anatomical reconstruction.",
+    "findings_heading": "Look for error throughout the movement",
+    "findings": "The evaluation combined quantitative trajectory error and joint velocity variance with a qualitative assessment of smoothness. These measures answer different questions. A tool can trace the right path with abrupt starts and stops. A smooth trajectory can still miss the target.\n\nThe abstract does not provide full error distributions or specify the extent of physical robot testing. The project received two university special awards. Its motion evidence cannot establish clinical outcomes.",
+    "takeaway": "Align the commanded path, simulated path and joint velocities on a common timeline. Replay the moment of least clearance to identify anomalies that endpoint error alone would hide."
+  }
+}

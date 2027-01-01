@@ -1,0 +1,25 @@
+{
+  "id": 28375,
+  "related": [
+    28576,
+    28609
+  ],
+  "zh": {
+    "headline": "蚕丝蛋白聚在一起，是离子在起作用，还是酸碱度变了？",
+    "opening": "形成蚕丝纤维时，蛋白质周围的离子环境和酸碱度都可能变化。只观察最后形成的结构，很难判断两个因素各起了多大作用。David Shi 希望把它们拆开。",
+    "design_heading": "让比较对象具有相近的酸碱度",
+    "design": "作者将不同离子条件下的蚕丝蛋白与酸碱度相匹配的对照进行比较。液体浑浊程度提供了一个可量化的聚集信号，显微图像则补充了最终微观结构的信息。",
+    "findings_heading": "两个相关系数说明了什么？",
+    "findings": "在所测范围内，离子浓度与浑浊度的相关系数为 0.93，酸碱度与浑浊度的相关系数为 0.23，后者未达到统计显著。结合匹配对照，作者认为离子的具体种类对自组装具有独立作用。这个判断需要连同试验范围一起理解。",
+    "takeaway": "假如研究只有两项相关系数，去掉匹配条件下的直接比较，读者还能同样有把握地判断哪一个因素在起作用吗？"
+  },
+  "en": {
+    "headline": "Do ions or changes in acidity bring silk proteins together?",
+    "opening": "During silk formation, the ionic environment and acidity can change together. Looking only at the final structure leaves their contributions tangled. David Shi set out to separate them.",
+    "design_heading": "Make the acidity comparable",
+    "design": "Shi compared silk protein under different ionic conditions with controls at matched pH. Turbidity supplied a quantitative indication of assembly, while microscopy gave additional evidence about the resulting microstructure.",
+    "findings_heading": "What can two correlations tell us?",
+    "findings": "Within the tested range, the correlation between ion concentration and turbidity was 0.93. The correlation with pH was 0.23 and did not reach statistical significance. Together with the matched comparisons, the results support a role for specific ions in assembly independent of pH within these conditions.",
+    "takeaway": "Would the two correlations alone make the same case without the matched comparisons? This is a useful way to see what a carefully chosen control adds."
+  }
+}

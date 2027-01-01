@@ -1,0 +1,25 @@
+{
+  "id": 28504,
+  "related": [
+    27533,
+    26411
+  ],
+  "zh": {
+    "headline": "便宜的绳轮传动不够精确，四足机器人还能走稳吗？",
+    "opening": "Hanson Cho 和 Jaewook Jung 想降低巡检四足机器人的成本。两人用绳轮传动制作驱动器，每套连电机约 50 美元。成本降了下来，机械部件的细微差异却让按理想参数设计的控制器难以稳定工作。",
+    "design_heading": "训练时就让模型遇见不完美的机器",
+    "design": "这台机器人重 15 千克，有 12 个自由度。团队把步态学习放进 NVIDIA Isaac Sim，用强化学习训练控制策略，同时让仿真参数在一定范围内变化。控制器要面对的是一组略有差别的虚拟机器，难以依赖某一组精确参数。",
+    "findings_heading": "从一个引擎走到另一个引擎，再走到地面",
+    "findings": "作者报告，训练用一块消费级显卡完成，耗时约 14 小时。随后，同一策略被转到 MuJoCo、Gazebo 和实体四足机器人上。这条验证路线能分别暴露对某个物理引擎的依赖和对真实机构误差的敏感性。\n\n最容易引用错的是 5.6% 的速度跟踪误差。摘要把它放在 MuJoCo 的结果中。项目确实做了实体测试，但这个具体数值不能直接贴在实机视频旁当作实测值。",
+    "takeaway": "即使暂时没有实物，也可以冻结策略，在另一个仿真器或一套未见参数上重复同样的速度指令。把每个平台的指令与响应分开画，指出从哪段速度开始失稳。"
+  },
+  "en": {
+    "headline": "Can a quadruped walk steadily with inexpensive, imperfect drives?",
+    "opening": "Hanson Cho and Jaewook Jung wanted to lower the cost of an inspection quadruped. Their capstan actuators cost about $50 each including the motor. Small mechanical differences then posed a challenge for a controller designed around ideal components.",
+    "design_heading": "Let the policy encounter imperfect machines during training",
+    "design": "The physical quadruped weighed 15 kilograms and had 12 degrees of freedom. The students trained a locomotion policy in NVIDIA Isaac Sim using reinforcement learning. They varied simulation parameters so the controller encountered a family of slightly different machines and could not rely on one precise configuration.",
+    "findings_heading": "From one engine to another, then onto the ground",
+    "findings": "Training took about 14 hours on one consumer GPU. The team transferred the policy to MuJoCo, Gazebo and the physical quadruped. These steps can reveal dependence on a particular engine as well as sensitivity to the real mechanism.\n\nThe reported 5.6% velocity tracking error is easy to misattribute. The abstract places it in MuJoCo. Although the students also tested hardware, that number should retain its simulated context when it appears beside a video of the robot.",
+    "takeaway": "With no hardware available, freeze the policy and replay identical speed commands in a second engine or on held-out parameters. Plot commanded and observed speed separately for each platform and identify where stability starts to deteriorate."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": 28576,
+  "related": [
+    28609,
+    28480
+  ],
+  "zh": {
+    "headline": "雾网把水珠抓住了，为什么还要让它们尽快滑走？",
+    "opening": "如果水一直挂在网上，收集容器里的水未必会变多。原有水珠还会占住位置，让后来的雾滴难以被捕获。Diivij Todi 和 Mrityunjay Gupta 想让一张网既容易形成水珠，又能尽快把水排走。",
+    "design_heading": "给网架和表面分配不同任务",
+    "design": "EcoFog 使用疏水骨架和亲水纤维层，分别帮助排水和聚集小水滴。团队检查了纤维结构和两类表面的润湿差异，再在受控雾环境下与常见的 Raschel 网比较。",
+    "findings_heading": "观察真正落进容器的水",
+    "findings": "作者报告，EcoFog 的集水速率为每天每平方米 17.3 升，是对照网的 3.46 倍。网面滞留水的比例约低一半，液滴形成速率约为四倍。这些中间指标帮助解释了为什么最终收集量能增加。户外长期耐久性仍需不同环境下的资料。",
+    "takeaway": "如果两张网形成水滴的速度相同，但排水速度不同，实验结束时只称网的重量会让哪一张看起来更好？"
+  },
+  "en": {
+    "headline": "Why should a fog net release the drops it just caught?",
+    "opening": "Water hanging on a mesh has yet to reach the collecting container. It can also occupy space that would catch the next droplets. Diivij Todi and Mrityunjay Gupta wanted one net to form drops readily and drain them quickly.",
+    "design_heading": "Give the frame and coating different jobs",
+    "design": "EcoFog combined a water-repelling backbone with a water-attracting fibre layer. The team examined fibre structure and surface wettability, then compared the design with conventional Raschel mesh under controlled fog.",
+    "findings_heading": "Measure what actually reaches the collector",
+    "findings": "The reported collection rate was 17.3 litres per square metre per day, 3.46 times the comparison mesh. The fraction of water retained was roughly half as large and droplets formed about four times as fast. These intermediate measures help explain the yield. Long-term durability outdoors remains a separate question.",
+    "takeaway": "If two meshes form drops equally quickly but drain at different speeds, which one would look better if you weighed only the wet net?"
+  }
+}

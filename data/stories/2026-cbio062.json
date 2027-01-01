@@ -1,0 +1,25 @@
+{
+  "id": 28432,
+  "related": [
+    27542,
+    27806
+  ],
+  "zh": {
+    "headline": "一条神经元放电曲线背后，藏着几种可能的状态？",
+    "opening": "两条开始时几乎重合的曲线，后来可能一条回到静息状态，另一条开始周期振荡。Luca Pompili 开发 NeuronPlot，希望使用者既能看到波形，也能看见状态为什么会分开。",
+    "design_heading": "把方程的解画成能操作的轨迹",
+    "design": "项目采用二维 Morris–Lecar 神经元模型。在 Python 编写的界面里，读者可以改变参数和起始状态，观察轨迹、平衡点和周期运动。软件还会计算平衡点附近的稳定性，帮助判断轻微扰动后系统是否回到原处。",
+    "findings_heading": "用已经知道答案的情形检验软件",
+    "findings": "作者选择已有研究中行为明确的参数情形，检查软件能否重现单稳态、双稳态、稳定周期和不同的状态转换。摘要报告这些测试重现了预期现象。它验证的是指定数学模型的实现，现实神经元的全部复杂性仍在模型之外。",
+    "takeaway": "如果只演示滑块改变时图线会动，评委怎样知道程序算对了？哪个已知结果最适合做独立检验？"
+  },
+  "en": {
+    "headline": "How many possible states lie behind a neuron’s voltage trace?",
+    "opening": "Two traces that start close together may end very differently. One settles and the other oscillates. Luca Pompili created NeuronPlot to show why the paths can diverge as well as what the waveforms look like.",
+    "design_heading": "Turn solutions into interactive trajectories",
+    "design": "The software uses the two-dimensional Morris–Lecar neuron model. A Python interface lets readers change parameters and starting states while watching trajectories, equilibria and cycles. It also evaluates local stability to explain whether a small disturbance should decay.",
+    "findings_heading": "Check the software against known behavior",
+    "findings": "Pompili selected parameter regimes with established behavior. The simulator reproduced single and multiple stable states, sustained cycles and several transitions between regimes. These tests check implementation of the chosen equations. The model still abstracts away much of a real neuron.",
+    "takeaway": "If moving a slider produces a convincing plot, how can a reader tell whether the calculation is correct? Which known result would make the best independent check?"
+  }
+}

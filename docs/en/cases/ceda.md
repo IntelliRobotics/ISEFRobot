@@ -1,7 +1,7 @@
 # CEDA · Coordinating two virtual drones
 
 **2026 · ROBO039 · Aneesh Calyam**<br>
-[ISEF abstract](https://abstracts.societyforscience.org/Home/FullAbstract?projectId=28536) · [First preprint](https://arxiv.org/abs/2605.09342v1) · [Revision](https://arxiv.org/abs/2605.09342v2)
+[Read the full project story](../projects/2026-robo039.md) · [ISEF abstract](https://abstracts.societyforscience.org/Home/FullAbstract?projectId=28536) · [First preprint](https://arxiv.org/abs/2605.09342v1) · [Revision](https://arxiv.org/abs/2605.09342v2)
 
 ## From a grid to an autopilot { #system }
 

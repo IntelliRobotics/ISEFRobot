@@ -1,0 +1,56 @@
+{
+  "id": 27439,
+  "chart": {
+    "caption": {
+      "zh": "巡航供电预算中的缺口",
+      "en": "Power budget in flight"
+    },
+    "maximum": 225,
+    "rows": [
+      {
+        "zh": "平均需求",
+        "en": "Demand",
+        "value": 225,
+        "display": "225 W"
+      },
+      {
+        "zh": "太阳能输入",
+        "en": "Solar input",
+        "value": 160,
+        "display": "160 W"
+      },
+      {
+        "zh": "电池需补充",
+        "en": "Battery share",
+        "value": 65,
+        "display": "65 W"
+      }
+    ],
+    "note": {
+      "zh": "需求与太阳能输入来自 ISEF 摘要。电池需补充的 65 W 为两项设计值之差。",
+      "en": "Demand and solar input are design estimates in the ISEF abstract. The 65 W battery contribution is their difference."
+    }
+  },
+  "related": [
+    26920,
+    27750
+  ],
+  "zh": {
+    "headline": "太阳能不够带动整架飞机，为什么仍可能大幅延长续航？",
+    "opening": "灾害过后，固定翼无人机可以临时充当通信中继。Stephen Griggs 前一年的飞机已经能带着通信设备自主飞行，新的瓶颈是电池耗尽后，覆盖也会中断。Sundancer 的目标转向一个具体问题，阳光能替电池承担多少持续负担？",
+    "design_heading": "同时减少耗电，增加空中的供电",
+    "design": "作者借助 Ansys CFD 和 XFOIL 研究机翼及机身效率，选择推进系统，并制作由太阳能电池与轻量化电池组组成的供电系统。提高气动效率和增加太阳能输入，都会降低需要电池承担的净功率。\n\n按作者的设计估计，飞行平均需要 225 W，常见日照条件可提供约 160 W。这样仍有约 65 W 需要从电池取得。即使太阳能不能单独维持飞行，也能明显减慢电池的消耗。",
+    "findings_heading": "从功率差复算续航",
+    "findings": "用摘要中的 310 Wh 电池容量除以 65 W，得到约 4.77 小时。这是本站按恒定平均功率所做的简化复算，与作者估计超过 4.5 小时的量级相符。云层、转换损耗、飞行姿态和保留电量都会改变结果。\n\n原型和电源系统确实经过制作。公开摘要对长航时给出的是设计估计，没有一份对应时长的完整实飞日志。",
+    "takeaway": "把太阳能输入设成随时间变化的曲线。分别模拟晴天、短时遮阴和长时间阴天，展示电量何时跌到返航门槛。这样更容易解释设计依赖什么条件。"
+  },
+  "en": {
+    "headline": "How can solar power extend a flight without powering the whole aircraft?",
+    "opening": "After a disaster a fixed-wing drone could provide temporary communications. Stephen Griggs had already developed an autonomous relay aircraft the previous year. When its battery ran down, coverage ended. Sundancer shifted the question to how much of that continuous load sunlight could carry.",
+    "design_heading": "Reduce demand and add power in flight",
+    "design": "Griggs studied aerodynamic efficiency with Ansys CFD and XFOIL, selected propulsion components and built a power system using solar cells and lightweight batteries. Both better aerodynamics and more solar input reduce the net demand on the battery.\n\nThe design estimates put average flight demand at 225 W and typical solar production at 160 W. That leaves roughly 65 W for the battery. Solar generation can slow depletion substantially even when it falls short of total demand.",
+    "findings_heading": "Reconstruct the endurance estimate",
+    "findings": "Dividing the stated 310 Wh capacity by 65 W gives about 4.77 hours. This is our simplified calculation at constant average power. It is consistent in scale with the author’s estimate of more than 4.5 hours. Cloud cover, conversion losses, aircraft attitude and reserve capacity can all change the result.\n\nThe airframe and power system were built. The public abstract presents the endurance as a projected capability and supplies no complete flight log of that duration.",
+    "takeaway": "Use a time-varying solar input. Compare sunny conditions, brief shading and prolonged cloud, and show when the remaining charge reaches a return threshold."
+  }
+}

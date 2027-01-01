@@ -1,0 +1,56 @@
+{
+  "id": 28311,
+  "chart": {
+    "caption": {
+      "zh": "阀门动作与系统回流所需的平均时间",
+      "en": "Mean transition time for the valve and the system"
+    },
+    "maximum": 800,
+    "rows": [
+      {
+        "zh": "热转冷",
+        "en": "Hot to cold",
+        "value": 25.2,
+        "display": "25.2 s"
+      },
+      {
+        "zh": "冷转热",
+        "en": "Cold to hot",
+        "value": 34.9,
+        "display": "34.9 s"
+      },
+      {
+        "zh": "系统回流",
+        "en": "Backflow",
+        "value": 797,
+        "display": "797 s"
+      }
+    ],
+    "note": {
+      "zh": "按官方摘要给出的平均值绘制。两种温度切换各 5 次，回流切换 3 次。",
+      "en": "Means from the ISEF abstract. Five trials per temperature direction and three backflow trials."
+    }
+  },
+  "related": [
+    26920,
+    26411
+  ],
+  "zh": {
+    "headline": "南极热水钻机启动时供水不足，能把现有管路再用一次吗？",
+    "opening": "南极 IceCube 观测站需要在冰层上钻很深的孔。钻机启动初期供水不足，补水系统的流量仍比目标低每分钟 57 升。Elliot Koziol 研究能否在合适的温度下自动改变一条管线的用途。",
+    "design_heading": "把一个阀门拆成三个验收问题",
+    "design": "作者关注温度变化后阀门多久能切换、接近现场管路的系统多久能完成回流切换，以及部件能否满足承压需求。项目用简化热模型预测变化，又在四套逐步改进的装置上收集数据。",
+    "findings_heading": "阀门反应快，系统完成切换却慢得多",
+    "findings": "两种温度切换方向的平均耗时分别为 25.2 秒和 34.9 秒。系统回流切换平均约 797 秒。两项时间尺度的差距揭示了只测试零件会漏掉的信息。作者报告三个工程目标均达成，该阀随后在南极三个钻孔的作业中使用。",
+    "takeaway": "若评审只看到几十秒的部件切换时间，会不会误判整套系统的启动速度？画出部件、系统和现场测试之间的对应关系会更清楚。"
+  },
+  "en": {
+    "headline": "Could an existing pipe help a South Pole drill during startup?",
+    "opening": "The IceCube observatory needs deep boreholes in Antarctic ice. Early in startup, the supplemental water system still fell 57 litres per minute short of its target. Elliot Koziol explored whether a pipe could automatically change roles as temperature changed.",
+    "design_heading": "Turn the valve into three acceptance questions",
+    "design": "The project examined thermal switching time, backflow transition in a field-like arrangement and pressure tolerance. A simplified thermal model predicted behavior while four progressively refined assemblies supplied measurements.",
+    "findings_heading": "A quick valve can belong to a much slower system",
+    "findings": "Mean thermal transitions took 25.2 and 34.9 seconds in opposite directions. Backflow transition averaged about 797 seconds. That difference shows what a component test alone can miss. The author reports meeting all three engineering goals and subsequent use in three South Pole boreholes.",
+    "takeaway": "Would a reviewer who saw only the component switching time misjudge startup of the full system? Map each claim to the component, system or field observation that supports it."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": 27317,
+  "related": [
+    28536,
+    27668
+  ],
+  "zh": {
+    "headline": "多架无人机看到同一个任务，谁先去，谁让路？",
+    "opening": "在森林火情模拟里，两架无人机都可能把同一处任务当作自己的最佳选择。结果是有的地方挤了两架，有的地方没人去。即使分工合理，航线也可能在途中交叉。Dhroov Bharatia 把任务分配和航路冲突作为两个彼此影响的问题来研究。",
+    "design_heading": "先重新分工，再复用集体经验",
+    "design": "AutoMates 的第一个阶段检查还有哪些任务待做，并为每项工作选择合适的智能体。第二阶段让执行者利用整个群体积累的策略。任务结束后，表现最好和最差的轨迹都会反馈给学习过程，让一次飞行的经验能被其他成员利用。\n\n路径规划还要考虑时间。不同飞机即使经过同一地点，只要时刻错开，也可能相安无事。作者把相对速度、绕行和成员之间的协商纳入了避碰设计。",
+    "findings_heading": "团队整体变好，究竟是哪一步起了作用？",
+    "findings": "作者报告在仿真和自制无人机模型上做了测试，描述了系统适应新环境的表现。摘要没有列出每种方法的碰撞次数、完成时间或机群规模对应的曲线，难以判断收益主要来自分工、共享学习还是避碰。\n\n这是一个同时包含模型和实物的研究。它对纯仿真团队最有用的地方，是把“群体配合”拆成几个可单独比较的设计选择。",
+    "takeaway": "先固定路线规划器，只改变任务分配，再固定分工比较避碰办法。分别记录重复派遣、等待时间、未完成任务和近距离接触，避免把所有效果归给一个模块。"
+  },
+  "en": {
+    "headline": "When two drones pick the same job, who goes and who gives way?",
+    "opening": "In a simulated forest response, two aircraft may independently select the same task. One location gets two visits and another gets none. Even a sensible assignment can produce intersecting routes. Dhroov Bharatia studied how those two problems interact.",
+    "design_heading": "Reassign work, then draw on shared experience",
+    "design": "AutoMates first reviewed pending activities and selected an agent for each. In the second phase, the chosen agents acted using a policy learned from the group’s experience. Both particularly successful and particularly poor trajectories fed back into learning so that one flight could inform other agents.\n\nTime entered the navigation problem too. Two aircraft may safely use the same location at different moments. The design incorporated relative speed, detours and negotiation between agents to resolve conflicts.",
+    "findings_heading": "Which part of the system improved the outcome?",
+    "findings": "Bharatia reports tests in simulation and with student-built drone models, including adaptation to changing conditions. The abstract provides no collision counts, completion times or curves by fleet size that would isolate the gains from assignment, shared learning or avoidance.\n\nThe project included hardware. Its transferable idea for a simulated team is the separation of cooperation into decisions that can be evaluated independently.",
+    "takeaway": "Keep the planner fixed while varying assignment. Then fix assignments while comparing avoidance methods. Track duplicate dispatches, waiting time, unserved jobs and close encounters separately."
+  }
+}

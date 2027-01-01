@@ -1,0 +1,25 @@
+{
+  "id": 28330,
+  "related": [
+    28068,
+    28480
+  ],
+  "zh": {
+    "headline": "局间休息方式改变了，投手的每一项表现都会跟着变吗？",
+    "opening": "棒球投手在两局之间只有短暂的恢复时间。Arnav Prathipati 想知道主动活动、被动休息和电刺激三种方式是否会产生不同的结果。最初的预期是电刺激表现最好。",
+    "design_heading": "让同一名投手经历不同条件",
+    "design": "研究由四名高中投手参加，每人在不同测试日经历不同的恢复条件。作者同时记录血乳酸清除、平均球速、主观投球强度和恢复感受。由同一人参与多种条件，有助于减少投手原有能力差异的影响。",
+    "findings_heading": "最明确的差异出现在一个生理指标上",
+    "findings": "按摘要报告的比较，电刺激和被动休息两种条件下的血乳酸清除表现都优于主动恢复。电刺激与被动休息之间的差异未达到统计显著。这个结果并没有完全印证起初的排序，也不足以证明球速提高或伤病减少。",
+    "takeaway": "四名投手各自重复很多次，和很多名不同投手各自测量一次，对结论能推广到谁有何影响？"
+  },
+  "en": {
+    "headline": "Does a change between innings affect every measure of pitching?",
+    "opening": "Baseball pitchers have limited time between innings. Arnav Prathipati compared active recovery, passive rest and electrical stimulation, initially expecting the last of these to perform best.",
+    "design_heading": "Compare conditions within the same pitchers",
+    "design": "Four high school pitchers experienced different conditions on separate testing days. The project followed blood lactate clearance, average pitch speed, perceived effort and perceived recovery. Repeated observations of each person helped address differences in initial ability.",
+    "findings_heading": "The clearest difference concerned one physiological measure",
+    "findings": "The reported comparisons favored electrical stimulation and passive rest over active recovery for lactate clearance. The difference between electrical stimulation and passive rest did not reach statistical significance. The original ranking was only partly supported. The finding cannot establish a gain in pitch speed or fewer injuries.",
+    "takeaway": "How does collecting many observations from four pitchers differ from observing many different pitchers when deciding whose performance the result might describe?"
+  }
+}

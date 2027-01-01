@@ -1,0 +1,25 @@
+{
+  "id": 28473,
+  "related": [
+    28142,
+    28971
+  ],
+  "zh": {
+    "headline": "车道线不再可靠时，怎样让虚拟道路接近真实街头？",
+    "opening": "在车道清晰的道路上学会跟车，并不保证系统能看懂行人、各类车辆和声音信号交织的路口。Shounak Ray Chaudhuri 选择印度加尔各答的交通环境，把自动驾驶拆成三个可以分别检查的问题。现实交通是什么样，程序会怎样判断，判断能否变成车辆动作？",
+    "design_heading": "一条街道，三种研究材料",
+    "design": "第一部分是四套数据采集模块。真实车辆同步记录视频、声音和惯性数据，留下了 114 小时、约 380 GB 的道路资料。第二部分是一辆约 18 英寸长的机器人小车，用来检查感知结果能否变成转向等控制指令。\n\n第三部分是 BeamNG.tech 中的虚拟道路。作者重现缺少明确道路秩序的交通情形，生成合成数据，测试感知和路径规划方法。虚拟场景让一些在实际道路上很难安排第二次的交会过程可以重放。",
+    "findings_heading": "道路数据、模拟场景和小车各自证明了什么",
+    "findings": "作者报告，小车能在不同表面上稳定行驶，并把感知输出转为转向动作。项目还公开了真实与合成两类数据。摘要没有给出足以把三部分合并成一个实车安全指标的测试结果。\n\n最值得借鉴的是每份证据都有明确用途。采集时长衡量的是数据规模，模拟器里比较的是算法，小车检验的是感知与执行之间的接口。",
+    "takeaway": "把一段路口录像和对应仿真回放并排展示。先列出两者可核对的间距、速度和出现顺序，再标出仿真器没能重现的行为。"
+  },
+  "en": {
+    "headline": "How can a simulated street capture traffic that ignores lane markings?",
+    "opening": "Following traffic in a clearly marked lane offers little assurance at a junction full of pedestrians, varied vehicles and sound cues. Shounak Ray Chaudhuri studied traffic in Kolkata, India. The project separated what the street looks like, what software infers and how a vehicle acts on that inference.",
+    "design_heading": "One street, three forms of evidence",
+    "design": "Four data collection modules synchronized video, audio and inertial measurements on real vehicles. They collected 114 hours of road data totaling about 380 GB. A separate 18-inch robotic car tested whether perception outputs could drive steering and other commands.\n\nThe third part recreated unstructured traffic in BeamNG.tech. It generated synthetic data and supported tests of perception and path planning. A virtual street makes it possible to replay encounters that would be difficult to arrange twice in traffic.",
+    "findings_heading": "What each test actually established",
+    "findings": "The author reports stable movement across varied surfaces and successful translation of perception outputs into steering commands on the small car. Both real and synthetic datasets were published. The abstract gives no combined measure of full-scale vehicle safety.\n\nEach part answers a distinct question. Recording duration describes scale, the simulator tests decisions, and the car checks the interface between perception and motion.",
+    "takeaway": "Place a real junction recording beside its simulation. Compare separations, speeds and the order in which road users appear. Identify behaviors the reconstruction could not reproduce."
+  }
+}

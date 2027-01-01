@@ -1,0 +1,25 @@
+{
+  "id": 28009,
+  "related": [
+    27791,
+    23219
+  ],
+  "zh": {
+    "headline": "看了一眼水杯，软件怎么知道你是想喝水还是想把杯子移开？",
+    "opening": "用眼动键盘交流时，一个简单的想法也需要逐字拼出来。Amy Zhang 希望让使用者直接看向真实物体就能表达意图。但视线落在哪里，与看向它想做什么，是两个不同的问题。",
+    "design_heading": "先缩小范围，再让使用者消除歧义",
+    "design": "系统将现场画面与注视位置结合，生成少数几个可能的意图。接着，它参考设备状态、时间、环境线索和过去的互动对候选项排序。如果仍有不止一种合理解释，使用者可以借助环形界面再看一眼作出选择。",
+    "findings_heading": "有时多问一次比猜得更快重要",
+    "findings": "摘要描述了高把握时自动选择、歧义较大时请求确认的机制。它没有给出按用户分组的表达速度、误选率或疲劳变化，因而还不能据此判断和逐字输入相比能节省多少时间。",
+    "takeaway": "怎样衡量这种软件是否真正减少负担？可以把成功表达所需的注视次数、误选后的纠正成本和用户保留的决定权分开考虑。"
+  },
+  "en": {
+    "headline": "Does looking at a cup mean “water, please” or “move that cup”?",
+    "opening": "A gaze keyboard can make someone spell out even a simple thought. Amy Zhang explored communication through looking directly at objects. Where someone is looking and what they want to happen are two different questions.",
+    "design_heading": "Narrow the choices and invite clarification",
+    "design": "The system combined a view of the scene with the fixation point to propose several intentions. Device state, time, surroundings and interaction history helped rank them. When multiple readings remained plausible, a radial interface let the user clarify with another glance.",
+    "findings_heading": "Sometimes a second question matters more than a fast guess",
+    "findings": "The abstract describes automatic selection when confidence is high and clarification when ambiguity remains. It gives no user-level speed, error or fatigue results from which to calculate time saved over spelling.",
+    "takeaway": "How would we know whether the software reduced effort? Consider the number of glances for a successful message, the cost of correcting a wrong guess and how much control the user retains."
+  }
+}

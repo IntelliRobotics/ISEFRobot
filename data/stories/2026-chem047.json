@@ -1,0 +1,25 @@
+{
+  "id": 28609,
+  "related": [
+    27966,
+    28375
+  ],
+  "zh": {
+    "headline": "用废黄麻做的海绵，能抓住轮胎磨损带来的污染物吗？",
+    "opening": "雨水流过路面时，会带走轮胎磨损颗粒及相关化合物。Lakshmi Agrawal 想找到一种可降解的吸附材料，同时弄清楚污染物留在材料上的原因。",
+    "design_heading": "比较两种不同的内部网络",
+    "design": "作者将废黄麻制成纤维素纳米纤维海绵，比较两种交联方式。在模拟轮胎磨损浸出液中观察污染物浓度变化，又借助材料表面的分析来判断颗粒截留与化学作用各自扮演的角色。",
+    "findings_heading": "去除率要带上浓度与时间",
+    "findings": "作者报告，当 6PPD 醌初始浓度为 1 ppm 时，两种材料去除率均超过 60%，其中柠檬酸交联材料在 15 分钟内超过 75%。研究还给出支持物理截留和化学吸附共同作用的证据。实际雨水的成分和流速仍可能改变结果。",
+    "takeaway": "若只知道一个去除百分比，却不知道接触时间、初始浓度和水样来源，还能公平比较两种材料吗？"
+  },
+  "en": {
+    "headline": "Can a sponge made from discarded jute capture tyre-related pollutants?",
+    "opening": "Rainwater can carry tyre particles and associated compounds away from a road. Lakshmi Agrawal sought a biodegradable material that could retain them and an explanation for why it worked.",
+    "design_heading": "Compare two internal networks",
+    "design": "The project compared two ways of crosslinking cellulose nanofibre sponges made from jute waste. Changes in concentration in simulated tyre-wear leachate were examined alongside material surface evidence for particle trapping and chemical interactions.",
+    "findings_heading": "Keep concentration and time with each removal rate",
+    "findings": "At an initial 6PPD-quinone concentration of 1 ppm, both materials reportedly exceeded 60% removal. The citric-acid-crosslinked sponge exceeded 75% within 15 minutes. The author presents evidence for both physical trapping and chemical adsorption. Real runoff may vary in composition and flow.",
+    "takeaway": "Can two removal percentages be compared fairly without the contact time, starting concentration and origin of the water sample?"
+  }
+}

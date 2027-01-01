@@ -1,0 +1,59 @@
+{% set in_library = p.evidence is defined %}
+{% set back = root ~ ('cases/#p-' ~ p.id if in_library else 'rules/categories/#example-' ~ p.id) %}
+{% set labels = {'sim': t('仿真为主','Simulation-led'), 'part': t('部件或控制模型','Component or control model'), 'hybrid': t('包含实物','Includes hardware'), 'method': t('方法参考','Related method')} %}
+{% set ranks = ['', t('一等奖','First Award'), t('二等奖','Second Award'), t('三等奖','Third Award'), t('四等奖','Fourth Award')] %}
+{% set prize = (t('学科奖 · ','Grand Award · ') ~ ranks[p.rank]) if p.rank else (p.special[lang] if p.special is defined else t('入围 · 未查到国际奖项','Finalist · no international award found')) %}
+{% set label = t('返回案例库', 'Back to projects') if in_library else t('返回学科实例', 'Back to category examples') %}
+<div class="ir-story" data-story="{{ p.id }}">
+  <div class="ir-story-nav">
+    <a href="{{ back }}" data-story-back{% if p.category_example %} data-category-back="{{ root }}rules/categories/#example-{{ p.id }}"{% endif %}>← {{ label }}</a>
+    <a href="#sources">{{ t('原题与资料', 'Sources') }} ↓</a>
+  </div>
+  <div class="ir-story-layout">
+    <div class="ir-story-text">
+      <div class="ir-story-id"><span>ISEF {{ p.year }} · {{ p.code }}</span><b>{{ p.subject_zh if zh else p.category }}</b></div>
+      {% if in_library %}<div class="ir-project-name">{{ p[lang].name }}</div>{% endif %}
+      <h1 id="story">{% if zh and '，' in s.headline %}{% set parts = s.headline.split('，', 1) %}<span>{{ parts[0] }}，</span><span>{{ parts[1] }}</span>{% else %}{{ s.headline }}{% endif %}</h1>
+      <div class="ir-byline">{{ t('参赛者','Finalists' if ' · ' in p.by else 'Finalist') }} <strong lang="en">{{ p.by }}</strong></div>
+      <div class="ir-story-flags">{% if in_library %}<span>{{ labels[p.evidence] }}</span>{% endif %}<span>{{ prize }}</span></div>
+      <p class="ir-lead">{{ s.opening }}</p>
+      <h2 id="design">{{ s.design_heading }}</h2>
+      {% for paragraph in s.design.split('\n\n') %}<p>{{ paragraph }}</p>{% endfor %}
+      <h2 id="findings">{{ s.findings_heading }}</h2>
+      {% for paragraph in s.findings.split('\n\n') %}<p>{{ paragraph }}</p>{% endfor %}
+      {% if p.article is defined and p.article == 'ceda' %}{% include 'results.html' %}{% endif %}
+      {% if p.story.chart is defined %}
+        {% set chart = p.story.chart %}
+        <figure class="ir-results-chart ir-data-chart">
+          <figcaption>{{ chart.caption[lang] }}</figcaption>
+          {% for row in chart.rows %}<div class="ir-bar"><span>{{ row[lang] }}</span><div><b style="width:{{ row.value / chart.maximum * 100 }}%"></b></div><strong>{{ row.display }}</strong></div>{% endfor %}
+          <small>{{ chart.note[lang] }}</small>
+        </figure>
+      {% endif %}
+      <div class="ir-story-lesson">
+        <h2 id="takeaway">{{ t('给仿真项目的启发','What to try in a simulation') if in_library else t('读这项研究时可以追问','A question to take further') }}</h2>
+        <p>{{ s.takeaway }}</p>
+      </div>
+      {% if p.article is defined %}<a class="ir-deeper" href="{{ root }}cases/{{ p.article }}/">{{ {'ceda':t('继续读双机实验的四组数据','Explore four conditions from the two-drone study'), 'structure':t('继续看形变对照图与代码解读','Read the deformation figures and code guide'), 'drone-suite':t('继续读两个模拟器的对照结果','Compare the results from both simulators')}[p.article] }} →</a>{% endif %}
+    </div>
+    <div class="ir-story-sources" id="sources">
+      <div class="ir-record">
+        {% if p.article is defined %}{% include 'sketch-' ~ p.article ~ '.html' %}{% endif %}
+        <div class="ir-record-kicker">{{ t('参赛原题','Original project title') }}</div>
+        <div class="ir-original" lang="en">{{ p.title }}</div>
+        <a class="ir-sourcelink" data-abstract href="https://abstracts.societyforscience.org/Home/FullAbstract?projectId={{ p.id }}">{{ t('ISEF 官方摘要','ISEF abstract') }} ↗</a>
+        {% if p.rank or p.special is not defined %}<a class="ir-sourcelink" href="{{ sources[p.year|string ~ '-grand'] }}">{{ p.year }} {{ t('学科奖名单','Grand Awards') }} ↗</a>{% endif %}
+        {% if not p.rank %}<a class="ir-sourcelink" href="{{ sources[p.year|string ~ '-special'] }}">{{ p.year }} {{ t('专项奖名单','Special Awards') }} ↗</a>{% endif %}
+        {% for link in p.links|default([]) %}<a class="ir-sourcelink" href="{{ link.url }}">{{ link[lang] }} ↗</a>{% endfor %}
+        <p class="ir-source-note">{{ t('本站依据公开资料撰写。实验结果由参赛者报告，延伸建议由本站提出。','An independent account based on public sources. Results are author-reported. Suggestions are our own.') }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="ir-more">
+    <h2 id="related">{{ t('对照阅读','Related projects') }}</h2>
+    <div class="ir-story-pair">
+      {% for other in related %}<a href="{{ root }}projects/{{ other.slug }}/"><span>{{ other.year }} · {{ other.code }} <i aria-hidden="true">↗</i></span><strong>{{ other.story[lang].headline }}</strong></a>{% endfor %}
+    </div>
+    <a href="{{ back }}" data-story-back{% if p.category_example %} data-category-back="{{ root }}rules/categories/#example-{{ p.id }}"{% endif %}>← {{ label }}</a>
+  </div>
+</div>

@@ -1,7 +1,7 @@
 # DroneSuite · 无人机在未知环境中导航
 
 **2026 · ROBO040T · Satyaki Maitra 与 Harshil Shah**<br>
-[ISEF 官方摘要](https://abstracts.societyforscience.org/Home/FullAbstract?projectId=28387) · [参赛当月的作者通讯](https://activeinference.institute/newsletter/2026-may/) · [后续讲解视频](https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-17/)
+[阅读完整项目故事](../projects/2026-robo040t.md) · [ISEF 官方摘要](https://abstracts.societyforscience.org/Home/FullAbstract?projectId=28387) · [参赛当月的作者通讯](https://activeinference.institute/newsletter/2026-may/) · [后续讲解视频](https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-17/)
 
 ## 参赛时做到哪一步？ { #evidence }
 

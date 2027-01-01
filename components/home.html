@@ -12,7 +12,7 @@
   <div class="ir-picks">
   {% for p in projects if p.article is defined %}
     {% set code = p.article %}
-    <a class="ir-pick" href="cases/{{ code }}/">
+    <a class="ir-pick" href="projects/{{ p.slug }}/">
       <div class="ir-pick-top"><span>{{ p.year }} · {{ p.code }}</span><b aria-hidden="true">↗</b></div>
       {% include 'sketch-' ~ code ~ '.html' %}
       <h3>{{ {'drone-suite':t('无人机如何在陌生环境避障？','Can a drone fly without a map?'), 'ceda':t('控制延迟会影响配送吗？','What changes when control lags?'), 'structure':t('怎样验证结构优化有效？','Did the structure improve?')}[code] }}</h3>

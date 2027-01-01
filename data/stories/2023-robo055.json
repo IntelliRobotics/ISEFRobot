@@ -1,0 +1,25 @@
+{
+  "id": 24172,
+  "related": [
+    28387,
+    23219
+  ],
+  "zh": {
+    "headline": "看见一片平地之后，着陆器还来得及飞过去吗？",
+    "opening": "火星表面的一块平地，可能就在原定落点附近，却隔着岩石或斜坡。越接近地面，摄像头越容易看清细节，可供转向的时间也越短。Timucin Erbas 把两个经常被分开讨论的问题接在一起，研究系统既能不能认出危险，又能不能及时改变落点。",
+    "design_heading": "让新的观察不断修正目标",
+    "design": "作者在自建的类火星物理仿真环境中，把卷积神经网络和模型预测控制器连接起来。前者定期更新合适落点的坐标，后者根据当前运动状态和剩余空间重新规划接下来的动作。\n\n模拟从不同初始姿态和下降速度开始。这样，识别系统即使找到了同一片平地，控制器面对的转向余量也可能完全不同。一次识别的对错不再是全部考题。",
+    "findings_heading": "识别准确率和可到达范围回答不同问题",
+    "findings": "作者报告，危险地形识别准确率超过 99.9%。在所测仿真条件下，控制器能安全降落到距原轨迹 550 米以内的目标。这两个结果分别描述感知与控制，不能把前一个数字直接写成整套系统的着陆成功率。\n\n项目获得 2023 年机器人与智能机器学科一等奖。它是以物理仿真评价核心任务的早期先例，摘要未列出展位上有哪些实物。",
+    "takeaway": "把同一批场景分别交给两个版本。一版直接获得正确目标，另一版使用自己识别的目标。比较失败位置和剩余时间，就有机会区分看错与来不及到达。"
+  },
+  "en": {
+    "headline": "Once a lander spots clear terrain, can it still reach it?",
+    "opening": "A smooth patch on Mars may lie near the predicted landing point and still be separated from it by rocks or a slope. The closer a vehicle gets, the clearer the view and the less time remains to change course. Timucin Erbas connected the question of recognizing hazards to the question of reaching a safer destination.",
+    "design_heading": "Use new observations to revise the destination",
+    "design": "Erbas built a Mars-like physics simulator connecting a convolutional neural network to model predictive control. The network periodically updated the coordinates of a suitable site. The controller reconsidered the next movement in light of the vehicle’s state and the space left to maneuver.\n\nDifferent initial orientations and descent speeds changed the available margin. Even when the perception system selected the same patch, the controller could face a very different problem.",
+    "findings_heading": "Recognition accuracy and reachable distance measure different things",
+    "findings": "The author reports over 99.9% accuracy in identifying dangerous terrain. In the tested simulation, the controller achieved safe landings on targets within 550 metres of the original trajectory. The recognition score cannot serve as a landing success rate for the full system.\n\nThe project earned a 2023 First Award in Robotics and Intelligent Machines. It offers an earlier example of a core task evaluated in physics simulation. The abstract does not inventory the booth.",
+    "takeaway": "Run each scene twice. Give one version the correct target directly and let the other use its own perception. Comparing where and when each fails helps separate a detection mistake from a target that became unreachable."
+  }
+}
