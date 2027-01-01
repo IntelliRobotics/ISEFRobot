@@ -1,0 +1,726 @@
+[
+  {
+    "id": 28387,
+    "year": 2026,
+    "code": "ROBO040T",
+    "category": "Robotics and Intelligent Machines",
+    "title": "DroneSuite: Affordance-Based Hiearchical Active Inference for Autonomous Drones",
+    "by": "Satyaki Maitra · Harshil Shah",
+    "evidence": "sim",
+    "rank": null,
+    "zh": {
+      "name": "DroneSuite · 未知环境自主导航",
+      "finding": "在 MockSim 与 AirSim 中完成数千次测试。AirSim 的任务完成率为 100%，碰撞率为 2%。作者把真机列为后续方向。",
+      "interpretation": "任务完成和碰撞要分别计数。完成任务的过程中也可能发生碰撞。"
+    },
+    "en": {
+      "name": "DroneSuite · Navigation without a map",
+      "finding": "Across thousands of trials in MockSim and AirSim, the authors reported 100% task completion and 2% collisions in AirSim. The team described hardware as a next step.",
+      "interpretation": "Count completion and collisions separately. A completed mission can still include a collision."
+    },
+    "article": "drone-suite",
+    "links": [
+      {
+        "zh": "研究通讯",
+        "en": "Team update",
+        "url": "https://activeinference.institute/newsletter/2026-may/"
+      },
+      {
+        "zh": "讲解视频",
+        "en": "Later talk",
+        "url": "https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-17/"
+      }
+    ]
+  },
+  {
+    "id": 28348,
+    "year": 2026,
+    "code": "ENBM053",
+    "category": "Biomedical Engineering",
+    "title": "A Novel Idea: AI Guided Autonomous Nanobot for Non-Invasive Artery Blockage Detection & Plaque Removal",
+    "by": "Shruthika Pallapothu",
+    "evidence": "sim",
+    "rank": null,
+    "zh": {
+      "name": "Unity 三维微型机器人",
+      "finding": "在三维血管模型中改变管径与流速，作者报告 95% 的模拟路径没有碰壁。摘要将实体验证列为后续工作。",
+      "interpretation": "给每条路径定义碰撞判据。这个数字不能解释为真实环境中的安全性或疗效。"
+    },
+    "en": {
+      "name": "A virtual microrobot in Unity",
+      "finding": "The author varied vessel diameter and flow in a 3D model and reported no wall collision on 95% of simulated paths. Physical validation was left for later.",
+      "interpretation": "Define a collision per path. The result establishes neither real-world safety nor clinical efficacy."
+    }
+  },
+  {
+    "id": 28536,
+    "year": 2026,
+    "code": "ROBO039",
+    "category": "Robotics and Intelligent Machines",
+    "title": "Cross-Layered Multi-Drone Coordination for Medical Supply Delivery During Disaster Response",
+    "by": "Aneesh Calyam",
+    "evidence": "sim",
+    "rank": null,
+    "zh": {
+      "name": "CEDA · 双机协作配送",
+      "finding": "先在网格中测试策略，再让 PX4 飞控操纵两架虚拟 X500。参赛摘要报告仿真配送完成率超过 85%。",
+      "interpretation": "把网格任务结果与软件在环的执行误差分开。论文后续版本已扩展到五架。"
+    },
+    "en": {
+      "name": "CEDA · Cooperative drone delivery",
+      "finding": "The policy ran in a grid and then through PX4 software controlling two virtual X500s. The fair abstract reports simulated delivery completion above 85%.",
+      "interpretation": "Separate grid task outcomes from flight-stack tracking error. The later paper used five drones."
+    },
+    "article": "ceda",
+    "links": [
+      {
+        "zh": "参赛同期论文",
+        "en": "May preprint",
+        "url": "https://arxiv.org/pdf/2605.09342v1#page=16"
+      },
+      {
+        "zh": "后续版本",
+        "en": "Later version",
+        "url": "https://arxiv.org/abs/2605.09342v2"
+      }
+    ]
+  },
+  {
+    "id": 26107,
+    "year": 2025,
+    "code": "ROBO008T",
+    "category": "Robotics and Intelligent Machines",
+    "title": "Analyzing the Optimization of Mechanical Neural Networks",
+    "by": "Alexander Reimer · Matteo Friedrich",
+    "evidence": "sim",
+    "rank": null,
+    "zh": {
+      "name": "机械神经网络 · 弹簧结构优化",
+      "finding": "团队用自研软件改变网络规模和弹簧刚度，比较形变与共振。作者明确说还需用实体网络验证。",
+      "interpretation": "用同一载荷展示优化前后形变，也报告表现不及预期的方法。研究对象是机械结构。"
+    },
+    "en": {
+      "name": "Mechanical neural networks",
+      "finding": "Custom software varied network size and spring stiffness to study deformation and resonance. The authors explicitly called for physical validation.",
+      "interpretation": "Compare deformations under matching loads and report underperforming methods. This is a structure, not a whole robot."
+    },
+    "article": "structure",
+    "links": [
+      {
+        "zh": "前后对照图",
+        "en": "Comparison figures",
+        "url": "https://alexreimer.de/en/projects/mnns/summary/"
+      },
+      {
+        "zh": "源代码",
+        "en": "Source code",
+        "url": "https://github.com/Alexander-Reimer/Simulation-of-MNNs"
+      }
+    ]
+  },
+  {
+    "id": 26864,
+    "year": 2025,
+    "code": "ETSD035",
+    "category": "Engineering Technology: Statics & Dynamics",
+    "title": "Energy Optimal Path Planning for Autonomous Underwater Vehicles",
+    "by": "Kathy Nie",
+    "evidence": "sim",
+    "rank": null,
+    "zh": {
+      "name": "水下航行器的节能路径规划",
+      "finding": "在理想化环境和真实洋流、太阳辐射数据驱动的场景中仿真自主水下航行器，比较航行时间与能耗。",
+      "interpretation": "真实数据可以驱动虚拟环境。区分仿真航线与真实海试的轨迹。"
+    },
+    "en": {
+      "name": "Energy-aware underwater routes",
+      "finding": "The project compared time and energy for simulated underwater vehicles in idealized conditions and scenarios driven by current and solar data.",
+      "interpretation": "Real environmental inputs can drive a virtual world. Keep these routes separate from at-sea measurements."
+    }
+  },
+  {
+    "id": 28794,
+    "year": 2026,
+    "code": "ROBO047",
+    "category": "Robotics and Intelligent Machines",
+    "title": "RMST: Continuous Myoelectric-to-Kinematic Decoding via Recursive Multimodal Cross-Attention and 2:4 Structured Sparsity for Bionic Prosthetic Control",
+    "by": "Aaditya Kambli",
+    "evidence": "part",
+    "rank": null,
+    "zh": {
+      "name": "RMST · 仿生手关节运动解码",
+      "finding": "把肌电信号转换成连续关节轨迹，作者报告在 MuJoCo 中检验的运动学可行性为 79.4%。",
+      "interpretation": "关节能到达一个姿态，并不能说明它能完成抓取。需要为两种问题定义不同指标。"
+    },
+    "en": {
+      "name": "RMST · Hand joint trajectories",
+      "finding": "Continuous joint trajectories were decoded from muscle signals. The author reported 79.4% kinematic feasibility in MuJoCo.",
+      "interpretation": "A feasible posture does not establish a successful grasp. Use a separate measure for each claim."
+    }
+  },
+  {
+    "id": 27908,
+    "year": 2026,
+    "code": "SFTD021",
+    "category": "Software Design",
+    "title": "Safer Hands in Hazardous Environments: Object-Centric Reinforcement Learning for Sim-to-Real Dexterous Manipulation",
+    "by": "May Espinola",
+    "evidence": "sim",
+    "rank": null,
+    "zh": {
+      "name": "Isaac Sim · 物体操作与泛化",
+      "finding": "训练时改变物体形状、质量、摩擦和接触条件，测试新物体上的任务成功率、用时和人工介入次数。",
+      "interpretation": "设计训练阶段没出现过的物体。题名提到迁移，摘要没有完整交代实体测试范围。"
+    },
+    "en": {
+      "name": "Object manipulation in Isaac Sim",
+      "finding": "Training varied object shape, mass, friction and contact. Tests tracked success, time and human intervention on unseen variants.",
+      "interpretation": "Hold out objects from training. The title mentions transfer, but the extent of hardware testing is unclear."
+    }
+  },
+  {
+    "id": 27005,
+    "year": 2025,
+    "code": "ROBO045",
+    "category": "Robotics and Intelligent Machines",
+    "title": "MyoAssist: An Innovative AI-Based, User-Driven Exoskeletal Assistive Control System for Individuals With Movement Disabilities",
+    "by": "Chinmayi Goyal",
+    "evidence": "part",
+    "rank": 1,
+    "zh": {
+      "name": "MyoAssist · 外骨骼助力控制",
+      "finding": "以临床数据验证过的神经肌肉力学模型为基础，结合肌电意图与双智能体强化学习，研究外骨骼助力。",
+      "interpretation": "区分模型已有的验证依据和学生新做的控制实验。摘要无法确认是否也使用实体外骨骼。"
+    },
+    "en": {
+      "name": "MyoAssist · Exoskeleton assistance",
+      "finding": "A two-agent controller combined muscle signals with neuromechanical simulation models validated against clinical data.",
+      "interpretation": "Distinguish prior model validation from new controller testing. The abstract does not settle whether an exoskeleton was built."
+    }
+  },
+  {
+    "id": 27409,
+    "year": 2025,
+    "code": "ROBO074T",
+    "category": "Robotics and Intelligent Machines",
+    "title": "AID: A Reinforcement Learning Framework for Iterative Optimization of Aerodynamic Elements",
+    "by": "Jainish Patel · Aidan La Rosa · Arya Pasumarthi",
+    "evidence": "part",
+    "rank": 3,
+    "zh": {
+      "name": "AID · 无人机桨叶几何优化",
+      "finding": "强化学习修改三维桨叶形状，以计算流体力学仿真评价升力和阻力。",
+      "interpretation": "固定流场与评价方法后再比较不同几何形状。部件结果不能直接推出整机飞行性能。"
+    },
+    "en": {
+      "name": "AID · Designing a drone propeller",
+      "finding": "A reinforcement learning pipeline modified a 3D propeller mesh. Computational fluid dynamics supplied lift and drag estimates.",
+      "interpretation": "Hold flow conditions constant when comparing geometry. Propeller results alone cannot establish vehicle performance."
+    }
+  },
+  {
+    "id": 28842,
+    "year": 2026,
+    "code": "ENBM094",
+    "category": "Biomedical Engineering",
+    "title": "Revolutionizing Tympanoplasty: A Personalized Surgical Process Using Three-Dimensional High-Resolution Scanning and Modeling, Bio Printed Tympanic Grafts, and an Automated Autonomous Robotic Surgical Procedure With Reinforcement Learning",
+    "by": "Briana Stephens",
+    "evidence": "part",
+    "rank": null,
+    "special": {
+      "zh": "利哈伊大学与西湖大学专项奖",
+      "en": "Lehigh University and Westlake University awards"
+    },
+    "zh": {
+      "name": "手术机器人的轨迹控制",
+      "finding": "项目结合扫描、三维建模和控制仿真，评估轨迹误差、关节速度方差及运动平滑性。",
+      "interpretation": "把轨迹指标与真实任务成效区分开。摘要没有完整说明机器人实测范围。"
+    },
+    "en": {
+      "name": "Robotic motion in a 3D ear model",
+      "finding": "The project combined scanning, 3D modeling and simulated control training. It evaluated path error, joint velocity variance and motion smoothness.",
+      "interpretation": "Separate trajectory metrics from real-world outcomes. The extent of physical robot tests is unclear."
+    }
+  },
+  {
+    "id": 27668,
+    "year": 2026,
+    "code": "SFTD007",
+    "category": "Software Design",
+    "title": "CLEAR: A Congestion-Limited, Event-Aware Reinforcement Learning Solution for Preventing Cooperation Collapse in Multi-Agent Systems",
+    "by": "Aiden Kwon",
+    "evidence": "method",
+    "rank": 4,
+    "zh": {
+      "name": "CLEAR · 多智能体通信",
+      "finding": "比较带宽、拥塞与传输成本不同的协作条件。每个实验配置使用 10 个随机种子。",
+      "interpretation": "把种子作为重复实验的依据。研究关注通信协议，不涉及整机设计验证。"
+    },
+    "en": {
+      "name": "CLEAR · Communication under congestion",
+      "finding": "The author tested bandwidth, congestion and transmission costs with ten random seeds per configuration.",
+      "interpretation": "Repeat configurations across seeds. The contribution concerns communication protocols, not a robot body."
+    }
+  },
+  {
+    "id": 24172,
+    "year": 2023,
+    "code": "ROBO055",
+    "category": "Robotics and Intelligent Machines",
+    "title": "Developing a Precision Rocket Landing Algorithm Using Convolutional Neural Networks and Model Predictive Control Algorithms",
+    "by": "Timucin Erbas",
+    "evidence": "sim",
+    "rank": 1,
+    "zh": {
+      "name": "自主精确着陆 · 类火星环境",
+      "finding": "作者自建物理环境，让算法选择平坦落点并控制着陆，改变初始姿态和下降速度进行评估。",
+      "interpretation": "把感知识别和最终落点分别评分。获奖的核心成果是自主控制算法。"
+    },
+    "en": {
+      "name": "Precision landing in a Mars-like simulation",
+      "finding": "The student built a physics environment to test landing-site selection and control across varied initial orientations and descent speeds.",
+      "interpretation": "Measure perception and final landing performance separately. The research contribution was a control algorithm."
+    },
+    "links": [
+      {
+        "zh": "作者论文",
+        "en": "Author paper",
+        "url": "https://docs.google.com/document/d/10PXwMtkVucg7nqsCalbo9HS48n9NyJ5ZeKpDTF6RsEk/edit?usp=sharing"
+      },
+      {
+        "zh": "源代码",
+        "en": "Source code",
+        "url": "https://github.com/Timucin-Erbas/Autonomous-Precision-Rocket-Landing-Algorithm"
+      }
+    ]
+  },
+  {
+    "id": 23219,
+    "year": 2023,
+    "code": "ROBO003",
+    "category": "Robotics and Intelligent Machines",
+    "title": "Action-Aware Vision Language Navigation: A Novel Reinforcement Learning Framework for Dynamic Navigation in VR and Beyond",
+    "by": "Jasmine Liu",
+    "evidence": "sim",
+    "rank": 4,
+    "zh": {
+      "name": "AAVLN · 动态虚拟场景导航",
+      "finding": "虚拟人物在模拟器中行动，智能体结合视觉与语言理解导航指令，通过消融实验检验不同输入的价值。",
+      "interpretation": "在同一组场景中移除一种输入，观察任务表现如何变化。"
+    },
+    "en": {
+      "name": "AAVLN · Navigation in dynamic scenes",
+      "finding": "Virtual humans acted in the simulator. The agent interpreted instructions using vision and language, with ablations to test the value of each input.",
+      "interpretation": "Remove one input at a time and compare outcomes on exactly the same scenes."
+    },
+    "links": [
+      {
+        "zh": "后续论文",
+        "en": "Related paper",
+        "url": "https://ace.ewaoa.com/article/view/11808"
+      }
+    ]
+  },
+  {
+    "id": 25777,
+    "year": 2024,
+    "code": "ROBO065",
+    "category": "Robotics and Intelligent Machines",
+    "title": "Optimal Sparsification and Low-Rank Decomposition of Deep Reinforcement Learning Policies for Surgical Robot Task Automation",
+    "by": "Vikram Goddla",
+    "evidence": "method",
+    "rank": 4,
+    "zh": {
+      "name": "强化学习控制策略压缩",
+      "finding": "比较五种环境中的控制策略，其中包括手术机器人学习环境。作者在该环境报告约 46% 的压缩幅度。",
+      "interpretation": "比较控制表现时，同时报告存储或计算成本。不要将多环境结果都解释为实体测试。"
+    },
+    "en": {
+      "name": "Compressing learned control policies",
+      "finding": "The author tested policies across five environments, including surgical robot learning, where the abstract reports 46% compression.",
+      "interpretation": "Report storage or compute cost with control performance. Benchmarks do not establish hardware results."
+    },
+    "links": [
+      {
+        "zh": "方法论文",
+        "en": "Method paper",
+        "url": "https://arxiv.org/abs/2403.06313"
+      }
+    ]
+  },
+  {
+    "id": 28504,
+    "year": 2026,
+    "code": "ROBO046T",
+    "category": "Robotics and Intelligent Machines",
+    "title": "Development and Control of a Quadruped Robot With Capstan Drives and Reinforcement Learning",
+    "by": "Hanson Cho · Jaewook Jung",
+    "evidence": "hybrid",
+    "rank": 4,
+    "zh": {
+      "name": "绳轮传动四足机器人",
+      "finding": "在 Isaac Sim 中训练步态，再转到 MuJoCo、Gazebo 和实体四足机器人。",
+      "interpretation": "报告中的 5.6% 速度跟踪误差对应 MuJoCo。按平台分别列出指标。"
+    },
+    "en": {
+      "name": "A capstan-driven quadruped",
+      "finding": "A gait trained in Isaac Sim transferred to MuJoCo, Gazebo and a physical quadruped.",
+      "interpretation": "The reported 5.6% velocity tracking error relates to MuJoCo. Label each metric with its platform."
+    }
+  },
+  {
+    "id": 27533,
+    "year": 2026,
+    "code": "ROBO001",
+    "category": "Robotics and Intelligent Machines",
+    "title": "Reinforcement-Learning-Based Drone Racing for Nanocopters Using a Self-Developed Motion Capture System",
+    "by": "Maurice Zemp",
+    "evidence": "hybrid",
+    "rank": 3,
+    "zh": {
+      "name": "微型无人机自主竞速",
+      "finding": "自建仿真器训练穿越赛门的策略，用自制动作捕捉系统进行实飞测试。",
+      "interpretation": "把新赛道上的表现与训练赛道分开。最高 25 km/h 对应实飞。"
+    },
+    "en": {
+      "name": "Autonomous nanocopter racing",
+      "finding": "Training used a custom racing simulator. Physical flights were tracked with a student-built motion capture system.",
+      "interpretation": "Separate new courses from training courses. The reported top speed of 25 km/h came from physical flights."
+    }
+  },
+  {
+    "id": 28473,
+    "year": 2026,
+    "code": "ETSD040",
+    "category": "Engineering Technology: Statics & Dynamics",
+    "title": "Novel Scalable Multiphase Autonomous Vehicle Systems for Emerging Markets",
+    "by": "Shounak Ray Chaudhuri",
+    "evidence": "hybrid",
+    "rank": 2,
+    "zh": {
+      "name": "非规则交通中的自动驾驶",
+      "finding": "用 BeamNG.tech 生成合成交通数据，同时采集真实道路数据并在小车上检验从感知到转向的过程。",
+      "interpretation": "分别报告虚拟、真实道路数据与小车验证的用途，避免将三种证据合并。"
+    },
+    "en": {
+      "name": "Autonomy in mixed traffic",
+      "finding": "BeamNG.tech supplied synthetic traffic scenes. Road data and a small robotic car supported perception and steering tests.",
+      "interpretation": "Document the roles of synthetic scenes, road recordings and model-car trials separately."
+    }
+  },
+  {
+    "id": 28301,
+    "year": 2026,
+    "code": "ENEV043",
+    "category": "Environmental Engineering",
+    "title": "In Situ Microplastic Detection Using Holographic Imaging and AI on an Autonomous Bionic Sea Turtle",
+    "by": "Evan Budz",
+    "evidence": "hybrid",
+    "rank": 1,
+    "zh": {
+      "name": "仿生海龟与水下微塑料检测",
+      "finding": "用光学和流体仿真分别优化成像与游动，再开展水池和现场试验。",
+      "interpretation": "区分机器人能否到达采样点和传感器能否识别目标。"
+    },
+    "en": {
+      "name": "A robotic sea turtle for microplastic sensing",
+      "finding": "Optical and fluid simulations informed imaging and swimming. The physical robot underwent pool and field trials.",
+      "interpretation": "Test navigation to the sampling site separately from the ability to detect particles."
+    }
+  },
+  {
+    "id": 28306,
+    "year": 2026,
+    "code": "ENBM051",
+    "category": "Biomedical Engineering",
+    "title": "Revolutionizing Targeted Therapeutics Using AI-Powered Origami Millirobots",
+    "by": "Sarah Park",
+    "evidence": "hybrid",
+    "rank": 4,
+    "zh": {
+      "name": "折纸微型机器人的路径导航",
+      "finding": "制作毫米级样机，在根据影像建立的模拟环境中评估导航与任务完成情况。",
+      "interpretation": "这里的模拟场景包含实物研究，不能把摘要中的每一轮都看作纯数字仿真。"
+    },
+    "en": {
+      "name": "An origami millirobot in model vessels",
+      "finding": "A physical millirobot and image-derived vessel models supported navigation and task evaluation.",
+      "interpretation": "The study includes physical fabrication. The abstract does not establish that each simulated run was entirely digital."
+    }
+  },
+  {
+    "id": 26411,
+    "year": 2025,
+    "code": "ROBO023T",
+    "category": "Robotics and Intelligent Machines",
+    "title": "Soft Robotics in Gastrointestinal Endoscopy: Engineering a Hydraulic AI-Assisted Colonoscope to Minimize Patient Risks and Enhance Usability",
+    "by": "Sai Spoorthi Maram · Jiya Joshi",
+    "evidence": "hybrid",
+    "rank": 3,
+    "zh": {
+      "name": "液压软体机器人的转向",
+      "finding": "通过有限元分析与运动学设计柔性结构，再制作液压原型，用视频跟踪运动。",
+      "interpretation": "比较不同通道形状中的弯曲和转向误差，区分模型预测与测量值。"
+    },
+    "en": {
+      "name": "Steering a hydraulic soft robot",
+      "finding": "Finite element analysis and kinematics informed a flexible design. Video tracked a hydraulic prototype.",
+      "interpretation": "Separate predicted bending from measured steering error across channel shapes."
+    }
+  },
+  {
+    "id": 27317,
+    "year": 2025,
+    "code": "ROBO053",
+    "category": "Robotics and Intelligent Machines",
+    "title": "AutoMates: Automating With Self-Learning Intelligent Agents",
+    "by": "Dhroov Bharatia",
+    "evidence": "hybrid",
+    "rank": 4,
+    "zh": {
+      "name": "AutoMates · 多机协作",
+      "finding": "在模拟与自制实体无人机上测试分工、经验共享和协同避碰。",
+      "interpretation": "任务分配和避碰可能相互影响，可以分开测试两个模块。"
+    },
+    "en": {
+      "name": "AutoMates · Collaborative drones",
+      "finding": "Simulation and student-built drone models tested allocation, shared experience and collision avoidance.",
+      "interpretation": "Task assignment may affect avoidance. Test the two modules separately."
+    }
+  },
+  {
+    "id": 26328,
+    "year": 2025,
+    "code": "ETSD010",
+    "category": "Engineering Technology: Statics & Dynamics",
+    "title": "ASCEND: Autonomous Structure Construction With Novel Agent Swarms",
+    "by": "Ryan Xu",
+    "evidence": "hybrid",
+    "rank": 3,
+    "zh": {
+      "name": "ASCEND · 无人机群协作搭建",
+      "finding": "用仿真训练分工，用实体四旋翼和末端执行器搬运构件。作者报告仿真中的结构搭建准确率超过 96%。",
+      "interpretation": "把结构是否正确与完成速度分开，并标记每个结果来自哪一类试验。"
+    },
+    "en": {
+      "name": "ASCEND · Building with drone swarms",
+      "finding": "Simulated training assigned roles, then physical quadrotors moved parts. Structure completion accuracy exceeded 96% in simulation.",
+      "interpretation": "Separate structural correctness from speed and label the test setting for every result."
+    }
+  },
+  {
+    "id": 27285,
+    "year": 2025,
+    "code": "SOFT046",
+    "category": "Systems Software",
+    "title": "AssemblyComplete: 3D Combinatorial Construction With Deep Reinforcement Learning",
+    "by": "Alan Chen",
+    "evidence": "part",
+    "rank": 4,
+    "zh": {
+      "name": "AssemblyComplete · 积木装配",
+      "finding": "从部分结构推断目标并规划装配顺序，排除不稳定、相互碰撞或超出库存的动作。",
+      "interpretation": "几何上可行的装配序列还需单独检查机械臂能否执行。"
+    },
+    "en": {
+      "name": "AssemblyComplete · Planning block assemblies",
+      "finding": "The planner inferred the goal from a partial assembly and excluded unstable, colliding or unavailable placements.",
+      "interpretation": "A geometrically valid placement sequence still needs a separate robot reachability check."
+    },
+    "links": [
+      {
+        "zh": "相关论文",
+        "en": "Related paper",
+        "url": "https://arxiv.org/pdf/2410.15469#page=5"
+      }
+    ]
+  },
+  {
+    "id": 27298,
+    "year": 2025,
+    "code": "ENEV075",
+    "category": "Environmental Engineering",
+    "title": "Science of Autonomy: Optimal Path Planning",
+    "by": "Amelie Chen",
+    "evidence": "hybrid",
+    "rank": 3,
+    "zh": {
+      "name": "变化洋流中的航线规划",
+      "finding": "在仿真中改变洋流条件评估航线，另外搭建遥控潜水器收集海洋数据。",
+      "interpretation": "区分为仿真采集数据的设备和用来验证导航策略的设备。"
+    },
+    "en": {
+      "name": "Planning routes in varying currents",
+      "finding": "The student simulated routes in changing currents and separately built a remotely operated underwater vehicle to collect data.",
+      "interpretation": "Distinguish hardware collecting environmental data from hardware validating a navigation policy."
+    }
+  },
+  {
+    "id": 26920,
+    "year": 2025,
+    "code": "ETSD021",
+    "category": "Engineering Technology: Statics & Dynamics",
+    "title": "Next-Generation VTOL Drones: A Breakthrough in Tilt Mechanism and Modular Design for Optimization and Accessibility",
+    "by": "Cooper Taylor",
+    "evidence": "hybrid",
+    "rank": 4,
+    "zh": {
+      "name": "垂直起降无人机的倾转机构",
+      "finding": "用流体仿真估计巡航与续航，另制作倾转机构原型。",
+      "interpretation": "明确区分理论续航和实测飞行时间。"
+    },
+    "en": {
+      "name": "A modular tilt mechanism for VTOL",
+      "finding": "Fluid simulations supported cruise and endurance estimates. The project also included a physical tilting mechanism.",
+      "interpretation": "Keep predicted endurance distinct from elapsed flight time."
+    }
+  },
+  {
+    "id": 27039,
+    "year": 2025,
+    "code": "ETSD039",
+    "category": "Engineering Technology: Statics & Dynamics",
+    "title": "Parametric Optimization and Discovery of a Low-Noise Toroidal Quadrotor Propeller With a Leading Blade Segment Height Offset for Responsible Wildlife Research",
+    "by": "Erim Ozcan",
+    "evidence": "hybrid",
+    "rank": 3,
+    "zh": {
+      "name": "低噪声四旋翼桨叶",
+      "finding": "比较几何参数对推力和扭矩的影响，再打印桨叶与传统方案做台架对照。",
+      "interpretation": "在相似输出下比较噪声，同时记录效率。"
+    },
+    "en": {
+      "name": "A quieter quadrotor propeller",
+      "finding": "The project explored geometry, thrust and torque, then compared printed blades with a conventional propeller on a test rig.",
+      "interpretation": "Compare noise at similar output and report efficiency alongside it."
+    }
+  },
+  {
+    "id": 27439,
+    "year": 2025,
+    "code": "ETSD053",
+    "category": "Engineering Technology: Statics & Dynamics",
+    "title": "Sundancer: Solar Powered Autonomous UAV for Natural Disaster Relief",
+    "by": "Stephen Griggs",
+    "evidence": "hybrid",
+    "rank": null,
+    "special": {
+      "zh": "INCOSE 荣誉提名",
+      "en": "INCOSE honorable mention"
+    },
+    "zh": {
+      "name": "Sundancer · 太阳能无人机",
+      "finding": "用 Ansys CFD 和 XFOIL 分析气动设计，并搭建机身和供电系统。",
+      "interpretation": "估算续航时要列明日照和功耗假设。"
+    },
+    "en": {
+      "name": "Sundancer · A solar-powered UAV",
+      "finding": "Ansys CFD and XFOIL informed the design. The project also included airframe and power-system construction.",
+      "interpretation": "Make solar input and power assumptions explicit when estimating endurance."
+    }
+  },
+  {
+    "id": 28142,
+    "year": 2026,
+    "code": "ROBO027",
+    "category": "Robotics and Intelligent Machines",
+    "title": "Meta-Reinforcement Learning Framework for Network-Level Bridge Management",
+    "by": "Zaynab Al-Shami",
+    "evidence": "method",
+    "rank": null,
+    "special": {
+      "zh": "密苏里科技大学夏令营奖学金",
+      "en": "Missouri S&T summer camp scholarship"
+    },
+    "zh": {
+      "name": "强化学习与三座桥的车流调度",
+      "finding": "用仿真比较多种调度策略，评估网络通行效率和桥梁超载情况。",
+      "interpretation": "适合学习多目标评价。对象是交通网络，并非实体机器人。"
+    },
+    "en": {
+      "name": "Controlling traffic across three bridges",
+      "finding": "Simulations compared traffic policies on network efficiency and overloads across bridges.",
+      "interpretation": "Study the trade-off between throughput and overload. The controlled system is a traffic network."
+    }
+  },
+  {
+    "id": 28971,
+    "year": 2026,
+    "code": "BEHA057",
+    "category": "Behavioral and Social Sciences",
+    "title": "Collective Intelligence: Driving Lessons From Ants",
+    "by": "Linus Plohr",
+    "evidence": "method",
+    "rank": 3,
+    "zh": {
+      "name": "从蚁群到自动驾驶车流",
+      "finding": "模拟不同的跟车间距、反应延迟和自动驾驶车辆比例对整体交通的影响。",
+      "interpretation": "区分单个智能体的速度和系统整体的通行效率。"
+    },
+    "en": {
+      "name": "Traffic behavior inspired by ants",
+      "finding": "Traffic simulations explored following gaps, reaction delay and the proportion of autonomous vehicles.",
+      "interpretation": "Distinguish one agent’s speed from overall throughput."
+    }
+  },
+  {
+    "id": 27975,
+    "year": 2026,
+    "code": "PHYS082",
+    "category": "Physics and Astronomy",
+    "title": "FireAIDSS: Real-Time and In-Situ Reconstruction of Wildfire Thermofluid Dynamics Through Physics-Constrained Inverse PDE Modeling",
+    "by": "Yecheng Gong",
+    "evidence": "hybrid",
+    "rank": 3,
+    "zh": {
+      "name": "FireAIDSS · 无人机协作观测",
+      "finding": "用流体仿真训练预测模型，让预测结果指导无人机群下一步采样，再用实测检验重建误差。",
+      "interpretation": "用相同采样预算比较固定路线和动态选点。"
+    },
+    "en": {
+      "name": "FireAIDSS · Adaptive sensing",
+      "finding": "A model trained with fluid simulations guided a drone swarm to new sampling points. Experiments assessed reconstruction error.",
+      "interpretation": "Compare fixed routes with adaptive sampling under the same measurement budget."
+    }
+  },
+  {
+    "id": 27525,
+    "year": 2026,
+    "code": "ENEV004T",
+    "category": "Environmental Engineering",
+    "title": "AirLab - An Adaptive UAV-Based System for Reducing Uncertainty in Atmospheric Dispersion Modelling",
+    "by": "Maia Sandu · Radu Teodosiu · Dragos Bernea",
+    "evidence": "hybrid",
+    "rank": 4,
+    "zh": {
+      "name": "AirLab · 自适应无人机采样",
+      "finding": "先模拟扩散，按预测不确定性安排无人机观测，再用实地数据修正预测。",
+      "interpretation": "与均匀采样方案比较，判断精度改善是否来自选点策略。"
+    },
+    "en": {
+      "name": "AirLab · Adaptive UAV sampling",
+      "finding": "Dispersion simulations informed observation locations. UAV measurements then updated the forecast.",
+      "interpretation": "Compare against uniform sampling to isolate the value of selecting better observation points."
+    }
+  },
+  {
+    "id": 27750,
+    "year": 2026,
+    "code": "ETSD011",
+    "category": "Engineering Technology: Statics & Dynamics",
+    "title": "Year 2: Development of R.A.M.P.A.T.  (Rapid, Affordable, Modular, Printed, Aerial Tiltrotor) for Emergency Response",
+    "by": "Aarit Dixit",
+    "evidence": "hybrid",
+    "rank": 4,
+    "zh": {
+      "name": "R.A.M.P.A.T. · 应急倾转旋翼机",
+      "finding": "用流体分析改变几何形状，进行四轮设计迭代并制作原型。",
+      "interpretation": "每轮记录改动和代价，使最终选型可追溯。"
+    },
+    "en": {
+      "name": "R.A.M.P.A.T. · Emergency-response aircraft",
+      "finding": "Fluid analysis informed geometry over four design iterations and supported prototype construction.",
+      "interpretation": "Record the trade-off behind each revision so the final choice can be traced."
+    }
+  }
+]

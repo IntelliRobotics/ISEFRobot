@@ -1,0 +1,44 @@
+<figure class="ir-instrument" data-arm>
+  <figcaption><span><i aria-hidden="true"></i> {{ t('双连杆机械臂','Two-link arm') }}</span><strong data-status aria-live="polite">{{ t('可达','Reachable') }}</strong></figcaption>
+  <svg viewBox="0 0 550 322" class="ir-arm" role="img" aria-label="{{ t('教学示意图，连杆长度为 280 和 220 毫米，目标在肩轴上方 110 毫米。','Kinematics illustration. Two links of 280 and 220 mm target a point 110 mm above the shoulder.') }}">
+    <defs>
+      <pattern id="g1" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-width=".8" opacity=".115"/></pattern>
+      <pattern id="g2" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="url(#g1)"/><path d="M100 0H0V100" fill="none" stroke="currentColor" opacity=".10"/></pattern>
+      <g id="servo"><circle r="27" fill="#173848" stroke="#092f3d" stroke-width="2"/><circle r="21" fill="#e9f3ef" stroke="#73918e" stroke-width="2"/><circle r="14" fill="#072d38"/><circle r="8" fill="#55d7b0"/><path d="M0 -19v3M19 0h-3M-19 0h3M0 19v-3" stroke="#0e3e44" stroke-width="3"/></g>
+    </defs>
+    <rect width="550" height="322" fill="url(#g2)"/>
+    <path d="M34 264H522m-8-5 8 5-8 5M82 292V21l-5 8m5-8 5 8" fill="none" stroke="currentColor" opacity=".42"/>
+    <path d="M82 264H462A380 380 0 0 0 363 8" fill="none" stroke="currentColor" stroke-dasharray="5 6" opacity=".65"/>
+    <path data-reach d="M82 264L378.4 180.4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-dasharray="5 6"/>
+    <g font-family="ui-monospace,monospace" font-size="13" fill="currentColor"><text x="96" y="31">y</text><text x="515" y="285">x</text><text x="449" y="76">R 500</text><path d="M469 83l-30 28h-9" stroke="currentColor" fill="none"/></g>
+    <g fill="none" stroke="currentColor" opacity=".54"><path data-xy d="M82 180.4H378.4V264" stroke-dasharray="3 5"/><path d="M46 180.4v84m-5-84h10m-10 84h10"/></g>
+    <text x="33" y="235" transform="rotate(-90 33 235)" font-family="monospace" font-size="13" fill="currentColor">110</text>
+    <path d="M40 278h84l17 17v9H23v-9Z" fill="#193949" stroke="#0c2a37" stroke-width="2"/><path d="M54 258h56v24H54z" fill="#9bbdb4" stroke="#143142" stroke-width="3"/>
+    <path d="M28 294h108m-99 5h9m71 0h10" stroke="#85adab" stroke-width="3"/>
+    <g data-link1 transform="translate(82 264) rotate(-50)">
+      <path d="M0-23H35l14 5h124l15-4h25v44h-25l-15-4H49l-14 5H0Z" fill="#b1ccc6" stroke="#173848" stroke-width="3"/>
+      <path d="M12-16H33l14 5h128l14-4h20v24l-23 2-12-3H48l-16 5H12Z" fill="#f9fcf9"/>
+      <path d="M59 0h91" stroke="#173848" stroke-linecap="round" stroke-width="12"/>
+      <path d="M60 0h67" stroke="#40b598" stroke-linecap="round" stroke-width="5"/>
+      <text x="106" y="-30" text-anchor="middle" fill="currentColor" font-size="14" font-family="monospace">280</text>
+    </g>
+    <g data-elbow transform="translate(219 101)">
+      <g data-link2 transform="rotate(28)">
+        <path d="M0-21H31l18 5 89 3 12-3h18V16h-18l-12-3-89 3-18 5H0Z" fill="#138977" stroke="#0e3940" stroke-width="3"/>
+        <path d="M30-14l19 5 86 3" fill="none" stroke="#8fe6c7" stroke-width="5"/>
+        <path d="M46 7l93-3" stroke="#075c56" stroke-width="5"/>
+        <rect x="140" y="-17" width="14" height="34" rx="3" fill="#dfedea" stroke="#173848" stroke-width="2"/>
+        <text x="86" y="-27" fill="currentColor" font-family="monospace" font-size="14" text-anchor="middle">220</text>
+        <circle cx="167.2" r="14" fill="#153344"/><circle cx="167.2" r="8" fill="#e0f5e9"/>
+      </g>
+      <use href="#servo"/>
+    </g>
+    <use href="#servo" transform="translate(82 264) scale(1.1)"/>
+    <g data-point transform="translate(378.4 180.4)" stroke="#e5763a" stroke-width="2">
+      <circle r="22" fill="none"/><circle r="4.5" fill="#e5763a"/><path d="M0-28v11M0 28V17M-28 0h11M28 0H17"/>
+    </g>
+    <text data-xs x="230" y="288" fill="currentColor" font-family="monospace" font-size="14" text-anchor="middle">390 mm</text>
+  </svg>
+  <div class="ir-adjust"><label for="reach-x">{{ t('目标横坐标','Target x') }}</label><input type="range" id="reach-x" min="160" max="560" value="390" step="1" aria-label="{{ t('目标横坐标，单位毫米','Target x in millimeters') }}"><output for="reach-x">390 mm</output></div>
+  <div class="ir-model-note">{{ t('教学模型 · 仅判断几何可达性','Teaching model · Geometric reach only') }} <a href="guide/model/">{{ t('计算方法','How it works') }} ↗</a></div>
+</figure>

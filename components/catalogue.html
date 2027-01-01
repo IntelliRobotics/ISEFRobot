@@ -1,0 +1,36 @@
+{% set labels = {'sim': t('仿真为主','Simulation-led'), 'part': t('部件或控制模型','Component or control model'), 'hybrid': t('包含实物','Includes hardware'), 'method': t('方法参考','Related method')} %}
+{% set awards = {'grand':t('学科奖','Grand Award'), 'special':t('仅专项奖','Special Award only'), 'finalist':t('入围 · 未查到奖项','Finalist · no award found')} %}
+{% set ranks = [ '', t('一等奖','First Award'), t('二等奖','Second Award'), t('三等奖','Third Award'), t('四等奖','Fourth Award') ] %}
+<div class="ir-library" data-library>
+  <form class="ir-filters" role="search" aria-label="{{ t('筛选案例','Filter projects') }}" hidden>
+    <label class="ir-q">{{ t('案例搜索','Find a project') }}<input name="q" type="search" autocomplete="off" placeholder="{{ t('项目、平台、展位号…','Project, engine, booth ID…') }}"></label>
+    <label>{{ t('年份','Year') }}<select name="year"><option value="">{{ t('所有年份','All years') }}</option>{% for y in projects | map(attribute='year') | unique | sort(reverse=true) %}<option value="{{ y }}">{{ y }}</option>{% endfor %}</select></label>
+    <label>{{ t('获奖记录','Recognition') }}<select name="award"><option value="">{{ t('全部记录','All outcomes') }}</option>{% for k,v in awards.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
+    <label>{{ t('验证方式','Evidence') }}<select name="type"><option value="">{{ t('全部方式','All methods') }}</option>{% for k,v in labels.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
+    <button type="reset">{{ t('重置','Reset') }}</button>
+  </form>
+  <div class="ir-results"><strong aria-live="polite" data-total>{{ t('共','Total') }} {{ projects|length }} {{ t('项','projects') }}</strong><a href="#method">{{ t('筛选依据','Selection notes') }} ↓</a></div>
+  <p data-empty hidden>{{ t('没有匹配的项目。试试清空条件，或用展位号查找。','No results. Reset the filters or search by booth ID.') }}</p>
+  <div class="ir-cases">
+  {% for p in projects %}
+    {% set kind = 'grand' if p.rank else 'special' if p.special is defined else 'finalist' %}
+    {% set source = p.year|string ~ '-' ~ kind %}
+    {% set record = p[lang] %}
+    <section id="p-{{ p.id }}" class="ir-card" data-year="{{ p.year }}" data-type="{{ p.evidence }}" data-award="{{ kind }}" data-terms="{{ p.zh.name }} {{ p.en.name }} {{ p.category }} {{ p['en' if zh else 'zh'].finding }} {{ p['en' if zh else 'zh'].interpretation }}">
+      <div class="ir-card-line"><span>{{ p.year }} · {{ p.code }}</span><b>{{ labels[p.evidence] }}</b></div>
+      <h2>{{ record.name }}</h2>
+      <div class="ir-award" data-kind="{{ kind }}">{% if p.rank %}{{ t('学科奖 · ','Grand Award · ') }}{{ ranks[p.rank] }}{% elif p.special is defined %}{{ p.special[lang] }}{% else %}{{ awards.finalist }}{% endif %}</div>
+      <p>{{ record.finding }}</p>
+      <p class="ir-note">{{ record.interpretation }}</p>
+      <details class="ir-origin"><summary>{{ t('原题与作者','Original title and authors') }}</summary><p lang="en">{{ p.title }}</p><p lang="en">{{ p.by }}</p></details>
+      <div class="ir-refs">
+        {% if p.article is defined %}<a href="{{ p.article }}/" class="ir-read">{{ t('案例解读','Case study') }} →</a>{% endif %}
+        <a href="https://abstracts.societyforscience.org/Home/FullAbstract?projectId={{ p.id }}">{{ t('官方摘要','Abstract') }} ↗</a>
+        {% if source in sources %}<a href="{{ sources[source] }}">{{ t('获奖记录','Award list') }} ↗</a>{% endif %}
+        {% for item in p.links|default([]) %}<a href="{{ item.url }}">{{ item[lang] }} ↗</a>{% endfor %}
+        <a class="ir-anchor" href="#p-{{ p.id }}" aria-label="{{ t('定位案例','Permalink to') }} {{ p.code }}">#</a>
+      </div>
+    </section>
+  {% endfor %}
+  </div>
+</div>

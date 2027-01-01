@@ -1,0 +1,5 @@
+{% if config.theme.language == "zh" %}
+  <a class="ir-lang" lang="en" hreflang="en" href="/ISEFRobot/en/{{ page.url | default('',true) }}" aria-label="Read this page in English">{% include ".icons/lucide/languages.svg" %}<span>EN</span></a>
+{% else %}
+  <a class="ir-lang" lang="zh" hreflang="zh" href="/ISEFRobot/{{ page.url | default('',true) }}" aria-label="切换到简体中文">{% include ".icons/lucide/languages.svg" %}<span>中文</span></a>
+{% endif %}

@@ -1,0 +1,1 @@
+run_id,variant,scenario,random_seed,model_revision,controller_revision,simulator_version,time_step_s,payload_kg,friction_coefficient,latency_ms,success,elapsed_s,final_error_mm,peak_torque_Nm,collisions,failure_mode,trace_path,notes

@@ -1,0 +1,93 @@
+"""Fail a release on broken article links, missing translations or incomplete catalogues."""
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+from urllib.parse import unquote, urljoin, urlsplit
+from xml.etree import ElementTree as ET
+
+PREFIX = "/ISEFRobot/"
+
+
+class Page(HTMLParser):
+    def __init__(self, content):
+        super().__init__()
+        self.ids, self.links = set(), []
+        self.locale = self.other = self.canonical = ""
+        self.duplicates = set()
+        self.feed(content)
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a:
+            if a["id"] in self.ids:
+                self.duplicates.add(a["id"])
+            self.ids.add(a["id"])
+        if tag == "html":
+            self.locale = a.get("lang", "")
+        if tag == "link" and a.get("rel") == "canonical":
+            self.canonical = a["href"]
+        if tag == "a" and "ir-lang" in a.get("class", "").split():
+            self.other = a["href"]
+        if tag in ("a", "link", "script", "img", "source"):
+            ref = a.get("href", a.get("src"))
+            if ref:
+                self.links.append(ref)
+
+
+def verify(site: Path, projects):
+    pages = {
+        file.relative_to(site).as_posix().removesuffix("index.html"):
+        Page(file.read_text(encoding="utf-8"))
+        for file in site.rglob("index.html")
+    }
+    assert len(pages) >= 2 and "" in pages
+    errors = []
+    links = 0
+    pairs = {}
+    for xml in (site / "sitemap.xml", site / "en" / "sitemap.xml"):
+        index = json.loads((xml.parent / 'search.json').read_text('utf-8'))
+        locations = {item['location'] for item in index['items']}
+        assert all(f"cases/#p-{p['id']}" in locations for p in projects)
+        for entry in ET.parse(xml).getroot():
+            pairs[entry.findtext("{*}loc")] = {v.get('hreflang'): v.get('href')
+                                              for v in entry.findall('{*}link')}
+    for path, page in pages.items():
+        en = path.startswith("en/")
+        stem = path.removeprefix("en/")
+        lang = "en" if en else "zh"
+        other = stem if en else "en/" + stem
+        root = "https://intellirobotics.github.io" + PREFIX
+        if other in pages:
+            def external(page):
+                return {ref for ref in page.links if ref.startswith("https://")
+                        and not ref.startswith(root)}
+            if external(page) != external(pages[other]):
+                errors.append(f"{path} external source links disagree between languages")
+        if page.locale != lang or page.canonical != root + path:
+            errors.append(f"{path} language/canonical: {page.locale}, {page.canonical}")
+        if page.duplicates:
+            errors.append(f"{path} duplicate IDs: {page.duplicates}")
+        if page.other != PREFIX + other or other not in pages:
+            errors.append(f"{path} translation: {page.other}, expected {PREFIX + other}")
+        if pairs.get(page.canonical) != {"en": root + "en/" + stem, "zh": root + stem}:
+            errors.append(f"{path} invalid translation in sitemap")
+        if stem == "cases/":
+            for p in projects:
+                if f"p-{p['id']}" not in page.ids or not any(
+                        url.endswith(f"projectId={p['id']}") for url in page.links):
+                    errors.append(f"{path} missing project or source: {p['id']}")
+        for href in page.links:
+            links += 1
+            u = urlsplit(urljoin(root + path, href))
+            if u.netloc != "intellirobotics.github.io":
+                if u.scheme != "https":
+                    errors.append(f"{path} unexpected protocol {href}")
+                continue
+            part = unquote(u.path).removeprefix(PREFIX)
+            if not u.path.startswith(PREFIX) or not (site / part).exists():
+                errors.append(f"{path} broken link {href}")
+            if u.fragment and part in pages and unquote(u.fragment) not in pages[part].ids:
+                errors.append(f"{path} missing anchor {href}")
+    if errors:
+        raise ValueError(f"{len(errors)} release errors\n" + "\n".join(errors[:25]))
+    print(f"Verified {len(pages)} pages, {len(projects)} bilingual projects, {links} link references.")

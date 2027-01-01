@@ -1,0 +1,7 @@
+<figure class="ir-results-chart">
+  <figcaption>{{ t('PX4 软件在环 · 平均配送完成率','PX4 software in the loop · Mean delivery rate') }}</figcaption>
+  {% for label,rate in [(t('常规条件','Nominal'),94),(t('初始电量 35%','35% battery'),81),(t('高风险环境','High hazard'),88),(t('延迟 3 步','3-step delay'),75)] %}
+  <div class="ir-bar"><span>{{ label }}</span><div><b style="width:{{ rate }}%"></b></div><strong>{{ rate }}%</strong></div>
+  {% endfor %}
+  <small>{{ t('每种条件 5 回合。按初稿第 6.4 节与图 14 的精度取整。','Five episodes per condition. Rounded from section 6.4 and figure 14 of the first preprint.') }} <a href="https://arxiv.org/pdf/2605.09342v1#page=17">{{ t('查阅原图','Original chart') }} ↗</a></small>
+</figure>

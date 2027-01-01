@@ -1,0 +1,73 @@
+[project]
+site_name = "ISEFRobot"
+site_url = "https://intellirobotics.github.io/ISEFRobot/en/"
+site_description = "Robotics simulation at ISEF. Browse projects, plan reproducible tests and check the 2027 rules."
+copyright = "IntelliRobotics · Independent guide, not affiliated with ISEF"
+repo_url = "https://github.com/IntelliRobotics/ISEFRobot"
+repo_name = "ISEFRobot"
+docs_dir = "docs"
+site_dir = "public"
+extra_css = ["assets/robot.css"]
+extra_javascript = ["assets/robot.js"]
+nav = [
+  { "Home" = "index.md" },
+  { "Projects" = [
+    { "Browse all projects" = "cases/index.md" },
+    { "DroneSuite · Navigation" = "cases/drone-suite.md" },
+    { "CEDA · Software in the loop" = "cases/ceda.md" },
+    { "Mechanical networks" = "cases/structure.md" }
+  ] },
+  { "Research guide" = [
+    { "From a question to evidence" = "guide/index.md" },
+    { "Model validation" = "guide/model.md" },
+    { "Trials and metrics" = "guide/testing.md" },
+    { "Judging and interviews" = "guide/judging.md" }
+  ] },
+  { "Competition rules" = [
+    { "2027 eligibility" = "rules/index.md" },
+    { "Choosing a category" = "rules/categories.md" },
+    { "Forms and approvals" = "rules/forms.md" },
+    { "AI and authorship" = "rules/ai.md" },
+    { "Exhibits and demos" = "rules/display.md" }
+  ] },
+  { "Resources" = "resources.md" }
+]
+
+[project.theme]
+variant = "modern"
+custom_dir = "overrides"
+language = "en"
+favicon = "assets/mark.svg"
+logo = "assets/mark.svg"
+font = false
+features = [
+  "navigation.tabs", "navigation.tabs.sticky", "navigation.indexes",
+  "navigation.sections", "navigation.top", "navigation.footer",
+  "content.code.copy", "search.highlight", "toc.follow"
+]
+
+[[project.theme.palette]]
+scheme = "default"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+scheme = "slate"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to light mode"
+
+[project.extra]
+alternate = [
+  { name = "简体中文", link = "/ISEFRobot/", lang = "zh" },
+  { name = "English", link = "/ISEFRobot/en/", lang = "en" }
+]
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.superfences = {}
+pymdownx.highlight = {}

@@ -1,0 +1,36 @@
+<div class="ir-home">
+  <div class="ir-hero">
+    <div class="ir-intro">
+      <div class="ir-kicker"><i></i>{{ t('独立参赛指南','Independent field guide') }} <span>/</span> ISEF 2027</div>
+      <h1 id="guide">{{ t('机器人设计','Robot design') }}<br><em>{{ t('与仿真研究','in simulation') }}</em></h1>
+      <p>{{ t('没有实体样机，怎样证明设计有效？从 ISEF 项目的原始资料出发，学习建模、对照实验和结果展示。','How can you test a design before building a physical robot? Learn from ISEF projects, compare designs and check the rules for your exhibit.') }}</p>
+      <div class="ir-actions"><a class="ir-action main" href="cases/">{{ t('浏览案例库','Explore projects') }} <span>→</span></a><a class="ir-action" href="rules/">{{ t('查阅参赛要求','Check the rules') }}</a></div>
+    </div>
+    {% include 'arm.html' %}
+  </div>
+  <div class="ir-heading"><h2>{{ t('从一项研究开始','Start with a case study') }}</h2><a href="cases/">{{ t('全部','All') }} {{ projects|length }} {{ t('个案例','projects') }} →</a></div>
+  <div class="ir-picks">
+  {% for p in projects if p.article is defined %}
+    {% set code = p.article %}
+    <a class="ir-pick" href="cases/{{ code }}/">
+      <div class="ir-pick-top"><span>{{ p.year }} · {{ p.code }}</span><b aria-hidden="true">↗</b></div>
+      {% include 'sketch-' ~ code ~ '.html' %}
+      <h3>{{ {'drone-suite':t('无人机如何在陌生环境避障？','Can a drone fly without a map?'), 'ceda':t('控制延迟会影响配送吗？','What changes when control lags?'), 'structure':t('怎样验证结构优化有效？','Did the structure improve?')}[code] }}</h3>
+      <p>{{ {'drone-suite':t('DroneSuite 在两个模拟器中分别记录抵达和碰撞。','DroneSuite tracked arrivals and collisions in two simulators.'), 'ceda':t('对照 CEDA 论文的路线图和四组软件在环实验。','Read CEDA’s trajectories and four software-in-the-loop tests.'), 'structure':t('用弹簧网络的形变对照图和源代码检验设计。','Compare spring networks before and after optimization.')}[code] }}</p>
+    </a>
+  {% endfor %}
+  </div>
+  <div class="ir-heading"><h2>{{ t('开始自己的项目','Plan your research') }}</h2></div>
+  <div class="ir-road">
+  {% for url,title,desc in [
+    ('rules/categories/',t('确定参赛类别','Choose a category'),t('对照 ROBO、ETSD 与 SFTD，看创新点落在哪里。','Compare robotics, mechanics and software categories.')),
+    ('rules/forms/',t('确认实验前审批','Check approvals first'),t('核对基础表格、外部指导和参与者测试要求。','Check core forms, mentoring and testing with people.')),
+    ('guide/model/',t('验证你的模型','Validate a model'),t('用机械臂算例理解可达范围和建模假设。','Use the arm above to check geometry and assumptions.')),
+    ('guide/testing/',t('设计对照实验','Design paired trials'),t('选基准、留出测试场景，下载空白实验日志。','Pick a baseline, hold out scenes and download a blank log.')),
+    ('guide/judging/',t('按评分项检查证据','Prepare for judging'),t('用工程评分标准检查数据、局限和个人贡献。','Review results, limitations and individual contributions.'))
+  ] %}
+    <a href="{{ url }}"><i>0{{ loop.index }}</i><strong>{{ title }}</strong><span>{{ desc }}</span><b aria-hidden="true">→</b></a>
+  {% endfor %}
+  </div>
+  <p class="ir-credit">{{ t('本站由 IntelliRobotics 独立整理。案例数据取自公开资料，参赛以当届官方规则和所在附属赛要求为准。','An independent IntelliRobotics resource. Competition eligibility follows the current Society rules and the requirements of your affiliated fair.') }} <a href="resources/">{{ t('核对原始资料','View sources') }} →</a></p>
+</div>
