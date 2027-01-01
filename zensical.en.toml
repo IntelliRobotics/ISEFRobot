@@ -13,6 +13,7 @@ nav = [
   { "Home" = "index.md" },
   { "Projects" = [
     { "Browse all projects" = "cases/index.md" },
+    { "2025–26 award comparison" = "cases/awards.md" },
     { "DroneSuite · Navigation" = "cases/drone-suite.md" },
     { "CEDA · Software in the loop" = "cases/ceda.md" },
     { "Mechanical networks" = "cases/structure.md" }

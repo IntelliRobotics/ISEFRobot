@@ -25,9 +25,6 @@ Select a year and search by title in the [ISEF abstract database](https://abstra
 
 ## Downloads and printing { #downloads }
 
-- [Blank run log · CSV](/ISEFRobot/downloads/trials.csv) · [Column guide](guide/testing.md#log)
-- [ISEF primer and 22 categories · PDF in Chinese](/ISEFRobot/downloads/isef-2027-zh.pdf) · [Web edition](rules/categories.md)
-- [Awarded projects in 2025–26 · PDF in Chinese](/ISEFRobot/downloads/awards-2025-2026-zh.pdf) · [Web edition](cases/index.md)
-- [Simulation as a research outcome · PDF in Chinese](/ISEFRobot/downloads/simulation-guide-zh.pdf) · [Experiment walkthrough](cases/ceda.md)
+<!-- include: downloads -->
 
-The supplementary PDFs are Chinese research notes. Both language editions of the site are printable. Use the browser print dialog to save a page as PDF. These materials are references for learning, not competition submissions.
+Booth IDs in the PDFs open the official abstracts. The two editions cover the same cases with slight differences in grouping and layout. Use these as study aids. Complete your own research, writing and citations.

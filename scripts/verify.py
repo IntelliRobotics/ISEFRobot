@@ -42,6 +42,19 @@ def verify(site: Path, projects):
     }
     assert len(pages) >= 2 and "" in pages
     errors = []
+    downloads = {p.name for p in (site / "downloads").iterdir() if p.is_file()}
+    for name in sorted(downloads):
+        if name.endswith(".pdf"):
+            title, _, lang = name[:-4].rpartition("-")
+            if not title or lang not in ("zh", "en"):
+                errors.append(f"Expected a language suffix for {name}")
+                continue
+            for locale in ("zh", "en"):
+                if f"{title}-{locale}.pdf" not in downloads:
+                    errors.append(f"Missing {locale} edition of {title}")
+        for index in ("resources/", "en/resources/"):
+            if index not in pages or f"{PREFIX}downloads/{name}" not in pages[index].links:
+                errors.append(f"{index} missing link to {name}")
     links = 0
     pairs = {}
     for xml in (site / "sitemap.xml", site / "en" / "sitemap.xml"):

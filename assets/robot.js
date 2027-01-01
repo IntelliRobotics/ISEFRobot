@@ -76,7 +76,13 @@
       const terms = norm(data.get('q').trim()).split(/\s+/)
       let count = 0
       cards.forEach((card, i) => {
-        const matched = ['year', 'type', 'award'].every(k => !data.get(k) || data.get(k) === card.dataset[k])
+        const matched = ['year', 'type', 'award'].every(k => {
+          const selected = data.get(k)
+          if (!selected || selected === card.dataset[k]) return true
+          if (k === 'year' && selected === '2025-2026') return ['2025', '2026'].includes(card.dataset.year)
+          if (k === 'award' && selected === 'winner') return ['grand', 'special'].includes(card.dataset.award)
+          return false
+        })
         card.hidden = !matched || !terms.every(v => text[i].includes(v))
         if (!card.hidden) count++
       })

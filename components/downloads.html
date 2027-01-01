@@ -1,0 +1,21 @@
+{% set files = [
+  ('isef-2027', t('2027 参赛入门与 22 个学科', '2027 entry guide and 22 categories'), 'rules/categories/', 3, 3),
+  ('awards-2025-2026', t('2025–2026 机器人与仿真获奖案例', '2025–26 awards in robotics and simulation'), 'cases/awards/', 3, 4),
+  ('simulation-guide', t('仿真作为最终成果与原始资料解读', 'Simulation as a research outcome and primary sources'), 'cases/ceda/', 4, 4)
+] %}
+<div class="ir-files">
+  {% for file, title, path, cn, en in files %}
+  <div class="ir-file">
+    <a class="ir-file-title" href="{{ path }}">{{ title }} <span aria-hidden="true">→</span></a>
+    {% for locale in (['zh', 'en'] if zh else ['en', 'zh']) %}
+      {% set name = '中文' if locale == 'zh' else 'EN' %}
+      {% set page_count = cn if locale == 'zh' else en %}
+      <a class="ir-download" href="/ISEFRobot/downloads/{{ file }}-{{ locale }}.pdf" hreflang="{{ locale }}" aria-label="{{ title }} · {{ name }} PDF · {{ page_count }} {{ t('页', 'pages') }}">{{ name }} PDF <small>{{ page_count }} {{ t('页', 'pp.') }}</small><span aria-hidden="true">↓</span></a>
+    {% endfor %}
+  </div>
+  {% endfor %}
+  <div class="ir-file">
+    <a class="ir-file-title" href="guide/testing/#log">{{ t('实验日志各列的用法','How to fill in the run log') }} <span aria-hidden="true">→</span></a>
+    <a class="ir-download ir-csv" download href="/ISEFRobot/downloads/trials.csv">{{ t('空白实验日志','Blank run log') }} <small>CSV</small><span aria-hidden="true">↓</span></a>
+  </div>
+</div>

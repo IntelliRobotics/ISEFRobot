@@ -4,13 +4,13 @@
 <div class="ir-library" data-library>
   <form class="ir-filters" role="search" aria-label="{{ t('筛选案例','Filter projects') }}" hidden>
     <label class="ir-q">{{ t('案例搜索','Find a project') }}<input name="q" type="search" autocomplete="off" placeholder="{{ t('项目、平台、展位号…','Project, engine, booth ID…') }}"></label>
-    <label>{{ t('年份','Year') }}<select name="year"><option value="">{{ t('所有年份','All years') }}</option>{% for y in projects | map(attribute='year') | unique | sort(reverse=true) %}<option value="{{ y }}">{{ y }}</option>{% endfor %}</select></label>
-    <label>{{ t('获奖记录','Recognition') }}<select name="award"><option value="">{{ t('全部记录','All outcomes') }}</option>{% for k,v in awards.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
+    <label>{{ t('年份','Year') }}<select name="year"><option value="">{{ t('所有年份','All years') }}</option><option value="2025-2026">2025–26</option>{% for y in projects | map(attribute='year') | unique | sort(reverse=true) %}<option value="{{ y }}">{{ y }}</option>{% endfor %}</select></label>
+    <label>{{ t('获奖记录','Recognition') }}<select name="award"><option value="">{{ t('全部记录','All outcomes') }}</option><option value="winner">{{ t('所有获奖项目','Any award') }}</option>{% for k,v in awards.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
     <label>{{ t('验证方式','Evidence') }}<select name="type"><option value="">{{ t('全部方式','All methods') }}</option>{% for k,v in labels.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
     <button type="reset">{{ t('重置','Reset') }}</button>
   </form>
   <div class="ir-results"><strong aria-live="polite" data-total>{{ t('共','Total') }} {{ projects|length }} {{ t('项','projects') }}</strong><a href="#method">{{ t('筛选依据','Selection notes') }} ↓</a></div>
-  <p data-empty hidden>{{ t('没有匹配的项目。试试清空条件，或用展位号查找。','No results. Reset the filters or search by booth ID.') }}</p>
+  <p data-empty hidden>{{ t('本案例库没有匹配项。可放宽筛选条件，或查阅','No matches in this collection. Relax a filter or see the') }} <a href="awards/">{{ t('两届获奖与仿真证据对照','comparison of awards and simulation evidence') }}</a>{{ t('。','.') }}</p>
   <div class="ir-cases">
   {% for p in projects %}
     {% set kind = 'grand' if p.rank else 'special' if p.special is defined else 'finalist' %}

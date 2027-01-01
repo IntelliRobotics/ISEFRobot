@@ -13,9 +13,12 @@ Independent educational resource by IntelliRobotics. The [Society for Science in
 | 内容 | 简体中文 | English |
 | --- | --- | --- |
 | 项目与作者资料 | [案例库](https://intellirobotics.github.io/ISEFRobot/cases/) | [Project library](https://intellirobotics.github.io/ISEFRobot/en/cases/) |
+| 2025–2026 | [获奖项目对照](https://intellirobotics.github.io/ISEFRobot/cases/awards/) | [Award comparison](https://intellirobotics.github.io/ISEFRobot/en/cases/awards/) |
 | 建模与实验 | [仿真指南](https://intellirobotics.github.io/ISEFRobot/guide/) | [Research guide](https://intellirobotics.github.io/ISEFRobot/en/guide/) |
 | 资格、审批、AI、展示 | [2027 参赛要求](https://intellirobotics.github.io/ISEFRobot/rules/) | [Competition rules](https://intellirobotics.github.io/ISEFRobot/en/rules/) |
 | 原始来源与下载 | [资料索引](https://intellirobotics.github.io/ISEFRobot/resources/) | [Resources](https://intellirobotics.github.io/ISEFRobot/en/resources/) |
+
+[中英文 PDF 与实验日志](https://intellirobotics.github.io/ISEFRobot/resources/#downloads) · [Bilingual PDFs and blank run log](https://intellirobotics.github.io/ISEFRobot/en/resources/#downloads)
 
 ## 本地预览 · Local preview
 
@@ -36,7 +39,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory site
 - `docs/zh` and `docs/en` contain matching Markdown articles. Keep paths, explicit anchor IDs and primary sources aligned.
 - `data/projects.json` contains bilingual records. Match year, booth and official abstract. Keep category placement in `rank`, special-only recognition in `special` and both empty when no prize was found. Evidence labels summarize the reported evaluation, independent of awards.
 - `components/` contains shared article fragments and original technical illustrations. `assets/` and `overrides/` customize Zensical's modern theme. The arm widget illustrates ideal planar reach only.
-- `downloads/` contains three supplementary Chinese PDFs and a blank CSV. English readers can print the corresponding web pages. The guide uses AI-assisted research, writing and translation. Follow the [Society's rules](https://www.societyforscience.org/isef/international-rules/) for independent student work.
+- `downloads/` contains three printable guides, each in Chinese and English, and a blank CSV run log. The guide uses AI-assisted research, writing and translation. Follow the [Society's rules](https://www.societyforscience.org/isef/international-rules/) for independent student work.
 - The build stages both TOML configurations in `.working/`, creates the search indexes and verifies translation pairs, internal links, source parity and project coverage. The staging and output folders are generated.
 
 ## 发布 · Deployment

@@ -25,9 +25,6 @@
 
 ## 下载与打印 { #downloads }
 
-- [空白实验日志 · CSV](/ISEFRobot/downloads/trials.csv) · [各列的用法](guide/testing.md#log)
-- [2027 中文入门与 22 类课题 · PDF](/ISEFRobot/downloads/isef-2027-zh.pdf) · [网页版](rules/categories.md)
-- [2025–2026 机器人仿真获奖案例 · PDF](/ISEFRobot/downloads/awards-2025-2026-zh.pdf) · [网页版](cases/index.md)
-- [仿真作为最终成果 · 案例与原始资料 · PDF](/ISEFRobot/downloads/simulation-guide-zh.pdf) · [实验图表解读](cases/ceda.md)
+<!-- include: downloads -->
 
-附加 PDF 是前期调研的中文存档。中英文网页可以用浏览器的打印功能另存 PDF。所有资料用于学习，不能代替学生的研究或直接作为参赛材料。
+PDF 内的展位号可打开官方摘要。中英文版使用相同的案例，排版和分组略有不同。资料仅供学习，请自行完成研究、写作和引用。

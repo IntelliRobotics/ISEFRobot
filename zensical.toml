@@ -13,6 +13,7 @@ nav = [
   { "首页" = "index.md" },
   { "案例库" = [
     { "全部案例" = "cases/index.md" },
+    { "2025–2026 获奖对照" = "cases/awards.md" },
     { "DroneSuite · 自主导航" = "cases/drone-suite.md" },
     { "CEDA · 软件在环" = "cases/ceda.md" },
     { "机械结构优化" = "cases/structure.md" }
