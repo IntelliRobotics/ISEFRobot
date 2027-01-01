@@ -3,37 +3,10 @@
   const zh = document.documentElement.lang.startsWith('zh')
   const t = (cn, en) => zh ? cn : en
   const url = new URL(location.href)
-  const alternate = document.querySelector('.ir-lang')
-  // Preserve a selected project or filter without passing unrelated query data.
-  function syncLink() {
-    if (!alternate) return
-    const target = new URL(alternate.href)
-    target.search = ''
-    for (const k of ['q', 'type', 'award', 'year', 'x', 'from']) {
-      if (url.searchParams.has(k)) target.searchParams.set(k, url.searchParams.get(k))
-    }
-    target.hash = location.hash
-    alternate.href = target.toString()
+  function updateRoute() {
+    history.replaceState(null, '', url)
+    window.dispatchEvent(new Event('ir:route'))
   }
-  window.addEventListener('hashchange', syncLink)
-  syncLink()
-
-  // Carry the current reading list across languages and the return link.
-  function carryFilters(link) {
-    const target = new URL(link.href)
-    for (const name of ['q', 'type', 'year', 'award']) {
-      const value = url.searchParams.get(name)
-      if (value) target.searchParams.set(name, value)
-      else target.searchParams.delete(name)
-    }
-    link.href = target.toString()
-  }
-  document.querySelectorAll('[data-story-back][href*="/cases/"]').forEach(link => {
-    if (link.dataset.categoryBack && url.searchParams.get('from') === 'categories') {
-      link.href = link.dataset.categoryBack
-      link.textContent = t('← 返回学科实例', '← Back to category examples')
-    } else carryFilters(link)
-  })
 
   const arm = document.querySelector('[data-arm]')
   if (arm) {
@@ -66,8 +39,7 @@
       arm.querySelector('[data-status]').textContent = reachable ? t('可达', 'Reachable') : t('超出范围', 'Out of reach')
       if (writeURL) {
         url.searchParams.set('x', x)
-        history.replaceState(null, '', url)
-        syncLink()
+        updateRoute()
       }
     }
     slider.addEventListener('input', () => update(true))
@@ -108,10 +80,8 @@
       if (writeURL) {
         for (const [k,v] of data) v ? url.searchParams.set(k,v) : url.searchParams.delete(k)
         url.hash = ''
-        history.replaceState(null, '', url)
-        syncLink()
+        updateRoute()
       }
-      library.querySelectorAll('.ir-story-link, .ir-read').forEach(carryFilters)
     }
     form.addEventListener('submit', event => { event.preventDefault(); filter(true) })
     form.addEventListener('input', () => filter(true))

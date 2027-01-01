@@ -1,0 +1,36 @@
+{# Keep the user's place even when a link is followed before the theme JS loads. #}
+<script>
+(() => {
+  const filters = ['q', 'type', 'year', 'award']
+  const selector = 'a.ir-lang, a[data-story-back], .ir-library a.ir-story-link, .ir-library a.ir-read'
+  function prepare(link, current) {
+    const alternate = link.classList.contains('ir-lang')
+    if (link.dataset.categoryBack && current.searchParams.get('from') === 'categories') {
+      link.href = link.dataset.categoryBack
+      link.textContent = document.documentElement.lang === 'zh' ? '← 返回学科实例' : '← Back to category examples'
+      return
+    }
+    const target = new URL(link.href)
+    if (!alternate && link.hasAttribute('data-story-back') && !target.pathname.endsWith('/cases/')) return
+    if (alternate) target.hash = current.hash
+    for (const name of alternate ? [...filters, 'x', 'from'] : filters) {
+      const value = current.searchParams.get(name)
+      if (value) target.searchParams.set(name, value)
+      else target.searchParams.delete(name)
+    }
+    if (link.href !== target.href) link.href = target.href
+  }
+  function refresh() {
+    const current = new URL(location.href)
+    document.querySelectorAll(selector).forEach(link => prepare(link, current))
+  }
+  function beforeFollow(event) {
+    const link = event.target.closest?.(selector)
+    if (link) prepare(link, new URL(location.href))
+  }
+  document.addEventListener('DOMContentLoaded', refresh)
+  window.addEventListener('hashchange', refresh)
+  window.addEventListener('ir:route', refresh)
+  for (const event of ['click', 'auxclick', 'contextmenu']) document.addEventListener(event, beforeFollow, true)
+})()
+</script>

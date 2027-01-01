@@ -5,4 +5,5 @@
   <meta property="og:title" content="{{ (page.title or config.site_name) | e }}">
   {% if page.canonical_url %}<meta property="og:url" content="{{ page.canonical_url }}">{% endif %}
   <meta property="og:description" content="{{ (page.meta.description if page.meta and page.meta.description else config.site_description) | e }}">
+  {% include "partials/reading-links.html" %}
 {% endblock %}
