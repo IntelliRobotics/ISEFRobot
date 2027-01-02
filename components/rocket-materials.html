@@ -1,0 +1,40 @@
+{% set p = projects | selectattr('id', 'equalto', 24172) | first %}
+{% set abstract = 'https://abstracts.societyforscience.org/Home/FullAbstract?projectId=' ~ p.id %}
+{% set study = p.story.landing %}
+<div class="ir-case-materials ir-rocket-materials">
+  <div class="ir-case-title" lang="en">{{ p.title }}</div>
+  <div class="ir-case-author"><strong>{{ p.by }}</strong> <span>Acton Boxborough Regional High School</span></div>
+  <div class="ir-case-awards"><span>{{ p.subject_zh if zh else p.category }}</span> <span><a href="{{ sources['2023-grand'] }}">{{ t('学科一等奖','First Award') }}</a> · <a href="{{ sources['2023-special'] }}">SAE International · Best Projects</a></span></div>
+  <div class="ir-case-actions">
+    {% for link in p.links if link.quick is defined %}
+      <a class="ir-action{% if loop.first %} main{% endif %}" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link[lang] }} <span aria-hidden="true">↗</span></a>
+    {% endfor %}
+    <a class="ir-action" href="{{ abstract }}" target="_blank" rel="noopener noreferrer">{{ t('ISEF 原文','ISEF abstract') }} <span aria-hidden="true">↗</span></a>
+  </div>
+  <p>{{ t('七个问题由本站编排。原文与图表选自 Timucin Erbas 的海报、报告和摘要，火星着陆区图由 NASA/JPL-Caltech 制作。点图放大，点图下出处看原件。','ISEFRobot grouped excerpts from Timucin Erbas’s poster, report and abstract under seven questions. The landing ellipse image is by NASA/JPL-Caltech. Select an image to enlarge it or the credit to see the source.') }}</p>
+</div>
+
+[abstract]: {{ abstract }}
+{% for link in p.links if link.quick is defined %}
+[{{ link.quick }}]: {{ link.url }}
+{% endfor %}
+[earlier]: https://cse.lab.imtlucca.it/~bemporad/publications/papers/ecc15-descent.pdf#page=3
+[splice]: https://www.nasa.gov/safe-and-precise-landing-integrated-capabilities-evolution-splice/
+[loop]: {{ study.code }}#L687-L708
+[selector]: {{ study.code }}#L423-L528
+[control]: {{ study.code }}#L599-L667
+[guide]: /ISEFRobot/downloads/{{ p.slug }}-{{ lang }}.pdf
+[csv]: /ISEFRobot/downloads/{{ p.slug }}-table19-{{ lang }}.csv
+[landing-pad]: {{ study.mobile }}#:~:text={{ 'a pre-built landing pad'|urlencode }}
+[criteria]: {{ study.mobile }}#:~:text={{ 'the following conditions'|urlencode }}
+[mpc-step]: {{ study.mobile }}#:~:text={{ 'only the first control step is actuated'|urlencode }}
+[window]: {{ study.mobile }}#:~:text={{ 'Four different sliding windows'|urlencode }}
+[sites]: {{ study.mobile }}#:~:text={{ 'A sample final output'|urlencode }}
+[mpc-tree]: {{ study.mobile }}#:~:text={{ 'Example creation of an actuation'|urlencode }}
+[tiles]: {{ study.mobile }}#:~:text={{ 'To validate the accuracy'|urlencode }}
+[descent]: {{ study.mobile }}#:~:text={{ 'The initial state of the rocket'|urlencode }}
+[correction]: {{ study.mobile }}#:~:text={{ 'trajectory correction of 50 meters'|urlencode }}
+[initial]: {{ study.mobile }}#:~:text={{ '58 Simulations'|urlencode }}
+[counts]: {{ study.mobile }}#:~:text={{ 'Table 19 Success rate'|urlencode }}
+[limit]: {{ study.mobile }}#:~:text={{ 'below 550 meters of required trajectory correction'|urlencode }}
+[training]: {{ study.mobile }}#:~:text={{ '11000 image snippets'|urlencode }}

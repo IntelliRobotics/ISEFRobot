@@ -93,4 +93,84 @@
       requestAnimationFrame(() => selected.scrollIntoView({block: 'start'}))
     }
   }
+
+  // Keep the source links and full-size image URLs usable without scripts.
+  const plates = Array.from(document.querySelectorAll('.ir-source-figure .ir-enlarge'))
+  if (plates.length && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
+    const viewer = document.createElement('dialog')
+    viewer.className = 'ir-photo'
+    viewer.setAttribute('aria-labelledby', 'ir-photo-name')
+    viewer.innerHTML = `
+      <div class="ir-photo-head">
+        <strong id="ir-photo-name" aria-live="polite"></strong>
+        <span data-count></span>
+        <button type="button" data-close autofocus aria-label="${t('关闭原图','Close image')}">×</button>
+      </div>
+      <div class="ir-photo-pan"><img alt=""></div>
+      <div class="ir-photo-foot">
+        <a target="_blank" rel="noopener noreferrer"></a>
+        <button type="button" data-zoom></button>
+        <button type="button" data-prev aria-label="${t('上一张','Previous image')}">←</button>
+        <button type="button" data-next aria-label="${t('下一张','Next image')}">→</button>
+      </div>`
+    document.body.append(viewer)
+    const find = sel => viewer.querySelector(sel)
+    const picture = find('img')
+    const pan = find('.ir-photo-pan')
+    const zoom = find('[data-zoom]')
+    const source = find('a')
+    let current = 0
+    function fit() {
+      picture.removeAttribute('style')
+      zoom.textContent = t('放大','Zoom')
+      zoom.setAttribute('aria-pressed', 'false')
+    }
+    function magnify() {
+      if (picture.hasAttribute('style')) return fit()
+      if (!picture.naturalWidth) return
+      const scale = 2 * Math.min(pan.clientWidth / picture.naturalWidth, pan.clientHeight / picture.naturalHeight)
+      picture.style.width = (picture.naturalWidth * scale) + 'px'
+      picture.style.height = (picture.naturalHeight * scale) + 'px'
+      zoom.textContent = t('还原','Fit')
+      zoom.setAttribute('aria-pressed', 'true')
+      pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2
+      pan.scrollTop = (pan.scrollHeight - pan.clientHeight) / 2
+    }
+    function showPlate(index) {
+      current = (index + plates.length) % plates.length
+      const plate = plates[current]
+      const caption = plate.closest('figure').querySelector('figcaption')
+      const link = caption.querySelector('a')
+      picture.alt = plate.querySelector('img').alt
+      picture.src = plate.href
+      source.textContent = link.textContent
+      source.href = link.href
+      find('#ir-photo-name').textContent = caption.querySelector('b').textContent
+      find('[data-count]').textContent = (current + 1) + ' / ' + plates.length
+      fit()
+      if (!viewer.open) viewer.showModal()
+    }
+    plates.forEach((plate, index) => {
+      plate.setAttribute('aria-haspopup', 'dialog')
+      plate.addEventListener('click', e => {
+        if (e.button || e.altKey || e.ctrlKey || e.shiftKey || e.metaKey) return
+        e.preventDefault()
+        showPlate(index)
+      })
+    })
+    zoom.addEventListener('click', magnify)
+    picture.addEventListener('click', magnify)
+    find('[data-close]').addEventListener('click', () => viewer.close())
+    find('[data-prev]').addEventListener('click', () => showPlate(current - 1))
+    find('[data-next]').addEventListener('click', () => showPlate(current + 1))
+    viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close() })
+    viewer.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        if (picture.hasAttribute('style')) return
+        e.preventDefault()
+        showPlate(current + (e.key === 'ArrowRight' ? 1 : -1))
+      }
+    })
+    window.addEventListener('resize', () => { if (viewer.open) fit() })
+  }
 })()

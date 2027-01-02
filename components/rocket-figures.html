@@ -1,0 +1,52 @@
+{% set p = projects | selectattr('id', 'equalto', 24172) | first %}
+{% set poster = (p.links | selectattr('quick','defined') | selectattr('quick','equalto','poster') | first).url %}
+{% set paper = p.story.landing.mobile ~ '#:~:text=' %}
+{% macro plate(file, w, h, label, alt, ref, href=poster) -%}
+  {% set url = '/ISEFRobot/assets/robo055/' ~ file %}
+  <figure class="ir-source-figure">
+    <a class="ir-enlarge" href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ t('放大原图','Enlarge original') }} · {{ label }}">
+      <img data-original src="{{ url }}" width="{{ w }}" height="{{ h }}" alt="{{ alt }}" decoding="async"{% if variant != 'context' %} loading="lazy"{% endif %}>
+      <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8" cy="8" r="5.8"/><path d="M12.4 12.4 18 18M5.5 8h5M8 5.5v5"/></svg></span>
+    </a>
+    <figcaption><b>{{ label }}</b> <a href="{{ href }}" target="_blank" rel="noopener noreferrer">{{ ref }} ↗</a></figcaption>
+  </figure>
+{%- endmacro %}
+<div class="ir-plates ir-plates-{{ variant }}" id="original-{{ variant }}">
+{% if variant == 'context' %}
+  {{ plate('mars-ellipses.jpg',1393,1200,t('各次火星任务的预计着陆区域','Predicted landing areas on Mars'),
+      t('毅力号的白色椭圆标为 7.7 × 6.6 千米，周围是其他任务的着陆椭圆。','The white Perseverance ellipse measures 7.7 by 6.6 km. Larger ellipses represent other missions.'),
+      'NASA/JPL-Caltech · PIA24377','https://science.nasa.gov/photojournal/mars-probe-landing-ellipses/') }}
+  {{ plate('figure-1.jpg',1174,658,t('下降途中反复观察地表','Repeated views during descent'),
+      t('蓝色轨迹标出三个时刻，视野随高度降低逐步缩小。','Three points on the blue descent path show the field of view shrinking as altitude decreases.'),
+      t('海报 §3.1 · 图 1','Poster §3.1 · Fig. 1')) }}
+{% elif variant == 'sites' %}
+  {{ plate('image-1.jpg',599,397,t('选点结果一','Site selection A'),
+      t('黄十字位于凹坑边缘，黄色目标方框在下方绿色候选区内。','The cross is near a crater. The selected yellow square sits in the green grid below.'),
+      t('海报 §3.1 · 图像 1','Poster §3.1 · Image 1')) }}
+  {{ plate('image-2.jpg',598,396,t('选点结果二','Site selection B'),
+      t('岩石被标为红点。黄色方框位于黄十字右下方绿色网格的边缘。','Rocks are marked in red. The selected square is on the edge of the green grid to the lower right of the cross.'),
+      t('海报 §3.1 · 图像 2','Poster §3.1 · Image 2')) }}
+{% elif variant == 'windows' %}
+  {{ plate('figure-2.png',2338,610,t('同一地形，四种观察窗口','Four window sizes over the same terrain'),
+      t('四种窗口的像素尺寸分别为 25 × 25、25 × 50、50 × 25、50 × 50。','The four windows measure 25 × 25, 25 × 50, 50 × 25 and 50 × 50 pixels.'),
+      t('海报 §3.1 · 图 2','Poster §3.1 · Fig. 2')) }}
+{% elif variant == 'tree' %}
+  {{ plate('figure-6.png',1912,901,t('控制器预测不同动作的后果','Predicted states after alternative actions'),
+      t('每个圆圈代表一种状态，向外的箭头表示不同控制动作及其预测结果。','Each circle is a state. Arrows show possible control actions and the states they lead to.'),
+      t('海报 §3.2 · 图 6','Poster §3.2 · Fig. 6')) }}
+{% elif variant == 'descent' %}
+  {{ plate('report-16-vz.png',397,278,t('状态 · 竖直速度','State · vertical velocity'),
+      t('同一次示例仿真中，红线显示竖直速度从约 −60 米/秒逐渐趋近零。','Red trace of vertical velocity rising from about −60 m/s toward zero in one example run.'),
+      t('报告第 25 页 · 图 16 节选','Report p. 25 · Fig. 16, detail'),paper ~ 'Rocket%20physical%20variables') }}
+  {{ plate('report-17-throttle.png',392,278,t('动作 · 主发动机油门','Action · main engine throttle'),
+      t('该次仿真的蓝线显示飞行期间油门指令如何随时间变化。','Blue trace of the engine throttle command over time in the same run.'),
+      t('报告第 25 页 · 图 17 节选','Report p. 25 · Fig. 17, detail'),paper ~ 'Engine%20and%20thruster%20control%20variables') }}
+{% elif variant == 'counts' %}
+  {{ plate('graph-2.png',1104,1036,t('修正距离与着陆成功率','Landing success by correction distance'),
+      t('前五组成功率为 100%，随后降到 80%、约 53%、40%、40% 和约 7%。','Success is 100% in the first five groups, then 80%, about 53%, 40%, 40% and about 7%.'),
+      t('海报 §5.2 · 统计图 2','Poster §5.2 · Graph 2')) }}
+  {{ plate('table-1.png',832,876,t('各距离组的成功次数','Successful trials in each distance group'),
+      t('按 100 米一组，每组 15 次，依次成功 15、15、15、15、15、12、8、6、6、1 次。','Each 100 m group lists 15 trials. Success counts are 15, 15, 15, 15, 15, 12, 8, 6, 6 and 1.'),
+      t('海报 §5.2 · 表 1','Poster §5.2 · Table 1')) }}
+{% endif %}
+</div>

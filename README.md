@@ -13,7 +13,9 @@ Independent educational resource by IntelliRobotics. The [Society for Science in
 | 内容 | 简体中文 | English |
 | --- | --- | --- |
 | 项目与作者资料 | [案例库](https://intellirobotics.github.io/ISEFRobot/cases/) | [Project library](https://intellirobotics.github.io/ISEFRobot/en/cases/) |
-| ETSD040 · 七个问题 | [案例解析](https://intellirobotics.github.io/ISEFRobot/analysis/2026-etsd040/) | [Case analysis](https://intellirobotics.github.io/ISEFRobot/en/analysis/2026-etsd040/) |
+| 七个问题 | [案例解析 · 对照阅读](https://intellirobotics.github.io/ISEFRobot/analysis/) | [Compare cases](https://intellirobotics.github.io/ISEFRobot/en/analysis/) |
+| 01 · ETSD040 | [自动驾驶](https://intellirobotics.github.io/ISEFRobot/analysis/2026-etsd040/) | [Autonomous driving](https://intellirobotics.github.io/ISEFRobot/en/analysis/2026-etsd040/) |
+| 02 · ROBO055 | [火箭自主着陆](https://intellirobotics.github.io/ISEFRobot/analysis/2023-robo055/) | [Rocket landing](https://intellirobotics.github.io/ISEFRobot/en/analysis/2023-robo055/) |
 | 2025–2026 | [获奖项目对照](https://intellirobotics.github.io/ISEFRobot/cases/awards/) | [Award comparison](https://intellirobotics.github.io/ISEFRobot/en/cases/awards/) |
 | 建模与实验 | [仿真指南](https://intellirobotics.github.io/ISEFRobot/guide/) | [Research guide](https://intellirobotics.github.io/ISEFRobot/en/guide/) |
 | 资格、审批、AI、展示 | [2027 参赛要求](https://intellirobotics.github.io/ISEFRobot/rules/) | [Competition rules](https://intellirobotics.github.io/ISEFRobot/en/rules/) |
@@ -52,7 +54,8 @@ python -m http.server 8000 --bind 127.0.0.1 --directory site
 
 - `docs/zh` and `docs/en` contain matching Markdown articles. Keep paths, explicit anchor IDs and primary sources aligned.
 - `data/projects.json` contains bilingual records. Match year, booth and official abstract. Keep category placement in `rank`, special-only recognition in `special` and both empty when no prize was found. Evidence labels summarize the reported evaluation, independent of awards.
-- For a seven-question case analysis, set `analysis` on the project, add matching Markdown pages under `docs/{zh,en}/analysis/` and list them in both Zensical navigation files. Keep the original words, source links and page numbers together. The ETSD040 pages share the original material links from `data/projects.json`.
+- For a seven-question case analysis, set `analysis` to the next reading order number on the project, add matching Markdown pages under `docs/{zh,en}/analysis/` and link each section from both analysis indexes. List each case in both Zensical navigation files. Keep the original words, source links and page numbers together. The ETSD040 pages share the original material links from `data/projects.json`.
+- `assets/robo055/` holds original images embedded in Timucin Erbas’s [ISEF poster](https://drive.google.com/file/d/1SIXpKnjW8AhbYm0DQfeC_DJ_McsEjdjv/view?usp=sharing) and [report](https://drive.google.com/file/d/1duhSpTk3BRFQ1FhBNsOgwMAA4MUfKMcx/view?usp=sharing) (p. 25, details of Figs. 16 and 17). The [landing ellipse graphic](https://science.nasa.gov/photojournal/mars-probe-landing-ellipses/) is by NASA/JPL-Caltech. The bilingual captions and credits are in `components/rocket-figures.html`.
 - `data/examples.json` adds records used only by the category table. Every project has a corresponding `data/stories/<year>-<booth>.json` file with a title, opening, design, findings, takeaway and two related project IDs. Use lowercase booth codes in filenames. Optional charts name the measurement, scale, values and provenance. Keep numerical claims and scope consistent across languages.
 - `scripts/stories.py` creates static article pages at `projects/<year>-<booth>/` and links search results directly to them. The build checks coverage across the library, category examples, search and language pairs.
 - `components/` contains shared article fragments and original technical illustrations. `assets/` and `overrides/` customize Zensical's modern theme. The arm widget illustrates ideal planar reach only.

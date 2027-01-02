@@ -271,6 +271,7 @@
     "by": "Timucin Erbas",
     "evidence": "sim",
     "rank": 1,
+    "analysis": 2,
     "zh": {
       "name": "火箭自主着陆 · 类火星仿真",
       "finding": "用地形图选择安全落点，再把目标逐步移远，研究控制器何时开始失手。附参赛海报、31 页报告与十组测试结果。",
@@ -440,7 +441,7 @@
     "by": "Shounak Ray Chaudhuri",
     "evidence": "hybrid",
     "rank": 2,
-    "analysis": true,
+    "analysis": 1,
     "links": [
       {
         "key": "slides",

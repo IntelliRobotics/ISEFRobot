@@ -21,7 +21,7 @@ Select a year and search by title in the [ISEF abstract database](https://abstra
 - **2024** · [Grand Awards](https://www.societyforscience.org/press-release/regeneron-isef-2024-full-awards/)
 - **2023** · [Grand Awards](https://www.societyforscience.org/press-release/regeneron-isef-full-awards-2023/)
 
-[ETSD040 analysis and original materials](analysis/2026-etsd040.md) · [How the library was assembled](cases/index.md#method) · [Requirements and guidance](rules/index.md)
+[Case analysis and original materials](analysis/index.md) · [How the library was assembled](cases/index.md#method) · [Requirements and guidance](rules/index.md)
 
 ## Downloads and printing { #downloads }
 

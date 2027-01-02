@@ -18,7 +18,11 @@ nav = [
     { "CEDA · 软件在环" = "cases/ceda.md" },
     { "机械结构优化" = "cases/structure.md" }
   ] },
-  { "案例解析" = "analysis/2026-etsd040.md" },
+  { "案例解析" = [
+    { "按问题对照" = "analysis/index.md" },
+    { "01 · 混合交通中的自动驾驶" = "analysis/2026-etsd040.md" },
+    { "02 · 火箭自主着陆" = "analysis/2023-robo055.md" }
+  ] },
   { "仿真指南" = [
     { "从问题到证据" = "guide/index.md" },
     { "模型与验证" = "guide/model.md" },

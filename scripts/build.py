@@ -26,6 +26,7 @@ COMPONENTS = Environment(loader=FileSystemLoader(ROOT / "components"),
                          trim_blocks=True, lstrip_blocks=True)
 SOURCES = {
     "2023-grand": "https://www.societyforscience.org/press-release/regeneron-isef-full-awards-2023/",
+    "2023-special": "https://www.societyforscience.org/press-release/regeneron-isef-2023-special-awards-winners/",
     "2024-grand": "https://www.societyforscience.org/press-release/regeneron-isef-2024-full-awards/",
     "2025-grand": "https://www.societyforscience.org/press-release/regeneron-isef-2025-full-awards/",
     "2025-special": "https://www.societyforscience.org/press-release/regeneron-isef-2025-special-awards-winners/",
@@ -46,9 +47,9 @@ def clean_build_folder(folder):
 def expand(md, lang, projects):
     def render(match):
         return COMPONENTS.get_template(match[1]+".html").render(
-            lang=lang, zh=lang == "zh", projects=projects, sources=SOURCES,
+            lang=lang, zh=lang == "zh", projects=projects, sources=SOURCES, variant=match[2],
             t=lambda cn, en: cn if lang == "zh" else en)
-    return re.sub(r"^<!-- include: ([a-z-]+) -->$", render, md, flags=re.MULTILINE)
+    return re.sub(r"^<!-- include: ([a-z-]+)(?: ([a-z-]+))? -->$", render, md, flags=re.MULTILINE)
 
 
 def compile_language(lang, projects, library):
@@ -57,7 +58,10 @@ def compile_language(lang, projects, library):
     dest = wd / "docs"
     shutil.copyfile(ROOT / CONFIGS[lang], wd / "zensical.toml")
     shutil.copytree(ROOT / "overrides", wd / "overrides")
-    shutil.copytree(ROOT / "assets", dest / "assets")
+    # Both languages link to one set of original figures at /ISEFRobot/assets/.
+    shared = [p["code"].lower() for p in projects if p.get("analysis")]
+    shutil.copytree(ROOT / "assets", dest / "assets",
+                    ignore=shutil.ignore_patterns(*shared) if lang == "en" else None)
     originals = ROOT / "docs" / lang
     for page in sorted(originals.rglob("*.md")):
         target = dest / page.relative_to(originals)
@@ -74,6 +78,8 @@ def main():
     projects = json.loads((ROOT / "data/projects.json").read_text("utf-8"))
     assert len({p["id"] for p in projects}) == len(projects)
     assert len({(p["year"], p["code"]) for p in projects}) == len(projects)
+    order = sorted(p["analysis"] for p in projects if "analysis" in p)
+    assert order == list(range(1, len(order) + 1)), "Expected consecutive case numbers"
     for p in projects:
         assert p["evidence"] in ("sim", "part", "hybrid", "method")
         assert p["rank"] in (None, 1, 2, 3, 4)

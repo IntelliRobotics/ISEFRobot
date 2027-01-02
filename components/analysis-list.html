@@ -1,0 +1,11 @@
+{% set root = '/ISEFRobot/' ~ ('' if zh else 'en/') ~ 'analysis/' %}
+<div class="ir-case-list">
+  {% for p in projects | selectattr('analysis','defined') | sort(attribute='analysis') %}
+  <a href="{{ root }}{{ p.slug }}/" class="ir-case-card" data-analysis="{{ p.id }}">
+    <span class="ir-case-meta"><span>{{ '%02d'|format(p.analysis) }}</span> ISEF {{ p.year }} · {{ p.code }}</span>
+    <b>{{ p[lang].name }}</b>
+    <span class="ir-case-question">{{ p.story[lang].headline }}</span>
+    <span class="ir-case-open">{{ p.by }} <strong>{{ t('读全文','Read case') }} →</strong></span>
+  </a>
+  {% endfor %}
+</div>

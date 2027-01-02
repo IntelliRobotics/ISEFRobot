@@ -15,6 +15,7 @@ class Page(HTMLParser):
         self.ids, self.links = set(), []
         self.locale = self.other = self.canonical = ""
         self.duplicates = set()
+        self.figures = []
         self.feed(content)
 
     def handle_starttag(self, tag, attrs):
@@ -23,6 +24,8 @@ class Page(HTMLParser):
             if a["id"] in self.ids:
                 self.duplicates.add(a["id"])
             self.ids.add(a["id"])
+        if tag == "img" and "data-original" in a:
+            self.figures.append((a["src"], a.get("alt", "")))
         if tag == "html":
             self.locale = a.get("lang", "")
         if tag == "link" and a.get("rel") == "canonical":
@@ -63,6 +66,10 @@ def verify(site: Path, projects, library):
         locations = {item['location'] for item in index['items']}
         assert all(f"projects/{p['slug']}/" in locations for p in library.values())
         prefix = "en/" if xml.parent.name == "en" else ""
+        directory = pages[prefix + "analysis/"]
+        home = pages[prefix]
+        if not any(urljoin(home.canonical, ref) == directory.canonical for ref in home.links):
+            errors.append(f"{prefix} missing analysis index link")
         for record in (p for p in projects if p.get("analysis")):
             route = f"analysis/{record['slug']}/"
             article = pages.get(prefix + route)
@@ -75,11 +82,20 @@ def verify(site: Path, projects, library):
             if not any(link.endswith(f"projectId={record['id']}") for link in article.links):
                 errors.append(f"{prefix}{route} missing original abstract")
             for link in record.get("links", []):
-                if link.get("key") and link["url"] not in article.links:
-                    errors.append(f"{prefix}{route} missing source {link['key']}")
-            home = pages[prefix]
+                source = link.get("key") or link.get("quick")
+                if source and link["url"] not in article.links:
+                    errors.append(f"{prefix}{route} missing source {source}")
+            targets = {urljoin(directory.canonical, ref) for ref in directory.links}
+            if not all(f"{article.canonical}#{step}" in targets for step in ANALYSIS_STEPS):
+                errors.append(f"{prefix} missing question links to {route}")
+            figure_dir = site / "assets" / record["code"].lower()
+            if figure_dir.is_dir():
+                expected = {PREFIX + file.relative_to(site).as_posix()
+                            for file in figure_dir.iterdir() if file.suffix in {".jpg", ".png"}}
+                if {src for src, _ in article.figures} != expected or any(not alt for _, alt in article.figures):
+                    errors.append(f"{prefix}{route} missing original figure or description")
             story = pages[f"{prefix}projects/{record['slug']}/"]
-            for origin in (home, story):
+            for origin in (directory, story):
                 if not any(urljoin(origin.canonical, ref) == article.canonical for ref in origin.links):
                     errors.append(f"{origin.canonical} missing link to {route}")
         for entry in ET.parse(xml).getroot():
@@ -95,6 +111,8 @@ def verify(site: Path, projects, library):
             def external(page):
                 return {ref for ref in page.links if ref.startswith("https://")
                         and not ref.startswith(root)}
+            if [src for src, _ in page.figures] != [src for src, _ in pages[other].figures]:
+                errors.append(f"{path} original figures disagree between languages")
             if external(page) != external(pages[other]):
                 errors.append(f"{path} external source links disagree between languages")
         if page.locale != lang or page.canonical != root + path:

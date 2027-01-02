@@ -18,7 +18,11 @@ nav = [
     { "CEDA · Software in the loop" = "cases/ceda.md" },
     { "Mechanical networks" = "cases/structure.md" }
   ] },
-  { "Case analysis" = "analysis/2026-etsd040.md" },
+  { "Case analysis" = [
+    { "Compare by question" = "analysis/index.md" },
+    { "01 · Autonomy in mixed traffic" = "analysis/2026-etsd040.md" },
+    { "02 · Precision rocket landing" = "analysis/2023-robo055.md" }
+  ] },
   { "Research guide" = [
     { "From a question to evidence" = "guide/index.md" },
     { "Model validation" = "guide/model.md" },

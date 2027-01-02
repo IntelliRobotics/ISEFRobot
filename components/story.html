@@ -16,12 +16,12 @@
       <h1 id="story">{% if zh and '，' in s.headline %}{% set parts = s.headline.split('，', 1) %}<span>{{ parts[0] }}，</span><span>{{ parts[1] }}</span>{% else %}{{ s.headline }}{% endif %}</h1>
       <div class="ir-byline">{{ t('参赛者','Finalists' if ' · ' in p.by else 'Finalist') }} <strong lang="en">{{ p.by }}</strong></div>
       <div class="ir-story-flags">{% if in_library %}<span>{{ labels[p.evidence] }}</span>{% endif %}<span>{{ prize }}</span></div>
-      {% if p.story.landing is defined %}
-        {% include 'landing.html' %}
-      {% else %}
       {% if p.analysis|default(false) %}
         <a class="ir-analysis-link" href="{{ root }}analysis/{{ p.slug }}/">{{ t('案例解析 · 对照七个问题读原始材料','Case analysis · Explore the original materials in seven questions') }} →</a>
       {% endif %}
+      {% if p.story.landing is defined %}
+        {% include 'landing.html' %}
+      {% else %}
       <p class="ir-lead">{{ s.opening }}</p>
       <h2 id="design">{{ s.design_heading }}</h2>
       {% for paragraph in s.design.split('\n\n') %}<p>{{ paragraph }}</p>{% endfor %}

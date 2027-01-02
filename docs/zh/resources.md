@@ -21,7 +21,7 @@
 - **2024** · [学科奖](https://www.societyforscience.org/press-release/regeneron-isef-2024-full-awards/)
 - **2023** · [学科奖](https://www.societyforscience.org/press-release/regeneron-isef-full-awards-2023/)
 
-[ETSD040 案例解析与原始材料](analysis/2026-etsd040.md) · [案例筛选与验证口径](cases/index.md#method) · [法规与研究建议的区别](rules/index.md)
+[案例解析与原始材料](analysis/index.md) · [案例筛选与验证口径](cases/index.md#method) · [法规与研究建议的区别](rules/index.md)
 
 ## 下载与打印 { #downloads }
 
