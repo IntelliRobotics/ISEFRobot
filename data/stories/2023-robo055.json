@@ -5,21 +5,117 @@
     23219
   ],
   "zh": {
-    "headline": "看见一片平地之后，着陆器还来得及飞过去吗？",
-    "opening": "火星表面的一块平地，可能就在原定落点附近，却隔着岩石或斜坡。越接近地面，摄像头越容易看清细节，可供转向的时间也越短。Timucin Erbas 把两个经常被分开讨论的问题接在一起，研究系统既能不能认出危险，又能不能及时改变落点。",
-    "design_heading": "让新的观察不断修正目标",
-    "design": "作者在自建的类火星物理仿真环境中，把卷积神经网络和模型预测控制器连接起来。前者定期更新合适落点的坐标，后者根据当前运动状态和剩余空间重新规划接下来的动作。\n\n模拟从不同初始姿态和下降速度开始。这样，识别系统即使找到了同一片平地，控制器面对的转向余量也可能完全不同。一次识别的对错不再是全部考题。",
-    "findings_heading": "识别准确率和可到达范围回答不同问题",
-    "findings": "作者报告，危险地形识别准确率超过 99.9%。在所测仿真条件下，控制器能安全降落到距原轨迹 550 米以内的目标。这两个结果分别描述感知与控制，不能把前一个数字直接写成整套系统的着陆成功率。\n\n项目获得 2023 年机器人与智能机器学科一等奖。它是以物理仿真评价核心任务的早期先例，摘要未列出展位上有哪些实物。",
-    "takeaway": "把同一批场景分别交给两个版本。一版直接获得正确目标，另一版使用自己识别的目标。比较失败位置和剩余时间，就有机会区分看错与来不及到达。"
+    "headline": "发现落点有岩石，还来得及改道吗？",
+    "opening": "假设一枚火箭正对准一块看似平坦的空地。中心没有石头，边缘却有一块岩石刚好能碰到支架。再远一点有片更大的空地，可火箭还来得及转过去、减速、站稳吗？Timucin Erbas 把这两个问题放进同一套仿真，分别检验选点和控制。",
+    "design_heading": "从一个会移动的点，到会重新选址的着陆器",
+    "design": "第一版火箭只是一个质量不变的点。它可以落在指定坐标上，却无法回答着陆时是否会倾倒。作者逐步加入转动、燃料消耗和视觉反馈。海报第 4 节把每一版的局限与下一版的改动排在一起。",
+    "findings_heading": "目标移远后，哪一组开始失手？",
+    "findings": "在类火星重力下，作者改变初始运动状态，先计算按原轨迹会落在哪里，再把目标沿随机方向移开。两点之间的水平距离叫作修正距离。最终落点离目标多远，才是落点误差。",
+    "takeaway": "用同一批场景做两次测试。第一轮直接告诉机器人正确的目标坐标，第二轮让它根据传感器输入自己选。并排展示一次成功和一次失败的回放，标出第一次选错目标或来不及转向的时刻。保存每次的随机种子、输入、目标和判定，别人才能复核分组结果。"
   },
   "en": {
-    "headline": "Once a lander spots clear terrain, can it still reach it?",
-    "opening": "A smooth patch on Mars may lie near the predicted landing point and still be separated from it by rocks or a slope. The closer a vehicle gets, the clearer the view and the less time remains to change course. Timucin Erbas connected the question of recognizing hazards to the question of reaching a safer destination.",
-    "design_heading": "Use new observations to revise the destination",
-    "design": "Erbas built a Mars-like physics simulator connecting a convolutional neural network to model predictive control. The network periodically updated the coordinates of a suitable site. The controller reconsidered the next movement in light of the vehicle’s state and the space left to maneuver.\n\nDifferent initial orientations and descent speeds changed the available margin. Even when the perception system selected the same patch, the controller could face a very different problem.",
-    "findings_heading": "Recognition accuracy and reachable distance measure different things",
-    "findings": "The author reports over 99.9% accuracy in identifying dangerous terrain. In the tested simulation, the controller achieved safe landings on targets within 550 metres of the original trajectory. The recognition score cannot serve as a landing success rate for the full system.\n\nThe project earned a 2023 First Award in Robotics and Intelligent Machines. It offers an earlier example of a core task evaluated in physics simulation. The abstract does not inventory the booth.",
-    "takeaway": "Run each scene twice. Give one version the correct target directly and let the other use its own perception. Comparing where and when each fails helps separate a detection mistake from a target that became unreachable."
+    "headline": "If the landing site is rocky, is there still time to divert?",
+    "opening": "A rocket is heading for a patch of level ground. The centre looks clear, but a rock at the edge could catch a landing leg. A larger clearing lies farther away. Can the rocket still reach it, slow down and land upright? Timucin Erbas connected site selection and control in one simulation and evaluated each part separately.",
+    "design_heading": "From a moving point to a lander that can change its mind",
+    "design": "The first model was a point with constant mass. It could reach the right coordinates without telling Erbas whether the vehicle would tip over. He added rotation, fuel use and visual feedback. Section 4 of his poster pairs the limitations of each model with the next design change.",
+    "findings_heading": "How far could the controller divert?",
+    "findings": "Under Mars-like gravity, Erbas varied the initial motion, estimated the original touchdown point and shifted the target in a random direction. The horizontal distance between those two points is the required correction. Landing error measures how far the actual touchdown is from the new target.",
+    "takeaway": "Replay the same scenarios twice. Give the robot the correct target coordinates on one run and let it choose a target from its sensors on the other. Compare a success with a failure and mark the first wrong choice or missed opportunity to turn. Save the random seed, inputs, target and outcome for every run so readers can check the grouped results."
+  },
+  "landing": {
+    "mobile": "https://docs.google.com/document/d/10PXwMtkVucg7nqsCalbo9HS48n9NyJ5ZeKpDTF6RsEk/mobilebasic",
+    "code": "https://github.com/Timucin-Erbas/Autonomous-Precision-Rocket-Landing-Algorithm/blob/a22ac26efe59e05c80629a744c7efb6ff64eebaa/MPC_and_CNN.py",
+    "acc": "https://acc2023.a2c2.org/wp-content/uploads/sites/66/2023/05/ACC23_BookOfAbstracts_PDF-V3.pdf#page=97",
+    "dataset": "https://www.kaggle.com/datasets/romainpessia/artificial-lunar-rocky-landscape-dataset",
+    "ceremony": "https://www.youtube.com/watch?v=t4LyfVbBHyo&t=6868s",
+    "judging": "https://www.societyforscience.org/isef/grand-award/criteria/",
+    "special_ceremony": "https://www.youtube.com/live/v2WvB7J5rMI",
+    "stages": [
+      {
+        "zh": [
+          "先看平移",
+          "用固定质量的质点验证位置变化，暂时无法表示倾斜。"
+        ],
+        "en": [
+          "Start with translation",
+          "A fixed-mass point can track position, but has no orientation."
+        ]
+      },
+      {
+        "zh": [
+          "加入转动和燃料消耗",
+          "姿态和质量开始变化，原来的直接求解方法难以应对。"
+        ],
+        "en": [
+          "Add rotation and fuel use",
+          "With orientation and mass changing, the original equations became difficult to solve directly."
+        ]
+      },
+      {
+        "zh": [
+          "比较未来动作",
+          "模型预测控制器（MPC）推演不同动作。起初能预见的时间太短，大幅调姿容易来不及。"
+        ],
+        "en": [
+          "Compare future actions",
+          "A model predictive controller (MPC) evaluated several moves. Initially it could not look far enough ahead to plan large attitude changes."
+        ]
+      },
+      {
+        "zh": [
+          "让预测看得更远",
+          "减少候选动作、并行评估方案，腾出计算时间。此时视觉仍只在下降中选一次落点。"
+        ],
+        "en": [
+          "Look farther ahead",
+          "Fewer candidate actions and parallel evaluation freed up time for longer predictions. Vision still picked a site just once."
+        ]
+      },
+      {
+        "zh": [
+          "允许中途换目标",
+          "卷积神经网络（CNN）每隔 20 秒重新评估地形。控制器要跟随更新后的目标。"
+        ],
+        "en": [
+          "Revisit the target",
+          "A convolutional neural network (CNN) reassessed terrain every 20 seconds of simulated time. The controller had to follow an updated target."
+        ]
+      },
+      {
+        "zh": [
+          "随高度调整取舍",
+          "让控制器随飞行阶段改变对位置、姿态和减速的重视程度，检查最后能否平稳接地。"
+        ],
+        "en": [
+          "Change priorities with altitude",
+          "As the vehicle descended, the controller changed how much it valued position, orientation and deceleration to achieve a soft landing."
+        ]
+      }
+    ],
+    "trials": 15,
+    "successes": [
+      15,
+      15,
+      15,
+      15,
+      15,
+      12,
+      8,
+      6,
+      6,
+      1
+    ],
+    "reported_percent": [
+      "100.00",
+      "100.00",
+      "100.00",
+      "100.00",
+      "100.00",
+      "80.00",
+      "53.34",
+      "40.00",
+      "40.00",
+      "6.67"
+    ]
   }
 }

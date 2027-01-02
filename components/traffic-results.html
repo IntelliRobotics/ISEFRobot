@@ -1,0 +1,9 @@
+{% set p = projects | selectattr('id', 'equalto', 28473) | first %}
+{% set slides = (p.links | selectattr('key', 'equalto', 'slides') | first).url %}
+<figure class="ir-results-chart ir-traffic-results" id="crash-rates">
+  <figcaption>{{ t('最终路径规划器的仿真碰撞率','Crash rate of the final path planner in simulation') }}</figcaption>
+  {% for seconds, rate in [(60, '11.4'), (120, '35.0'), (180, '76.2')] %}
+  <div class="ir-bar"><span>{{ seconds }} {{ t('秒','s') }}</span><div aria-hidden="true"><b style="width:{{ rate }}%"></b></div><strong>{{ rate }}%</strong></div>
+  {% endfor %}
+  <small><a href="{{ slides }}" target="_blank" rel="noopener noreferrer">{{ t('演示稿第 10 页 · 右栏','Slide 10 · right column') }} ↗</a> · {{ t('按作者的三组数值重绘。发生碰撞后规划程序停止。该页未列出试验次数。','Redrawn from three reported values. The planning code stops on collision. The slide gives no trial count.') }}</small>
+</figure>

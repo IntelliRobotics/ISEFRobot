@@ -1,6 +1,6 @@
 # 资料索引与下载
 
-核对日期为 2027 年 1 月 1 日。本站由 IntelliRobotics 独立整理，使用了 AI 辅助检索、撰写和翻译。官方英文原文和当地附属赛要求优先。
+规则核对日期为 2027 年 1 月 1 日，案例资料更新于 1 月 2 日。本站由 IntelliRobotics 独立整理，使用了 AI 辅助检索、撰写和翻译。官方英文原文和当地附属赛要求优先。
 
 ## 查规则 { #rules }
 
@@ -21,7 +21,7 @@
 - **2024** · [学科奖](https://www.societyforscience.org/press-release/regeneron-isef-2024-full-awards/)
 - **2023** · [学科奖](https://www.societyforscience.org/press-release/regeneron-isef-full-awards-2023/)
 
-[案例筛选与验证口径](cases/index.md#method) · [法规与研究建议的区别](rules/index.md)
+[ETSD040 案例解析与原始材料](analysis/2026-etsd040.md) · [案例筛选与验证口径](cases/index.md#method) · [法规与研究建议的区别](rules/index.md)
 
 ## 下载与打印 { #downloads }
 

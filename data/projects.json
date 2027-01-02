@@ -272,25 +272,68 @@
     "evidence": "sim",
     "rank": 1,
     "zh": {
-      "name": "自主精确着陆 · 类火星环境",
-      "finding": "作者自建物理环境，让算法选择平坦落点并控制着陆，改变初始姿态和下降速度进行评估。",
-      "interpretation": "把感知识别和最终落点分别评分。获奖的核心成果是自主控制算法。"
+      "name": "火箭自主着陆 · 类火星仿真",
+      "finding": "用地形图选择安全落点，再把目标逐步移远，研究控制器何时开始失手。附参赛海报、31 页报告与十组测试结果。",
+      "interpretation": "把危险地形识别与控制器着陆分开评分，另行检验全流程。"
     },
     "en": {
-      "name": "Precision landing in a Mars-like simulation",
-      "finding": "The student built a physics environment to test landing-site selection and control across varied initial orientations and descent speeds.",
-      "interpretation": "Measure perception and final landing performance separately. The research contribution was a control algorithm."
+      "name": "Precision rocket landing in a Mars-like simulation",
+      "finding": "How far can a lander divert to a safer spot? Explore the ISEF poster, 31-page report and ten groups of simulated landings.",
+      "interpretation": "Evaluate terrain classification and control separately, then test the complete system."
     },
     "links": [
       {
-        "zh": "作者论文",
-        "en": "Author paper",
+        "zh": "ISEF 原版海报",
+        "en": "ISEF poster",
+        "url": "https://drive.google.com/file/d/1SIXpKnjW8AhbYm0DQfeC_DJ_McsEjdjv/view?usp=sharing",
+        "quick": "poster"
+      },
+      {
+        "zh": "31 页报告",
+        "en": "31-page report",
+        "url": "https://drive.google.com/file/d/1duhSpTk3BRFQ1FhBNsOgwMAA4MUfKMcx/view?usp=sharing",
+        "quick": "report"
+      },
+      {
+        "zh": "代码与模型",
+        "en": "Code & model",
+        "url": "https://github.com/Timucin-Erbas/Autonomous-Precision-Rocket-Landing-Algorithm",
+        "quick": "code"
+      },
+      {
+        "zh": "SAE International 特别奖",
+        "en": "SAE International award",
+        "url": "https://www.societyforscience.org/press-release/regeneron-isef-2023-special-awards-winners/"
+      },
+      {
+        "zh": "作者作品集",
+        "en": "Author’s portfolio",
+        "url": "https://www.timucinerbas.com/#work"
+      },
+      {
+        "zh": "作者报告 · Google Docs",
+        "en": "Report · Google Docs",
         "url": "https://docs.google.com/document/d/10PXwMtkVucg7nqsCalbo9HS48n9NyJ5ZeKpDTF6RsEk/edit?usp=sharing"
       },
       {
-        "zh": "源代码",
-        "en": "Source code",
-        "url": "https://github.com/Timucin-Erbas/Autonomous-Precision-Rocket-Landing-Algorithm"
+        "zh": "2021 年选点图解",
+        "en": "Early illustrated explainer · 2021",
+        "url": "https://timucin1erbas.medium.com/landing-rockets-using-ai-f9ac26f3adfb"
+      },
+      {
+        "zh": "地区赛记录 · 2023",
+        "en": "Regional fair · 2023",
+        "url": "https://sites.google.com/site/regionivscifair/winners/2023-winners"
+      },
+      {
+        "zh": "STS 学者名单 · 2024",
+        "en": "STS Scholars · 2024",
+        "url": "https://www.societyforscience.org/regeneron-sts/2024-scholars/"
+      },
+      {
+        "zh": "决赛名录 · 第 59 页",
+        "en": "Finalist directory · p. 59",
+        "url": "https://sspcdn.blob.core.windows.net/files/Documents/SEP/ISEF/2023/Finalist-Directory.pdf#page=59"
       }
     ]
   },
@@ -397,6 +440,39 @@
     "by": "Shounak Ray Chaudhuri",
     "evidence": "hybrid",
     "rank": 2,
+    "analysis": true,
+    "links": [
+      {
+        "key": "slides",
+        "url": "https://isef.net/project/etsd040-novel-autonomous-vehicle-systems-for-new-markets?postID=1267399",
+        "zh": "演示稿 · 12 页",
+        "en": "Slides · 12 pages"
+      },
+      {
+        "key": "video",
+        "url": "https://isef.net/project/etsd040-novel-autonomous-vehicle-systems-for-new-markets?postID=1267402",
+        "zh": "项目视频",
+        "en": "Project video"
+      },
+      {
+        "key": "quad",
+        "url": "https://isef.net/project/etsd040-novel-autonomous-vehicle-systems-for-new-markets?postID=1267404",
+        "zh": "四象限摘要图",
+        "en": "Quad chart"
+      },
+      {
+        "key": "incose",
+        "url": "https://www.incosefoundation.org/systems-engineering-awards",
+        "zh": "INCOSE 获奖记录",
+        "en": "INCOSE award record"
+      },
+      {
+        "key": "prior",
+        "url": "https://c9945d8d-9998-4be0-94ae-9101b62e73ea.usrfiles.com/ugd/c9945d_ad2136f306384dd3bc31db3f8c03e2ab.pdf#page=14",
+        "zh": "作者 2024 年参赛摘要 · 第 14 页",
+        "en": "Earlier project · 2024 abstract, p. 14"
+      }
+    ],
     "zh": {
       "name": "非规则交通中的自动驾驶",
       "finding": "用 BeamNG.tech 生成合成交通数据，同时采集真实道路数据并在小车上检验从感知到转向的过程。",

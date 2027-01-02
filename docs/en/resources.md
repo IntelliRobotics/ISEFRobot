@@ -1,6 +1,6 @@
 # Resources and downloads
 
-Reviewed January 1, 2027. This independent IntelliRobotics guide used AI assistance for research, writing and translation. The original rules and applicable affiliated fair requirements take precedence.
+Rules reviewed January 1, 2027. Project materials updated January 2, 2027. This independent IntelliRobotics guide used AI assistance for research, writing and translation. The original rules and applicable affiliated fair requirements take precedence.
 
 ## Official references { #rules }
 
@@ -21,7 +21,7 @@ Select a year and search by title in the [ISEF abstract database](https://abstra
 - **2024** · [Grand Awards](https://www.societyforscience.org/press-release/regeneron-isef-2024-full-awards/)
 - **2023** · [Grand Awards](https://www.societyforscience.org/press-release/regeneron-isef-full-awards-2023/)
 
-[How the library was assembled](cases/index.md#method) · [Requirements and guidance](rules/index.md)
+[ETSD040 analysis and original materials](analysis/2026-etsd040.md) · [How the library was assembled](cases/index.md#method) · [Requirements and guidance](rules/index.md)
 
 ## Downloads and printing { #downloads }
 

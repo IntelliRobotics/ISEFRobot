@@ -16,11 +16,18 @@
       <h1 id="story">{% if zh and '，' in s.headline %}{% set parts = s.headline.split('，', 1) %}<span>{{ parts[0] }}，</span><span>{{ parts[1] }}</span>{% else %}{{ s.headline }}{% endif %}</h1>
       <div class="ir-byline">{{ t('参赛者','Finalists' if ' · ' in p.by else 'Finalist') }} <strong lang="en">{{ p.by }}</strong></div>
       <div class="ir-story-flags">{% if in_library %}<span>{{ labels[p.evidence] }}</span>{% endif %}<span>{{ prize }}</span></div>
+      {% if p.story.landing is defined %}
+        {% include 'landing.html' %}
+      {% else %}
+      {% if p.analysis|default(false) %}
+        <a class="ir-analysis-link" href="{{ root }}analysis/{{ p.slug }}/">{{ t('案例解析 · 对照七个问题读原始材料','Case analysis · Explore the original materials in seven questions') }} →</a>
+      {% endif %}
       <p class="ir-lead">{{ s.opening }}</p>
       <h2 id="design">{{ s.design_heading }}</h2>
       {% for paragraph in s.design.split('\n\n') %}<p>{{ paragraph }}</p>{% endfor %}
       <h2 id="findings">{{ s.findings_heading }}</h2>
       {% for paragraph in s.findings.split('\n\n') %}<p>{{ paragraph }}</p>{% endfor %}
+      {% endif %}
       {% if p.article is defined and p.article == 'ceda' %}{% include 'results.html' %}{% endif %}
       {% if p.story.chart is defined %}
         {% set chart = p.story.chart %}
@@ -44,7 +51,7 @@
         <a class="ir-sourcelink" data-abstract href="https://abstracts.societyforscience.org/Home/FullAbstract?projectId={{ p.id }}">{{ t('ISEF 官方摘要','ISEF abstract') }} ↗</a>
         {% if p.rank or p.special is not defined %}<a class="ir-sourcelink" href="{{ sources[p.year|string ~ '-grand'] }}">{{ p.year }} {{ t('学科奖名单','Grand Awards') }} ↗</a>{% endif %}
         {% if not p.rank %}<a class="ir-sourcelink" href="{{ sources[p.year|string ~ '-special'] }}">{{ p.year }} {{ t('专项奖名单','Special Awards') }} ↗</a>{% endif %}
-        {% for link in p.links|default([]) %}<a class="ir-sourcelink" href="{{ link.url }}">{{ link[lang] }} ↗</a>{% endfor %}
+        {% for link in p.links|default([]) if not link.quick|default(false) %}<a class="ir-sourcelink" href="{{ link.url }}">{{ link[lang] }} ↗</a>{% endfor %}
         <p class="ir-source-note">{{ t('本站依据公开资料撰写。实验结果由参赛者报告，延伸建议由本站提出。','An independent account based on public sources. Results are author-reported. Suggestions are our own.') }}</p>
       </div>
     </div>

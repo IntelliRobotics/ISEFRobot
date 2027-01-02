@@ -1,0 +1,120 @@
+{% set study = p.story.landing %}
+{% set poster = (p.links | selectattr('quick', 'defined') | selectattr('quick', 'eq', 'poster') | first).url %}
+{% set guide = '/ISEFRobot/downloads/' ~ p.slug %}
+{% macro paper(fragment, label) -%}
+<a href="{{ study.mobile }}#:~:text={{ fragment|urlencode }}" target="_blank" rel="noopener noreferrer">{{ label }} ↗</a>
+{%- endmacro %}
+<div class="ir-landing-actions" id="materials">
+  {% for link in p.links if link.quick is defined %}
+    <a class="ir-action{% if loop.first %} main{% endif %}" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link[lang] }} <span aria-hidden="true">↗</span></a>
+  {% endfor %}
+</div>
+<p class="ir-lead">{{ s.opening }}</p>
+<figure class="ir-site-choice">
+  <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="terrain-title terrain-desc" width="550" height="212" viewBox="0 0 550 212">
+    <title id="terrain-title">{{ t('原预计落点与最近的安全候选点','Predicted touchdown and the nearest safe candidate') }}</title>
+    <desc id="terrain-desc">{{ t('原预计落点靠近危险地形。虚线表示换到右侧候选点需要修正的水平距离。','The predicted landing point is near several hazards. The dashed line is the horizontal distance to a new site on the right.') }}</desc>
+    <defs>
+      <pattern id="terrain-grid" width="26" height="26" patternUnits="userSpaceOnUse">
+        <path fill="none" d="M26 0H0V26" stroke="#8babb3" opacity=".14"/>
+      </pattern>
+      <pattern id="safe-cells" width="27" height="24" patternUnits="userSpaceOnUse">
+        <rect x="2" y="2" width="22" height="19" fill="#74dbc2" stroke="#72e3c5" fill-opacity=".16"/>
+      </pattern>
+    </defs>
+    <rect width="550" height="212" fill="#122f40"/>
+    <rect width="550" height="212" fill="url(#terrain-grid)"/>
+    <g fill="none" stroke="#506d78" stroke-width="1.2" opacity=".66">
+      <path d="M0 59 Q73 36 135 73T271 46T384 0 M0 75 Q58 51 127 86T277 58T397 0 M0 88 Q45 68 123 101T295 68T419 0 M0 171 Q99 134 155 182T267 175T370 215 M0 192 Q81 153 146 200T280 195T359 220 M443 -10 Q451 44 484 59T508 143T602 179 M428 -10 Q435 51 466 62T493 150T603 192 M475 -10 Q510 37 530 50T541 103T603 140"/>
+    </g>
+    <path fill="url(#safe-cells)" d="M378 48H513V144H486V168H351V144H324V96H351V72H378Z"/>
+    <g fill="#ff9660">
+      {% for x,y,r in [(41,140,4),(62,124,5),(73,137,3),(109,140,4),(79,108,4),(127,150,3),(131,89,5),(150,75,4),(184,119,5),(210,102,3),(221,120,4),(176,89,3),(224,137,3),(253,129,4),(268,69,4),(290,58,3),(67,50,4),(46,65,4),(142,116,4)] %}
+        <circle cx="{{ x }}" cy="{{ y }}" r="{{ r }}"/>
+      {% endfor %}
+    </g>
+    <circle cx="194" cy="108" r="38" fill="#fa8e56" fill-opacity=".09" stroke="#fc9167" stroke-dasharray="4 4"/>
+    <path stroke="#fff" stroke-width="2.3" d="M181 108h26M194 95v26"/>
+    <path stroke="#f8e69f" stroke-width="1.8" d="M210 108h116" stroke-dasharray="5 4"/>
+    <rect x="326" y="98" width="22" height="19" stroke="#ffdd72" stroke-width="3" fill="#ffc23c" fill-opacity=".28"/>
+    <path d="M186 67L154 39H100M333 123L290 171H208" stroke="#c1d2d7" stroke-width="1.2" fill="none"/>
+    <g font-size="16" font-weight="600" fill="white" text-anchor="middle">
+      <text x="124" y="31">{{ t('原预计落点','Original site') }}</text>
+      <text x="241" y="194" fill="#ffe593">{{ t('最近的安全候选点','Closest safe site') }}</text>
+      <text x="271" y="96" font-size="14" fill="#ffe593">{{ t('修正距离','Correction') }}</text>
+      <text x="434" y="34" fill="#9cf2da">{{ t('候选区域','Candidates') }}</text>
+      <text x="63" y="181" fill="#ffac82">{{ t('危险地形','Hazards') }}</text>
+    </g>
+  </svg>
+  <figcaption>{{ t('本站示意图，虚线连接两个地面坐标。对照作者的','Illustration by ISEFRobot. The line connects two ground positions. See the author’s') }} {{ paper('Figure 11',t('选点图 · 第 14 页','site selection, p. 14')) }}</figcaption>
+</figure>
+<h2 id="design">{{ s.design_heading }}</h2>
+<p>{{ s.design }}</p>
+<ol class="ir-iterations">
+  {% for stage in study.stages %}
+    <li><strong>{{ stage[lang][0] }}</strong> {{ stage[lang][1] }}</li>
+  {% endfor %}
+</ol>
+<p class="ir-study-note"><a href="{{ poster }}">{{ t('海报第 4 节','Poster, §4') }} ↗</a> · {{ t('按作者的阶段编号整理。最后两步的标注年份早于前四步，因此未据此推定日期。','The sequence follows the poster’s numbering. Its last two dates precede the first four, so the sequence is shown without dates.') }}</p>
+<h2 id="findings">{{ s.findings_heading }}</h2>
+<p>{{ s.findings }}</p>
+<figure class="ir-landing-plot" id="results">
+  <figcaption>{{ t('控制器在不同修正距离下的表现','Controller outcomes by required correction') }}</figcaption>
+  <div class="ir-measure" role="radiogroup" aria-label="{{ t('切换统计指标','Choose an outcome') }}">
+    <label><input type="radio" name="landing-outcome" value="success" checked><span>{{ t('成功','Successes') }}</span></label>
+    <label><input type="radio" name="landing-outcome" value="failure"><span>{{ t('失败','Failures') }}</span></label>
+  </div>
+  {% for metric in ['success','failure'] %}
+  {% set hit = metric == 'success' %}
+  <div class="ir-grouped" data-outcome="{{ metric }}" role="table" aria-label="{{ t('成功次数和成功率','Successful landings') if hit else t('失败次数和失败率','Failed landings') }}">
+    <div class="ir-group-row" role="row">
+      <span role="columnheader">{{ t('距离 (米)','Range (m)') }}</span>
+      <span role="columnheader">{{ t('成功数 / 总数','Landed / total') if hit else t('失败数 / 总数','Failed / total') }}</span>
+      <span role="columnheader">{{ t('成功率','Success') if hit else t('失败率','Failure') }}</span>
+    </div>
+    {% for count in study.successes %}
+      {% set n = count if hit else study.trials - count %}
+      {% set percent = n / study.trials * 100 %}
+      <div class="ir-group-row" role="row">
+        <span role="rowheader">{{ loop.index0 * 100 }}–{{ loop.index * 100 }}</span>
+        <span role="cell"><i aria-hidden="true"><b style="width:{{ '%.4f'|format(percent) }}%"></b></i>{{ n }}/{{ study.trials }}</span>
+        <strong role="cell">{{ '%.1f'|format(percent) }}%</strong>
+      </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+  <div class="ir-plot-source">
+    {{ paper('Table 19', t('报告第 27 页 · 表 19','Table 19 · p. 27')) }}
+    <a download href="{{ guide }}-table19-{{ lang }}.csv">{{ t('下载分组数据','Download counts') }} · CSV ↓</a>
+  </div>
+  <small>{{ t('按表中计数重算至一位小数。CSV 同时保留作者列出的百分比。','Recalculated from the listed counts to one decimal place. The CSV also preserves the reported percentages.') }}</small>
+</figure>
+<p>{{ t('前五组各有 15 次成功。500–600 米组降到 12/15，下一组为 8/15。报告结论称低于 550 米时全部成功。表格没有列出这三次失败分别发生在哪个距离，无法只凭分组结果确认 550 米的精确分界。','All 15 attempts succeeded in each of the first five groups. Successes fell to 12/15 at 500–600 m and 8/15 at 600–700 m. The author reports perfect success below 550 m. The table omits the exact distances of the three failures in the 500–600 m group, so it cannot independently establish that boundary.') }}</p>
+<div class="ir-count-note">
+  <strong>{{ t('实验次数有两种记录','Two different run counts') }}</strong>
+  {{ t('报告第 26 页写了 58 次。第 27 页表 19 的十组各列 15 次，分母合计 150。未找到逐次记录，无法确认两处是否统计了同一批实验。','Page 26 says 58 simulations. The ten rows on page 27 list 15 attempts each, adding up to 150. No trial log was found to establish whether they cover the same runs.') }}
+</div>
+<h2 id="evidence">{{ t('99.9% 衡量的是什么？','What does 99.9% measure?') }}</h2>
+<p>{{ t('第 23 页列出的图块测试中，模型认出了 1,000 个危险图块中的 976 个，也认出了 1,000 个安全图块中的 840 个。作者假设四种大小的观察窗口彼此独立地犯错，据此推算多次检查后的漏检概率。不同窗口看到的地形会重叠，这个假设仍需实测。','On page 23 the network classified 976 of 1,000 hazardous patches and 840 of 1,000 safe patches correctly. Erbas estimated the risk of missing a hazard by assuming that four window sizes make independent errors. The windows can show overlapping terrain, so that assumption needs testing.') }}</p>
+<p>{{ t('摘要中超过 99.9% 的数字描述危险地形识别。控制测试则先指定目标，再观察能否到达。要知道机器人从看图选址到平稳落地的成功率，还需要逐次记录完整流程。','The abstract’s figure above 99.9% concerns hazard detection. In the grouped control tests the target was assigned. Measuring end-to-end success would require tracking complete runs from image to touchdown.') }}</p>
+<h2 id="reading">{{ t('带着问题读原报告','A reading guide to the report') }}</h2>
+<div class="ir-study-links">
+  {% for fragment, ref, topic in [
+    ('the following conditions', t('第 11 页 · 式 6–13','p. 11 · Eqs. 6–13'), t('怎样才算落稳？对照位置、速度、姿态与角速度。','What counts as a safe landing? Check position, velocity, attitude and angular rates.')),
+    ('Figure 11', t('第 14 页 · 图 11','p. 14 · Fig. 11'), t('红点和绿框标出风险与候选区，黄十字与黄框分别标出原落点和新目标。','Compare the original crosshair and the selected square with the hazards and candidate sites.')),
+    ('To validate the accuracy', t('第 23 页 · 第 5.1 节','p. 23 · §5.1'), t('核对危险地形漏检。第 22 和 23 页分别写了 1,000 和 2,000 个验证图块。','Check missed hazards. Pages 22 and 23 differ on the validation set size, listing 1,000 and 2,000 patches.')),
+    ('Figure 16', t('第 25 页 · 图 16–17','p. 25 · Figs. 16–17'), t('对照红色飞行状态与蓝色控制动作，追踪一次下降中的变化。','Compare red state curves with blue control inputs over one descent.')),
+    ('Table 19', t('第 27 页 · 表 19','p. 27 · Table 19'), t('看十组的成功次数，再回到第 26 页核对测试条件。','Read the ten groups, then check the starting conditions on page 26.'))
+  ] %}
+    <div>{{ paper(fragment,ref) }}<span>{{ topic }}</span></div>
+  {% endfor %}
+</div>
+<p class="ir-study-note">{{ t('若浏览器没有定位到图表，可按上述页码查看作者 PDF。','If your browser opens at the beginning, use the page numbers in the author’s PDF.') }} <a href="{{ guide }}-{{ lang }}.pdf">{{ t('下载四页中文导读','Download the four-page English guide') }} ↓</a></p>
+<h2 id="code">{{ t('代码能复核到哪一步？','What can the code verify?') }}</h2>
+<p>{{ t('先读','Start with the') }} <a href="{{ study.code }}#L669-L722">{{ t('仿真主循环','simulation loop') }} ↗</a>{{ t('，再看',' and compare the') }} <a href="{{ study.code }}#L423-L528">{{ t('图像选点','site selector') }} ↗</a>{{ t('和',' with the') }} <a href="{{ study.code }}#L599-L667">{{ t('预测控制器','controller') }} ↗</a>{{ t('。仓库中有训练好的模型，但','. The repository includes trained weights. Its ') }}<a href="{{ study.code }}#L323">{{ t('加载路径','model path') }} ↗</a>{{ t('仍指向作者的云盘。示例使用的两张地形图',' still points to the author’s Drive. The two sample images') }} <code>render0003.png</code> {{ t('和','and') }} <code>render0025.png</code> {{ t('未随仓库提供。本站核查了代码和文件清单，未运行该程序。','are missing from the repository. We reviewed the code and file list without running the simulation.') }}</p>
+<div class="ir-study-links">
+  <div><a href="{{ study.dataset }}">{{ t('月面数据集线索','Possible dataset') }} ↗</a><span>{{ t('9,766 张图和岩石坐标与第 22 页的描述吻合。作者未明确指向此数据集。','The 9,766 images and rock annotations fit page 22. The author does not identify this dataset by name.') }}</span></div>
+  <div><a href="{{ study.acc }}">{{ t('ACC 摘要 · 第 97 页','ACC 2023 · p. 97') }} ↗</a><span>{{ t('同作者的会议摘要以 30–60 米/秒的初始下降速度报告 250 米修正距离。ISEF 摘要为 250–270 米/秒和 550 米，不能直接比较增幅。','The conference abstract reports a 250 m correction at 30–60 m/s initial descent speed. The ISEF abstract reports 550 m at 250–270 m/s. The conditions differ.') }}</span></div>
+  <div><a href="{{ study.ceremony }}">{{ t('学科一等奖颁奖礼','First Awards') }} ↗</a><span>{{ t('链接定位到一等奖章节。另有','This links to the awards chapter. There is also a') }} <a href="{{ study.special_ceremony }}">{{ t('特别奖录像','special awards recording') }}</a>{{ t('。未找到可核实的本项目答辩或完整仿真录像。','. No verified project interview or full simulation video was located.') }}</span></div>
+</div>
+<p>{{ t('这个案例展示了如何用物理仿真检验核心任务。现有材料无法确认展位上是否另有实物。准备自己的模型和多条件实验时，可对照','This project shows how the core task was evaluated in simulation. The public record does not establish what hardware was at the booth. For guidance on models and testing across conditions, see the') }} <a href="{{ study.judging }}">{{ t('ISEF 工程项目评审标准','ISEF engineering criteria') }} ↗</a>{{ t('。','.') }}</p>

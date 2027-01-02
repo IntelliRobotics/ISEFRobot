@@ -15,7 +15,7 @@ from xml.etree import ElementTree as ET
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from verify import verify
-from stories import index_articles, read_library, write_articles
+from stories import index_articles, read_library, write_articles, write_landing_counts
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "site" / "ISEFRobot"
@@ -85,6 +85,7 @@ def main():
     public = {lang: compile_language(lang, projects, library) for lang in CONFIGS}
     clean_build_folder(DEST)
     shutil.copytree(ROOT / "downloads", DEST / "downloads")
+    write_landing_counts(DEST / "downloads", projects)
     revisions = {file.name: sha256(file.read_bytes()).hexdigest()[:10]
                  for file in (ROOT / "assets").glob("robot.*")}
     for lang, compiled in public.items():

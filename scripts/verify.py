@@ -6,6 +6,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
 PREFIX = "/ISEFRobot/"
+ANALYSIS_STEPS = ("problem", "importance", "gap", "idea", "implementation", "experiment", "takeaway")
 
 
 class Page(HTMLParser):
@@ -61,6 +62,26 @@ def verify(site: Path, projects, library):
         index = json.loads((xml.parent / 'search.json').read_text('utf-8'))
         locations = {item['location'] for item in index['items']}
         assert all(f"projects/{p['slug']}/" in locations for p in library.values())
+        prefix = "en/" if xml.parent.name == "en" else ""
+        for record in (p for p in projects if p.get("analysis")):
+            route = f"analysis/{record['slug']}/"
+            article = pages.get(prefix + route)
+            if not article:
+                errors.append(f"{prefix}{route} missing analysis")
+                continue
+            if not all(step in article.ids and f"{route}#{step}" in locations
+                       for step in ANALYSIS_STEPS):
+                errors.append(f"{prefix}{route} missing section or search entry")
+            if not any(link.endswith(f"projectId={record['id']}") for link in article.links):
+                errors.append(f"{prefix}{route} missing original abstract")
+            for link in record.get("links", []):
+                if link.get("key") and link["url"] not in article.links:
+                    errors.append(f"{prefix}{route} missing source {link['key']}")
+            home = pages[prefix]
+            story = pages[f"{prefix}projects/{record['slug']}/"]
+            for origin in (home, story):
+                if not any(urljoin(origin.canonical, ref) == article.canonical for ref in origin.links):
+                    errors.append(f"{origin.canonical} missing link to {route}")
         for entry in ET.parse(xml).getroot():
             pairs[entry.findtext("{*}loc")] = {v.get('hreflang'): v.get('href')
                                               for v in entry.findall('{*}link')}

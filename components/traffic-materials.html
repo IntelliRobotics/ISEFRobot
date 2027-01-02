@@ -1,0 +1,20 @@
+{% set p = projects | selectattr('id', 'equalto', 28473) | first %}
+{% set abstract = 'https://abstracts.societyforscience.org/Home/FullAbstract?projectId=' ~ p.id %}
+<div class="ir-case-materials">
+  <div class="ir-case-title" lang="en">{{ p.title }}</div>
+  <div class="ir-case-author"><strong>{{ p.by }}</strong> <span>Francis Parker School</span></div>
+  <div class="ir-case-awards"><span>{{ p.subject_zh if zh else p.category }}</span> <span><a href="{{ sources['2026-grand'] }}">{{ t('学科二等奖','Second Award') }}</a> · <a href="{{ sources['2026-special'] }}">{{ t('INCOSE 荣誉提名','INCOSE Honorable Mention') }}</a></span></div>
+  <div class="ir-case-actions">
+    {% for link in p.links if link.key in ['slides', 'video', 'quad'] %}
+      <a class="ir-action{% if loop.first %} main{% endif %}" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link[lang] }} <span aria-hidden="true">↗</span></a>
+    {% endfor %}
+    <a class="ir-action" href="{{ abstract }}" target="_blank" rel="noopener noreferrer">{{ t('ISEF 原文','ISEF abstract') }} <span aria-hidden="true">↗</span></a>
+  </div>
+  <p>{{ t('七个问题由本站编排，引号内为作者原文。页码链接打开演示稿，请翻至标注页查看原图。','ISEFRobot grouped the author’s words and results into seven questions. Open the slides and turn to the cited page for each figure.') }}</p>
+</div>
+
+[abstract]: {{ abstract }}
+[exhibit]: https://isef.net/project/etsd040-novel-autonomous-vehicle-systems-for-new-markets
+{% for link in p.links %}
+[{{ link.key }}]: {{ link.url }}
+{% endfor %}

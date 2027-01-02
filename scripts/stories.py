@@ -1,4 +1,5 @@
 """Read bilingual project stories and build standalone, searchable articles."""
+import csv
 from html import escape
 import json
 from pathlib import Path
@@ -75,10 +76,47 @@ def write_articles(dest, lang, library, template, sources):
         (pages / (p["slug"] + ".md")).write_text("\n".join(meta) + "\n" + body + "\n", "utf-8")
 
 
+def write_landing_counts(dest, projects):
+    """Keep both downloads and the landing chart on the same Table 19 counts."""
+    for project in projects:
+        data = project["story"].get("landing")
+        if not data:
+            continue
+        total, counts = data["trials"], data["successes"]
+        if total <= 0 or len(counts) != 10 or not all(0 <= n <= total for n in counts):
+            raise ValueError(f"Invalid landing counts for {project['slug']}")
+        reported = data["reported_percent"]
+        report = next(link["url"] for link in project["links"] if link.get("quick") == "report")
+        for lang, header in [
+            ("zh", ["修正距离分组（米）", "成功次数", "表中测试次数", "推算失败次数",
+                    "表列成功率", "按计数重算成功率", "报告第 27 页表 19", "说明"]),
+            ("en", ["Correction (m)", "Successful", "Trials listed", "Failures by subtraction",
+                    "Reported rate", "Recalculated rate", "Report p. 27, Table 19", "Note"]),
+        ]:
+            note = ("分组汇总。第 26 页写 58 次，表中分母合计为 150。未提供逐次记录。" if lang == "zh" else
+                    "Grouped counts only. Page 26 says 58 runs. The table denominators sum to 150. No per-run records.")
+            path = dest / f"{project['slug']}-table19-{lang}.csv"
+            with path.open("w", newline="", encoding="utf-8-sig") as out:
+                writer = csv.writer(out)
+                writer.writerow(header)
+                for i, (success, value) in enumerate(zip(counts, reported, strict=True)):
+                    if abs(float(value) - success / total * 100) > 0.01:
+                        raise ValueError(f"Check the reported percentage in landing row {i + 1}")
+                    writer.writerow([f"{i * 100}–{(i + 1) * 100}", success, total, total - success,
+                                     value + "%", f"{success / total:.2%}", report, note])
+
+
 def index_articles(path, lang, library):
     """Expose one full result per project even when a search engine skips raw HTML."""
     data = read_json(path)
     entries = [e for e in data["items"] if not e["location"].startswith("projects/")]
+    # Zensical uses the short navigation label as the search result title.
+    analyses = {f"analysis/{p['slug']}/": p for p in library.values() if p.get("analysis")}
+    for item in entries:
+        project = analyses.get(item["location"])
+        if project:
+            item["title"] = f"{project['code']} · {project[lang]['name']}"
+            item["text"] = escape(f"{project['by']} · {project['title']}")
     anchor = next(i for i, e in enumerate(entries) if e["location"] == "cases/")
     overview = entries[anchor]
     overview["text"] = overview["text"].partition("</p>")[0] + "</p>"
@@ -88,6 +126,9 @@ def index_articles(path, lang, library):
         name = p.get(lang, {}).get("name", "")
         text = " ".join([str(p["year"]), name, p["by"], p["title"], p["category"],
                          p["subject_zh"], *(story[k] for k in FIELDS[1:])])
+        if "landing" in p["story"]:
+            text += " " + " ".join(" ".join(stage[lang]) for stage in p["story"]["landing"]["stages"])
+            text += " " + " ".join(link[lang] for link in p["links"])
         articles.append({
             "level": 1, "location": f"projects/{p['slug']}/",
             "title": f"{p['code']} · {story['headline']}",

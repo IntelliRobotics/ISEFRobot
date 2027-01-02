@@ -1,7 +1,8 @@
 {% set files = [
   ('isef-2027', t('2027 参赛入门与 22 个学科', '2027 entry guide and 22 categories'), 'rules/categories/', 3, 3),
   ('awards-2025-2026', t('2025–2026 机器人与仿真获奖案例', '2025–26 awards in robotics and simulation'), 'cases/awards/', 3, 4),
-  ('simulation-guide', t('仿真作为最终成果与原始资料解读', 'Simulation as a research outcome and primary sources'), 'cases/ceda/', 4, 4)
+  ('simulation-guide', t('仿真作为最终成果与原始资料解读', 'Simulation as a research outcome and primary sources'), 'cases/ceda/', 4, 4),
+  ('2023-robo055', t('ROBO055 · 火箭自主着陆案例导读', 'ROBO055 · A guide to simulated rocket landing'), 'projects/2023-robo055/', 4, 4)
 ] %}
 <div class="ir-files">
   {% for file, title, path, cn, en in files %}
@@ -14,6 +15,12 @@
     {% endfor %}
   </div>
   {% endfor %}
+  <div class="ir-file">
+    <a class="ir-file-title" href="projects/2023-robo055/#results">{{ t('ROBO055 · 十组仿真结果（表 19）','ROBO055 · Grouped landing results (Table 19)') }} <span aria-hidden="true">→</span></a>
+    {% for locale in (['zh', 'en'] if zh else ['en', 'zh']) %}
+      <a class="ir-download" download href="/ISEFRobot/downloads/2023-robo055-table19-{{ locale }}.csv" hreflang="{{ locale }}">{{ '中文' if locale == 'zh' else 'EN' }} CSV <span aria-hidden="true">↓</span></a>
+    {% endfor %}
+  </div>
   <div class="ir-file">
     <a class="ir-file-title" href="guide/testing/#log">{{ t('实验日志各列的用法','How to fill in the run log') }} <span aria-hidden="true">→</span></a>
     <a class="ir-download ir-csv" download href="/ISEFRobot/downloads/trials.csv">{{ t('空白实验日志','Blank run log') }} <small>CSV</small><span aria-hidden="true">↓</span></a>
